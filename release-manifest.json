@@ -577,13 +577,13 @@
     },
     {
       "path": "updates/latest.json",
-      "sha256": "ae7e6b31dae7e56d910b1161bc0514099dede8ad80e118b62ef631d55bec56f9",
-      "bytes": 320
+      "sha256": "bde84d3414e1b396a730bc15bbc1707382da44ba86d87acdd4d08077489e53fe",
+      "bytes": 431
     },
     {
       "path": "updates/latest.md",
-      "sha256": "8d1c56bccd0a2b383da92ed82feadc26d06f3c695db636906eac22fa6087a8c2",
-      "bytes": 12468
+      "sha256": "a30874ad86853391b54cc76346d77e66aa4239a565aff0572299534c04aea179",
+      "bytes": 13389
     }
   ]
 }

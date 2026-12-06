@@ -1,0 +1,4 @@
+interface:
+  display_name: "AVM 视频流诊断"
+  short_description: "分层定位 AVM 无画面、主动停流、四摄掉流与 Camera ISP/P1 卡死"
+  default_prompt: "使用 $avm-video-stream-diagnosis 分析 AVM 无画面或卡顿，并给出三叉判断、四摄流表、责任边界和补充日志。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "无线与手机互联诊断"
+  short_description: "诊断车载 Wi-Fi STA、热点及 HiCar/CarLink 连接与断链问题"
+  default_prompt: "使用 $wireless-phone-connectivity-diagnosis 分析车载 Wi-Fi 或手机互联异常并定位最早断点。"

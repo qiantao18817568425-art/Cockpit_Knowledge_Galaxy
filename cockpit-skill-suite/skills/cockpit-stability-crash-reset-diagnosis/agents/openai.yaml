@@ -1,0 +1,4 @@
+interface:
+  display_name: "座舱崩溃与复位诊断"
+  short_description: "诊断座舱应用、Android、VM、宿主及硬件看门狗崩溃与复位"
+  default_prompt: "请使用 $cockpit-stability-crash-reset-diagnosis 分析座舱崩溃或重启问题，确认真实失效层级和责任边界。"

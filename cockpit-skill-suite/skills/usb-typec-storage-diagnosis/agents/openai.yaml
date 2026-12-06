@@ -1,0 +1,4 @@
+interface:
+  display_name: "USB Type-C 与存储诊断"
+  short_description: "诊断USB断开、Type-C映射、枚举、块设备及存储挂载异常"
+  default_prompt: "使用 $usb-typec-storage-diagnosis 分析USB、Type-C或外置存储异常并定位最早失效层。"

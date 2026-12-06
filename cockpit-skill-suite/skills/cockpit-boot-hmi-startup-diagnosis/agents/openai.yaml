@@ -1,0 +1,4 @@
+interface:
+  display_name: "座舱启动与 HMI 诊断"
+  short_description: "诊断冷启动、STR恢复、VM重建及HMI首帧与可见性异常"
+  default_prompt: "使用 $cockpit-boot-hmi-startup-diagnosis 分析座舱启动或HMI不可见问题并定位首个缺失里程碑。"

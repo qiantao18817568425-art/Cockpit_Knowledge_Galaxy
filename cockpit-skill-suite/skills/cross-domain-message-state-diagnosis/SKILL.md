@@ -1,0 +1,50 @@
+---
+name: cross-domain-message-state-diagnosis
+description: Use when automotive UART, SPI, Ethernet, CAN, RPC, channel, session, topic, heartbeat, timeout, stale-data, routing, serialization, or cross-domain state-synchronization failures need diagnosis.
+---
+
+# 跨域消息与状态诊断
+
+## T12T 统一报告与原因交付约定
+
+执行 T12T 分析、报告修正或正式报告交付时，先完整读取本技能随附的 [统一报告与交付规范](references/t12t-report-delivery.md)。该规范补充默认 Ant Design 风格、首页原因/主线图、证据、响应式、离线/A4、实际核验与聊天说明；本技能的专业流程、参考资料、输出内容、证据边界和脱敏要求仍须完整执行。
+
+生成或改版最终 HTML 时同时应用 sn-md-to-html-report，先完成计划再实现；调查及责任判断仍用本技能。用户当次指定其他风格或交付格式时优先遵从，不为代码评审、CI、迁移或 TPM 强制额外生成 HTML，也不重复询问已确认的默认风格。聊天交付应直接说明已知原因/判断、来源定位与待验证边界，不能只给报告链接。
+
+
+## 核心原则
+
+分别画业务消息链和物理byte链，沿同一消息ID/sequence找到最后成功里程碑与首个缺失里程碑。channel存活、heartbeat正常或同链其他topic持续，不等于目标topic新鲜。
+
+## 必读参考
+
+处理每个问题前，完整读取 [references/diagnostic-playbook.md](references/diagnostic-playbook.md)。其中包含双链模板、分层证据、时钟归一、request-response/pub-sub分支、freshness、责任矩阵、最小实验和匿名案例。
+
+## 强制流程
+
+1. **画业务消息链**：按当前项目标出 `source/上游CAN或传感器 → producer/cache → 序列化 → RPC/channel/session/topic → framing/transport → 接收/反序列化 → router/subscriber → consumer cache/freshness → 业务状态机`。
+2. **另画物理byte链**：分别标出UART、SPI、Ethernet或CAN的controller、FIFO/DMA、driver、收发计数、线/总线、对端与错误计数；不得用业务timeout替代物理证据。
+3. **强制分层**：分别回答物理byte、frame/CRC/parity/overrun、RPC channel/session、消息分发/topic、上游CAN/source、consumer freshness和状态机是否闭环。
+4. **统一时钟**：用共同事件、sequence、request ID或状态边沿校准wall clock、monotonic、boottime与MCU tick；未校准的wall clock不得直接排序。
+5. **限制物理层定性**：同一物理链其他channel持续收发，且没有framing/parity/overrun/CRC或掉线证据时，降低整条UART故障优先级；仍保留单帧、流控、局部队列或payload相关问题。
+6. **检查目标topic新鲜度**：记录last-good、first-stale、sequence、source timestamp、arrival timestamp、generation和source age。heartbeat/liveness只能证明通道活着。
+7. **区分通信模型**：request-response逐段证明请求发出、producer响应和response匹配；pub-sub逐段证明source更新、publish、route、subscriber callback和consumer更新。
+8. **按sequence分责**：gateway/producer的目标sequence已停止时转上游CAN/source；producer递增而receiver缺失时查序列化、transport、channel和router。
+9. **限制错误升级**：timeout、unknown event、queue full只有与目标topic/sequence的丢失或延迟闭环时，才作为直接原因。
+10. **按当前字典解释**：状态枚举、未知值、负值和错误码必须引用当前IDL/DBC/protocol/version；不解释裸`-1`或未知码值。
+11. **解释恢复动作**：restart、rebind、reconnect或清cache后恢复，只说明重建范围，不自动证明根因。
+12. **按业务交叉路由**：电源、启动HMI、音频、AVM、网络或性能证据成立时组合对应专项，同时保留跨域消息的最早断点。
+
+## 证据边界
+
+- 把“物理链活着”“channel活着”“目标topic新鲜”“consumer状态更新”写成四个独立结论。
+- 不固化channel、session、topic ID、状态值、timeout、队列门槛、序列回绕或时间偏移。
+- 其他topic继续是整链中断的反证，不是目标topic正常的证明。
+
+## 输出契约
+
+依次输出：结论与置信度、双链拓扑、校准时间线、逐层证据、request-response/pub-sub类型、freshness与sequence、直接证据/反证/缺失、初步责任域、补充日志和最小实验。证据不足时写“待验证假设”。
+
+## 本周补充判据
+
+涉及升级分段提交、分层确认或适配输入为空时，按需读取 [具体检查表](references/weekly-methods-2026-12-06.md)；案例参数不作为通用常量。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "座舱触摸输入链诊断"
+  short_description: "分层定位座舱触摸丢点、多指、CANCEL、窗口路由和状态残留"
+  default_prompt: "使用 $touch-input-chain-diagnosis 分析座舱触摸异常，并给出证据、初步责任域和补充日志。"

@@ -1,0 +1,59 @@
+---
+name: smart-cockpit-log-diagnosis
+description: "Use when automotive cockpit evidence spans Android logcat, Yocto or Linux syslog, kernel, MCU, QNX, tombstone, db_history, archives, or more than one technical domain, especially when the event timeline or specialist ownership is unclear."
+---
+
+# 座舱综合日志诊断
+
+## T12T 统一报告与原因交付约定
+
+执行 T12T 分析、报告修正或正式报告交付时，先完整读取本技能随附的 [统一报告与交付规范](references/t12t-report-delivery.md)。该规范补充默认 Ant Design 风格、首页原因/主线图、证据、响应式、离线/A4、实际核验与聊天说明；本技能的专业流程、参考资料、输出内容、证据边界和脱敏要求仍须完整执行。
+
+生成或改版最终 HTML 时同时应用 sn-md-to-html-report，先完成计划再实现；调查及责任判断仍用本技能。用户当次指定其他风格或交付格式时优先遵从，不为代码评审、CI、迁移或 TPM 强制额外生成 HTML，也不重复询问已确认的默认风格。聊天交付应直接说明已知原因/判断、来源定位与待验证边界，不能只给报告链接。
+
+
+## 核心原则
+
+先统一事实，再路由专项。综合入口负责证据盘点、时间归一、跨域时间线、置信度和输出契约；不要在这里重复专项根因流程。
+
+## 执行流程
+
+1. 锁定现象、触发条件、影响范围、复现次数和目标时窗。
+2. 清点 Android、Yocto/Linux、Kernel、MCU、QNX、异常包与归档文件；只处理与时窗相关的材料。
+3. 用共同事件锚点统一 wall clock、monotonic、boottime、epoch、时区和重启前后时间。无法换算时保留原时间并声明假设。
+4. 将每条证据标成：直接证据、强相关证据、背景噪声、反证或缺失证据。
+5. 找到“最后一个有输入但没有预期输出”的节点，区分触发原因、直接失效点、伴随现象和恢复结果。
+6. 按下表加载一个主专项；跨域时只组合必要专项。
+
+| 主线 | 专项 Skill |
+|---|---|
+| 黑屏、花屏、白/绿屏、冻帧、闪屏 | `black-flower-freeze-diagnosis` |
+| 触摸、多指、CANCEL、InputReader/InputDispatcher | `touch-input-chain-diagnosis` |
+| AVM、摄像头无流、主动 stop、ISP/P1 | `avm-video-stream-diagnosis` |
+| STR、suspend、wakeUp、noirq、IRQ 唤醒 | `android-yocto-power-sleep-analysis` |
+| 无声、音频路由、AEC、ASR、功放/A2B | `cockpit-audio-path-diagnosis` |
+| Crash、WDT、复位、VM 被销毁 | `cockpit-stability-crash-reset-diagnosis` |
+| CPU、内存、I/O、卡顿、调度、降频 | `cockpit-performance-jank-diagnosis` |
+| SGMII、PCS、MDIO、PHY、SerDes 以太网 | `automotive-ethernet-sgmii-diagnosis` |
+| Wi-Fi、蓝牙、热点、CarPlay、HiCar | `wireless-phone-connectivity-diagnosis` |
+| UART/IIC/CAN/RPC、跨域状态不同步 | `cross-domain-message-state-diagnosis` |
+| 开机动画、HMI/Launcher、首帧、启动慢 | `cockpit-boot-hmi-startup-diagnosis` |
+| 日志刷屏、重复调用、轮转、留存不足 | `log-storm-retention-diagnosis` |
+| USB 断开、Type-C、U盘、vold、挂载 | `usb-typec-storage-diagnosis` |
+| VMID、Hypervisor、virtio、TEE、安全域 | `cockpit-virtualization-tee-diagnosis` |
+| DB/KE/NE/HWT/SWT、异常包、PC/LR/栈 | `cockpit-db-ke-forensics` |
+
+7. 需要项目推进时再组合 `tpm-issue-triage`；需要正式材料时再组合 `tpm-report-5y-8d`。
+
+## 输出契约
+
+按以下顺序输出：结论、时间线、关键证据、排除项、初步责任域与置信度、下一步 owner、补充日志或验证动作。证据不足时写“待验证假设”，不要强行定责。
+
+完整的时间归一、证据等级、归档安全、路由边界和案例使用规则见 [references/diagnostic-playbook.md](references/diagnostic-playbook.md)。
+
+## 常见错误
+
+- 用不同系统的墙上时间直接排序。
+- 把服务存活、供电/I2C 正常或单条 error 当成功能链闭环。
+- 用恢复动作替代根因，用同窗背景错误替代因果链。
+- 递归解压或全文扫描巨量日志，忽略目标时窗和敏感信息。

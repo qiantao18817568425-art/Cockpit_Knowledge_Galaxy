@@ -1,0 +1,4 @@
+interface:
+  display_name: "座舱虚拟化与 TEE 诊断"
+  short_description: "诊断座舱VM生命周期、virtio队列、VMM后端、共享设备及TEE异常"
+  default_prompt: "请使用 $cockpit-virtualization-tee-diagnosis 分析座舱 VM 或 TEE 异常，定位最早事务断点并划定责任边界。"

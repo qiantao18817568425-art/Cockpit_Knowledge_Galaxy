@@ -1,0 +1,12 @@
+{
+  "start": "2026-11-30 00:00:00 +08:00",
+  "cutoff": "2026-12-06 16:22:25 +08:00",
+  "previousCutoff": "2026-11-29 19:56:31 +08:00",
+  "technicalWorkItems": 7,
+  "engineeringWorkItems": 6,
+  "confirmedClosed": 0,
+  "changedSkills": 3,
+  "skillsTotal": 21,
+  "weeklyHtml": false,
+  "latestRecord": "updates/latest.md"
+}

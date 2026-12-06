@@ -1,0 +1,4 @@
+interface:
+  display_name: "日志风暴与留存诊断"
+  short_description: "量化日志刷屏、定位真正生产者并评估性能传播与证据留存"
+  default_prompt: "使用 $log-storm-retention-diagnosis 分析日志风暴、生产者与证据留存问题。"

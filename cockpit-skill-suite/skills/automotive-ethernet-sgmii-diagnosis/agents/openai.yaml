@@ -1,0 +1,4 @@
+interface:
+  display_name: "汽车以太网 SGMII 诊断"
+  short_description: "诊断车载以太网 SGMII、PCS、PHY 与冷启动链路故障"
+  default_prompt: "使用 $automotive-ethernet-sgmii-diagnosis 分析车载以太网 SGMII 链路异常并定位最早失效层。"

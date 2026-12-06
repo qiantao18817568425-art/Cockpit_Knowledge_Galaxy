@@ -1,0 +1,4 @@
+interface:
+  display_name: "座舱 DB/KE 取证分析"
+  short_description: "诊断异常包、DB/KE、Native 崩溃、内核故障及看门狗复位证据"
+  default_prompt: "请使用 $cockpit-db-ke-forensics 分析座舱异常包，核对版本与符号并定位首个可信 fatal。"

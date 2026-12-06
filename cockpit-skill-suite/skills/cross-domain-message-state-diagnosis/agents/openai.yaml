@@ -1,0 +1,4 @@
+interface:
+  display_name: "跨域消息与状态诊断"
+  short_description: "诊断 UART/RPC/CAN 跨域消息丢失、周期超时与状态不同步"
+  default_prompt: "使用 $cross-domain-message-state-diagnosis 分析跨域消息超时或状态不同步并定位最早断点。"

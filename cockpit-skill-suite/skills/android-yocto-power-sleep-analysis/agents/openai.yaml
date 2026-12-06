@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android / Yocto 休眠唤醒诊断"
+  short_description: "区分主动 wakeUp、休眠进入失败、真实 IRQ 唤醒和恢复竞态"
+  default_prompt: "使用 $android-yocto-power-sleep-analysis 分析休眠或异常唤醒问题，并按 suspend attempt 给出证据、责任边界和补充日志。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "座舱音频链路诊断"
+  short_description: "诊断座舱无声、误识别、爆音卡音、丢音及跨系统音频路由异常"
+  default_prompt: "请使用 $cockpit-audio-path-diagnosis 分析座舱音频异常，定位最早有证据的失效点并给出责任边界。"

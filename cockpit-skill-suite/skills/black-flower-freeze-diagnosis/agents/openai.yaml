@@ -1,0 +1,4 @@
+interface:
+  display_name: "黑花死卡显示诊断"
+  short_description: "基于四层证据定位座舱黑屏、花屏、闪屏、冻结和多屏显示异常"
+  default_prompt: "使用 $black-flower-freeze-diagnosis 分析座舱显示异常，并给出证据、排除项、初步责任域和补充日志。"

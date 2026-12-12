@@ -18,15 +18,15 @@ description: Use when automotive cold boot, STR resume, VM recreation, process/s
 
 ## 必读参考
 
-处理每个问题前，完整读取 [references/diagnostic-playbook.md](references/diagnostic-playbook.md)。其中包含启动类型、固定里程碑、早到请求语义、世代关联、多屏映射、责任矩阵、最小实验和匿名案例。
+处理每个问题前，完整读取 [references/diagnostic-playbook.md](references/diagnostic-playbook.md)。其中包含启动类型、里程碑依赖、早到请求语义、世代关联、多屏映射、责任矩阵、最小实验和匿名案例。
 
 ## 强制流程
 
 1. **先分启动类型**：用boot ID、uptime、VM generation、PID和suspend/resume marker区分冷启动、STR resume、VM recreate与process/service restart，不用“重启”混称。
-2. **重建固定里程碑**：依次证明 `power/reset valid → display link/DRM ready → OS/VM ready → service ready → resource/DB/config ready → 业务request产生 → 接收/仲裁 → pipeline/render init → first frame submit/present → layer visible → HMI ready`。
+2. **重建里程碑依赖**：按实际依赖核对，保留并行和早到请求。示例 `power/reset valid → display link/DRM ready → OS/VM ready → service ready → resource/DB/config ready → 业务request产生 → 接收/仲裁 → pipeline/render init → first frame submit/present → layer visible → HMI ready`。
 3. **找最后成功与首个缺失**：每个“success/ready”只覆盖其所在层；无first-frame、present或layer-visible证据时，不宣布画面已显示。
 4. **贯穿关联标识**：记录boot/VM/service/display generation、request ID、token和目标内容；旧请求不得跨启动世代冒充当前请求。
-5. **分析早到请求**：请求早于power/display/resource ready时，区分reject、drop、defer、queue或stale generation；检查ready后是否retrigger、replay、flush或重新仲裁。
+5. **分析早到请求**：请求早于power/display/resource ready时，区分reject、drop、defer、queue或stale generation；对拒绝和丢弃核对调用方是否应重发。排队与延迟接收时检查接收方保留、过期、取消和就绪后的处理。
 6. **分屏取证**：分别记录physical screen、displayId、connector/CRTC、layer/surface、content与HMI窗口映射；未知映射保持未知。
 7. **统一跨域时钟**：用power边沿、VM create、display-ready、request ID或首帧等共同锚点校准Android、Yocto、MCU时钟；wall clock不可直接排序。
 8. **区分存活与ready**：进程、Binder或service存活不等于Launcher/HMI、依赖数据、窗口和业务状态机ready；用依赖图定位最后ready与首个未ready。
@@ -42,7 +42,7 @@ description: Use when automotive cold boot, STR resume, VM recreation, process/s
 
 ## 输出契约
 
-依次输出：结论与置信度、启动类型/连续性、跨域校准时间线、固定里程碑、generation/request关联、多屏映射、ready依赖图、直接证据/反证/缺失、初步责任域、补充日志和最小实验。证据不足时写“待验证假设”。
+依次输出：结论与置信度、启动类型/连续性、跨域校准时间线、里程碑依赖、generation/request关联、多屏映射、ready依赖图、直接证据/反证/缺失、初步责任域、补充日志和最小实验。证据不足时写“待验证假设”。
 
 ## 跨域启动验收、A/B 成功标记与恢复循环
 

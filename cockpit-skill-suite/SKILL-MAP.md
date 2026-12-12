@@ -4,6 +4,8 @@
 
 ## 入口选择
 
+所有日志研判先用 `smart-cockpit-log-diagnosis` 确认材料范围、对时和证据边界。下表“首选 Skill”表示完成通用检查后应深入的专项，补证和复查也沿用这一顺序。
+
 | 用户问题或日志特征 | 首选 Skill | 必要时组合 |
 |---|---|---|
 | 日志量大、跨 Android / Yocto / Kernel / MCU，暂不清楚技术域 | `smart-cockpit-log-diagnosis` | 路由到下列专项之一或多个 |

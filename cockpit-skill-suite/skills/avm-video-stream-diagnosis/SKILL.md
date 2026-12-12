@@ -18,31 +18,33 @@ description: Use when AVM, 360, AroundView, or RVC shows no image, black image, 
 
 ## 必读参考
 
-处理每个问题前，完整读取 [references/diagnostic-playbook.md](references/diagnostic-playbook.md)。其中包含三叉入口、四摄独立流表、Camera ISP/P1 分支、告警升级条件、责任矩阵和匿名示例。
+处理每个问题前，完整读取 [references/diagnostic-playbook.md](references/diagnostic-playbook.md)。其中包含四类入口、四摄独立流表、Camera ISP/P1 分支、告警升级条件、责任矩阵和匿名示例。
 
 ## 强制入口
 
 先把案件放入一个主入口，其他现象作为并行缺陷或加剧项：
 
-1. **源端真实无帧**：业务仍要求 AVM active，但指定 camera/source 的帧序号在最早可观测点停止。
+1. **采集或传输停流**：业务仍要求 AVM active，但指定 camera/source 的帧序号在最早可观测点停止。
 2. **ThunderAVM/业务主动隐藏停止**：出现 `hide avm → stopAvm → SDK stop → streams STOPPED → UI hidden` 的同一控制链。
 3. **Camera ISP/P1 卡死**：出现 `Camsys No P1 done`、job 长时间 processing、sensor/SENINF/P1/CQ/IRQ 里程碑不闭环。
+
+4. **有源帧但无有效画面**：同一目标流仍有新帧时，关联帧号、时间戳、解码与拼接结果、缓冲、合成和目标屏。
 
 证据不足时保持“待分叉”，不得把任意 camera error 自动归入源端无帧。
 
 ## 端到端主链
 
-始终按以下顺序建立时间线和相关 ID：
+按实际直连、网络视频或混合路径建立时间线和关联标识。以下为示例，未部署的阶段无需补画。
 
 `request/档位/按键 → ThunderAVM 仲裁 → SDK → camera ID/source → RTSP/decoder → buffer/first-frame → HWC/layer/display`
 
-对前、后、左、右四路分别记录启动、video lock、首帧、末帧、FPS/序号、故障和恢复。一个通道正常不代表四摄正常。
+按本车实际通道逐路记录启动、video lock、首帧、末帧、FPS/序号、故障和恢复。一个通道正常不代表四摄正常。
 
 ## 诊断流程
 
 1. 对齐用户动作、车辆信号、request、仲裁状态和退出原因。
 2. 标记每个主链节点的输入、输出、状态、时间和关联 ID，定位最早偏离点。
-3. 填写四摄独立流表；先确认 camera ID 与物理方向映射，未知则不猜。
+3. 按实际配置填写分通道流表；先确认 camera ID 与物理方向映射，未知则不猜。
 4. 按主入口执行 SOP；区分触发、直接失效点、伴随现象和恢复动作。
 5. 源帧正常而无画面时，检查 buffer、first-frame、FOG、video plane、HWC、layer、z-order 与屏幕策略。
 6. 出现 reset、休眠、性能或系统崩溃证据时按可观察条件并行路由专项 Skill。
@@ -52,7 +54,7 @@ description: Use when AVM, 360, AroundView, or RVC shows no image, black image, 
 
 依次输出：
 
-1. 结论：三叉入口、最早断点、直接原因、触发假设、置信度。
+1. 结论：四类入口、最早断点、直接原因、触发假设、置信度。
 2. 时间线与端到端主链状态。
 3. 四摄独立流表。
 4. 关键证据、反证、排除项和缺失证据。

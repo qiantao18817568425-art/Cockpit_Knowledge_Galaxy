@@ -7,7 +7,7 @@
   "carriedOver": 1,
   "engineeringWorkItems": 7,
   "confirmedClosed": 0,
-  "changedSkills": 4,
+  "changedSkills": 9,
   "skillsTotal": 21,
   "weeklyHtml": false,
   "latestRecord": "updates/latest.md",
@@ -15,7 +15,12 @@
     "smart-cockpit-log-diagnosis",
     "cross-domain-message-state-diagnosis",
     "cockpit-db-ke-forensics",
-    "cockpit-stability-crash-reset-diagnosis"
+    "cockpit-stability-crash-reset-diagnosis",
+    "avm-video-stream-diagnosis",
+    "cockpit-audio-path-diagnosis",
+    "cockpit-boot-hmi-startup-diagnosis",
+    "tpm-issue-triage",
+    "tpm-report-5y-8d"
   ],
   "cases": [
     {

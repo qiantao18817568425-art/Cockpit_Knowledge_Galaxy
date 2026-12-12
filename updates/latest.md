@@ -85,7 +85,13 @@
 - [cockpit-db-ke-forensics](../cockpit-skill-suite/skills/cockpit-db-ke-forensics/SKILL.md)　异常包取证分别统计完整副本、同版本签名和可证实的生命周期。
 - [cockpit-stability-crash-reset-diagnosis](../cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md)　稳定性分析沿首次访问拒绝、类初始化、进程退出与拉起排查，限制跨应用推断。
 
-其余 17 项入口、统一报告规范和样式保持不变。周复盘仅维护更新记录，独立案例继续沿用各自的交付要求。
+- [avm-video-stream-diagnosis](../cockpit-skill-suite/skills/avm-video-stream-diagnosis/SKILL.md)　将有帧但未送显与采集停流、业务主动停止和处理停滞分开。
+- [cockpit-audio-path-diagnosis](../cockpit-skill-suite/skills/cockpit-audio-path-diagnosis/SKILL.md)　复核同一音轨的全长交帧与实际听感，分开麦克风输入和回声参考。
+- [cockpit-boot-hmi-startup-diagnosis](../cockpit-skill-suite/skills/cockpit-boot-hmi-startup-diagnosis/SKILL.md)　按启动依赖核对早到请求的拒绝、排队、重试与取消。
+- [tpm-issue-triage](../cockpit-skill-suite/skills/tpm-issue-triage/SKILL.md)　以接口两端的证据明确首轮协查和验证责任。
+- [tpm-report-5y-8d](../cockpit-skill-suite/skills/tpm-report-5y-8d/SKILL.md)　收到最终定位后对照原判断，按证据分别追问发生与逃逸原因。
+
+本周合计更新 9 个技能入口。日志研判先核对材料、重复、运行周期与证据覆盖，再展开专项。知识银河的 22 条知识链现可按关键词检索判断方法和证据边界，例如 `EOCD`、`Modem EE`、`frames delivered` 与 `SYN_DROPPED`。周复盘仅维护更新记录，独立案例继续沿用各自的交付要求。
 
 ## 12 月 13 日跨设备复核
 

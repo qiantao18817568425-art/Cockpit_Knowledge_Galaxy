@@ -22,7 +22,13 @@ Use this skill when the user needs a management-facing technical report, 5Y, 8D,
 4. Make measures executable and verifiable.
 5. Include owner, deadline, and validation method when possible.
 
+## 最终定位复盘
+
+收到最终定位、根因或修复反馈后，在同一案件中按日期和版本补充复盘。引用实际核对的架构资料，先说明正常链路，再对照原判断标出失效和传播。分开现场确认、原始证据与尚未验证的环节。按触发场景、正常路径、异常恢复与相邻业务记录复测范围。未验证不写已关闭。
+
 ## 5Y format
+
+发生原因和逃逸原因分别追问。下列问题按证据选择，缺证时停在最后有依据的一层，说明反证、缺口与最小验证动作。不得预设流程或管理缺陷。
 
 1. Problem description
 2. Why 1: direct failure

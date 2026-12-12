@@ -31,13 +31,15 @@ description: Use when automotive UART, SPI, Ethernet, CAN, RPC, channel, session
 5. **限制物理层定性**：同一物理链其他channel持续收发，且没有framing/parity/overrun/CRC或掉线证据时，降低整条UART故障优先级；仍保留单帧、流控、局部队列或payload相关问题。
 6. **检查目标topic新鲜度**：记录last-good、first-stale、sequence、source timestamp、arrival timestamp、generation和source age。heartbeat/liveness只能证明通道活着。
 7. **区分通信模型**：request-response逐段证明请求发出、producer响应和response匹配；pub-sub逐段证明source更新、publish、route、subscriber callback和consumer更新。
-8. **按sequence分责**：gateway/producer的目标sequence已停止时转上游CAN/source；producer递增而receiver缺失时查序列化、transport、channel和router。
+8. **按sequence分责**：先核对更新条件、有效位、过滤、回绕与重连。按同一信号依次比对源端、网关接收、缓存和发布。源端在更新而发布停止时查网关与发布策略。发布正常而下游缺失时查传输与分发。
 9. **限制错误升级**：timeout、unknown event、queue full只有与目标topic/sequence的丢失或延迟闭环时，才作为直接原因。
 10. **按当前字典解释**：状态枚举、未知值、负值和错误码必须引用当前IDL/DBC/protocol/version；不解释裸`-1`或未知码值。
 11. **解释恢复动作**：restart、rebind、reconnect或清cache后恢复，只说明重建范围，不自动证明根因。
 12. **按业务交叉路由**：电源、启动HMI、音频、AVM、网络或性能证据成立时组合对应专项，同时保留跨域消息的最早断点。
 
 ## 证据边界
+
+- 状态发布按信号和时间窗匹配，命令按会话、方向和序号匹配。协议应答、总线活动、执行器反馈与应用消费分列。同窗的另一条应答不能替代本次结果。
 
 - 把“物理链活着”“channel活着”“目标topic新鲜”“consumer状态更新”写成四个独立结论。
 - 不固化channel、session、topic ID、状态值、timeout、队列门槛、序列回绕或时间偏移。

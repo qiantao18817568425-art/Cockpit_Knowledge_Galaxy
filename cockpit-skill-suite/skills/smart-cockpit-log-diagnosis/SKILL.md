@@ -1,9 +1,11 @@
 ---
 name: smart-cockpit-log-diagnosis
-description: "Use when automotive cockpit evidence spans Android logcat, Yocto or Linux syslog, kernel, MCU, QNX, tombstone, db_history, archives, or more than one technical domain, especially when the event timeline or specialist ownership is unclear."
+description: "日志分析统一入口。适用于单条日志、截图、归档包、补充证据和多域复查。先核对来源、时间和首个异常，再分流到适用的座舱专项。"
 ---
 
 # 座舱综合日志诊断
+
+单条报错、单文件、归档包与同案续查均从此处开始。座舱任务按当前清单检查 21 项入口的适用性，记录已读、缺失及深入使用的手册。非座舱日志只使用通用取证步骤，依实际系统选用术语、专项和交付格式。
 
 ## T12T 统一报告与原因交付约定
 
@@ -19,17 +21,17 @@ description: "Use when automotive cockpit evidence spans Android logcat, Yocto o
 ## 执行流程
 
 1. 锁定现象、触发条件、影响范围、复现次数和目标时窗。
-2. 清点 Android、Yocto/Linux、Kernel、MCU、QNX、异常包与归档文件；只处理与时窗相关的材料。
-3. 用共同事件锚点统一 wall clock、monotonic、boottime、epoch、时区和重启前后时间。无法换算时保留原时间并声明假设。
+2. 清点 Android、Yocto/Linux、Kernel、MCU、QNX、异常包与归档文件；记录来源与可读范围。先按大小筛选，用 SHA-256 确认副本，按归档成员与轮转窗口复核重叠。保留真实重试。
+3. 用共同事件锚点统一 wall clock、monotonic、boottime、epoch、时区和重启前后时间。按运行代次分段校时。误差区间相接或重叠时只记同窗，无法校准时保留各域原顺序。
 4. 将每条证据标成：直接证据、强相关证据、背景噪声、反证或缺失证据。
-5. 找到“最后一个有输入但没有预期输出”的节点，区分触发原因、直接失效点、伴随现象和恢复结果。
+5. 标明最后有效输入与首个可证实的异常输出。只有状态允许、按约定应输出、等待窗已满且观测完整时，才判定未输出。区分直接失效、此前触发、加剧因素与后续清理。
 6. 按下表加载一个主专项；跨域时只组合必要专项。
 
 | 主线 | 专项 Skill |
 |---|---|
 | 黑屏、花屏、白/绿屏、冻帧、闪屏 | `black-flower-freeze-diagnosis` |
 | 触摸、多指、CANCEL、InputReader/InputDispatcher | `touch-input-chain-diagnosis` |
-| AVM、摄像头无流、主动 stop、ISP/P1 | `avm-video-stream-diagnosis` |
+| AVM、摄像头无流、主动 stop、ISP/P1、有帧无画面 | `avm-video-stream-diagnosis` |
 | STR、suspend、wakeUp、noirq、IRQ 唤醒 | `android-yocto-power-sleep-analysis` |
 | 无声、音频路由、AEC、ASR、功放/A2B | `cockpit-audio-path-diagnosis` |
 | 多应用启动崩溃、类加载或访问拒绝、Crash、WDT、复位、VM 被销毁 | `cockpit-stability-crash-reset-diagnosis` |

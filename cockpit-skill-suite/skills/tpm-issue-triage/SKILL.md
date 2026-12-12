@@ -30,6 +30,10 @@ TPM should not replace architect/module owner/root-cause owner. TPM must make th
 8. Risk level
 9. Escalation decision
 
+## 接口协查
+
+按接口记录预期输入、实际状态、预期输出、对端收到的内容和证据位置。区分首轮牵头、触发方、直接修复方、接口与恢复策略方和验证方。每项行动给出验证判据和所需材料，未知人员及期限写待确认。
+
 ## Rules
 
 - Do not assign root cause without evidence.

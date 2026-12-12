@@ -26,13 +26,15 @@ description: Use when cockpit audio has no sound, wrong or intermittent sound, p
 2. **确认架构**：用配置、调用链和实际数据流区分 Android `AudioTrack/Policy/Flinger/HAL`、DSP 直出、Yocto `PulseAudio/ALSA` 及混合路径；未知项标为未知。
 3. **对齐时间线**：按 request、session、track、frame/PTS、DTC 和共同电源事件对齐 Android、Yocto、DSP、MCU；时钟未校准时不直接比较墙上时间。
 4. **定位播放断点**：沿 `App/Focus/Usage/Zone/Route → Mixer/AudioFlinger → HAL → DSP/AFE → codec/A2B/CLD → amp → speaker` 逐点记录输入、输出和状态。
-5. **定位采集回灌断点**：沿 `TTS → playback → 声学/MIC → Echo Reference → AEC 前后 → ASR → NLU → VehicleService/车辆控制` 建立同窗证据。
+5. **定位采集回灌断点**：分别追踪扬声器到麦克风的声学回路和播放参考抽头到 Echo Reference 的数字路径。在 AEC 汇合处校准格式、时延与前后 PCM，再查识别与业务动作。
 6. **按症状分支**：分别处理无声、爆音、卡音、丢音、错误音源、通话/媒体/提示音冲突；区分 route/focus/zone/session 与 buffer/clock/硬件后级。
 7. **拆原因链**：分别写触发原因、直接失效点、加剧因素、伴随现象和恢复动作，不以最后报错模块定责。
-8. **执行最小实验**：每次只改变一个可观察条件，保存正常/异常及动作前后状态；先做低风险、可回滚实验。
+8. **设计最小实验**：每次只改变一个可观察条件，保存正常/异常及动作前后状态；离线分析只列方案，设备实验须有相应授权。
 9. **交叉路由**：当电源态、资源饥饿、跨系统状态错序或崩溃先于音频异常时，并行路由 power、performance、cross-domain 或 stability，保留音频侧最早断点。
 
 ## 强制证据边界
+
+- 提示音中断按进程代次、音源、轨道和计数窗口匹配 `AudioTrack: stop` 与 `frames delivered`。核实重置点、预期全长和停止原因。若计数已达全长，不能因 `STATE_ACTIVE` 判定提前停止。实际出声另核后级输出或同窗录音。
 
 - 普通 logcat 没有 `AEC` 字样，只能说明该日志面未观测到 AEC，不能证明 Echo Reference 或 AEC 不存在。
 - TTS 播放期间最低闭环是“ASR 已暂停/门控”或“有证据证明 AEC 有效”至少一项。`AudioTrack` 与 `AudioRecord/ASR` 同时运行且没有闭环证据时，先查系统集成设计，不直接定责 ASR 厂商或识别算法。

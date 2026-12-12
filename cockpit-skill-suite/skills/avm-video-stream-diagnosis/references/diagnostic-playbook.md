@@ -2,11 +2,11 @@
 
 ## 目录
 
-- [1. 三叉入口](#1-三叉入口)
+- [1. 四类入口](#1-四类入口)
 - [2. 端到端请求与画面链](#2-端到端请求与画面链)
 - [3. 时间线与关联键](#3-时间线与关联键)
 - [4. 四摄独立流表](#4-四摄独立流表)
-- [5. 分支 A：源端真实无帧](#5-分支-a源端真实无帧)
+- [5. 分支 A：采集或传输停流](#5-分支-a采集或传输停流)
 - [6. 分支 B：业务主动隐藏停止](#6-分支-b业务主动隐藏停止)
 - [7. 分支 C：Camera ISP/P1 卡死](#7-分支-ccamera-ispp1-卡死)
 - [8. FOG、video lock、reset 与显示分离](#8-fogvideo-lockreset-与显示分离)
@@ -18,19 +18,20 @@
 - [14. 匿名示例](#14-匿名示例)
 - [15. 不得固化的常量](#15-不得固化的常量)
 
-## 1. 三叉入口
+## 1. 四类入口
 
 | 主入口 | 必要上下文 | 直接证据 | 首个问题 |
 |---|---|---|---|
-| A. 源端真实无帧 | request 与仲裁仍要求 AVM active，SDK 期望 streaming | 目标通道在最早可观测源点不再产生递增 frame/sequence/SOF，且未被主动 stop | 帧最早在哪个 source/link 节点停止 |
+| A. 采集或传输停流 | request 与仲裁仍要求 AVM active，SDK 期望 streaming | 目标通道在最早可观测源点不再产生递增 frame/sequence/SOF，且未被主动 stop | 帧最早在哪个 source/link 节点停止 |
 | B. ThunderAVM/业务主动隐藏停止 | 控制链改变 AVM 可见/运行状态 | `hide avm → stopAvm → SDK stop → streams STOPPED → UI hidden` 顺序闭环 | 谁、因什么 request/档位/策略触发 hide/stop |
 | C. Camera ISP/P1 卡死 | Camera 流已请求，sensor/CAMSYS 处理链未闭环 | `Camsys No P1 done`、job 持续 processing、SOF/P1 done/CQ/IRQ 里程碑缺失 | 断在 sensor、SENINF、P1、ISP/CQ/IRQ 还是 HAL buffer |
+| D. 有帧无画面 | 业务应显示，目标源持续出帧 | 同一帧在消费、合成或目标屏显示时异常 | 按第 8 节分查缓冲、合成和可见性 |
 
-一个案件可有多个缺陷，但必须选一个解释用户“当时无画面”的直接入口。例如队列拥塞可能使恢复事件丢失，却不自动替代已经证实的主动 stop。
+有多个缺陷时按时序区分直接失效和并行异常。缺少观测时保留分支，不能从观测点停流直接归因传感器。例如队列拥塞可能使恢复事件丢失，却不自动替代已经证实的主动 stop。
 
 ## 2. 端到端请求与画面链
 
-固定链路：
+以下为示例，按当前配置选择本地或网络路径。
 
 `request/档位/按键 → ThunderAVM 仲裁 → SDK → camera ID/source → RTSP/decoder → buffer/first-frame → HWC/layer/display`
 
@@ -78,7 +79,7 @@
 - 四路同时异常先找共同 request、供电、refclk、ADCC/J6M、ISP、带宽或服务生命周期。
 - 四路源正常而合成画面缺块，转查算法输入绑定、纹理/buffer 与合成配置。
 
-## 5. 分支 A：源端真实无帧
+## 5. 分支 A：采集或传输停流
 
 ### 外部视频源/ADCC/J6M/RTSP
 

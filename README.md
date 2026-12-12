@@ -68,8 +68,8 @@ node scripts/serve.mjs
 
 ## 每周问题复盘与本地技能同步
 
-- [最新问题与技能更新记录](updates/latest.md)：7项故障/性能工作、6项工程/知识进展，保留证据与未闭环项。
-- [原21项T12T技能完整套件](cockpit-skill-suite/README.md)；实际技能在 [skills目录](cockpit-skill-suite/skills/)。本周窄补跨域消息、性能、存储三项。
+- [最新问题与技能更新记录](updates/latest.md)列出本周问题、证据和待验证项。
+- [原21项T12T技能完整套件](cockpit-skill-suite/README.md) · [技能目录](cockpit-skill-suite/skills/)。
 - [完整分析与HTML交付提示词](prompts/t12t-analysis-full.txt) · [可复制简版](prompts/t12t-analysis-quick.txt)。
 - [安全同步脚本](tools/sync_skills.py)：固定提交、清单/引用核验、备份及本地修改冲突保护；默认只核验，显式 --apply 才写本地。
 - [最新分发清单](release-manifest.json)。公开报告不含原始日志包、车辆或账号身份信息。

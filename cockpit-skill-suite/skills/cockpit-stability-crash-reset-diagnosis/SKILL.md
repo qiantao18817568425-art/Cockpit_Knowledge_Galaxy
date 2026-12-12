@@ -62,3 +62,7 @@ description: Use when cockpit software crashes, hangs, restarts, rebuilds an And
 - 看到 TEE、Camera、I2C 或 ESD 告警就直接定责，缺少传播机制。
 - 把 `Kernel API Dump` 当 panic，把 dump 缺失当作没有底层复位。
 - 固化其他项目的 VMID、WDT 位、寄存器、reason code 或阈值。
+
+## 启动时类或方法解析异常
+
+出现 `NoSuchMethodError`、`NoClassDefFoundError`、`IllegalAccessError` 或同包多应用崩溃时，按[启动异常的关联与反证](references/app-linkage.md)检查最早拒绝和首次初始化失败。

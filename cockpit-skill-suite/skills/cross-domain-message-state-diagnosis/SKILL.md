@@ -22,6 +22,8 @@ description: Use when automotive UART, SPI, Ethernet, CAN, RPC, channel, session
 
 ## 强制流程
 
+若升级已在本地输入映射、索引或子包识别阶段中止，先列本地调用和结果链。尚未进入的物理传输环节标明未涉及，是否提交仍不清楚时标为待核实。只有进入传输阶段才展开对应物理链。
+
 1. **画业务消息链**：按当前项目标出 `source/上游CAN或传感器 → producer/cache → 序列化 → RPC/channel/session/topic → framing/transport → 接收/反序列化 → router/subscriber → consumer cache/freshness → 业务状态机`。
 2. **另画物理byte链**：分别标出UART、SPI、Ethernet或CAN的controller、FIFO/DMA、driver、收发计数、线/总线、对端与错误计数；不得用业务timeout替代物理证据。
 3. **强制分层**：分别回答物理byte、frame/CRC/parity/overrun、RPC channel/session、消息分发/topic、上游CAN/source、consumer freshness和状态机是否闭环。
@@ -45,6 +47,8 @@ description: Use when automotive UART, SPI, Ethernet, CAN, RPC, channel, session
 
 依次输出：结论与置信度、双链拓扑、校准时间线、逐层证据、request-response/pub-sub类型、freshness与sequence、直接证据/反证/缺失、初步责任域、补充日志和最小实验。证据不足时写“待验证假设”。
 
-## 本周补充判据
+## 升级与诊断事务
 
 涉及升级分段提交、分层确认或适配输入为空时，按需读取 [具体检查表](references/weekly-methods-2026-12-06.md)；案例参数不作为通用常量。
+
+镜像非空但解包失败、回滚提示与实际动作不符，或 DoIP 例程等待时，读取[升级包识别与例程时序](references/package-and-routine.md)。

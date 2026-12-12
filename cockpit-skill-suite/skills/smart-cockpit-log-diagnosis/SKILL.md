@@ -32,16 +32,19 @@ description: "Use when automotive cockpit evidence spans Android logcat, Yocto o
 | AVM、摄像头无流、主动 stop、ISP/P1 | `avm-video-stream-diagnosis` |
 | STR、suspend、wakeUp、noirq、IRQ 唤醒 | `android-yocto-power-sleep-analysis` |
 | 无声、音频路由、AEC、ASR、功放/A2B | `cockpit-audio-path-diagnosis` |
-| Crash、WDT、复位、VM 被销毁 | `cockpit-stability-crash-reset-diagnosis` |
+| 多应用启动崩溃、类加载或访问拒绝、Crash、WDT、复位、VM 被销毁 | `cockpit-stability-crash-reset-diagnosis` |
 | CPU、内存、I/O、卡顿、调度、降频 | `cockpit-performance-jank-diagnosis` |
 | SGMII、PCS、MDIO、PHY、SerDes 以太网 | `automotive-ethernet-sgmii-diagnosis` |
 | Wi-Fi、蓝牙、热点、CarPlay、HiCar | `wireless-phone-connectivity-diagnosis` |
+| OTA 提交成功后异步失败、整包与子包识别、DoIP 例程等待 | `cross-domain-message-state-diagnosis` |
 | UART/IIC/CAN/RPC、跨域状态不同步 | `cross-domain-message-state-diagnosis` |
 | 开机动画、HMI/Launcher、首帧、启动慢 | `cockpit-boot-hmi-startup-diagnosis` |
 | 日志刷屏、重复调用、轮转、留存不足 | `log-storm-retention-diagnosis` |
 | USB 断开、Type-C、U盘、vold、挂载 | `usb-typec-storage-diagnosis` |
 | VMID、Hypervisor、virtio、TEE、安全域 | `cockpit-virtualization-tee-diagnosis` |
-| DB/KE/NE/HWT/SWT、异常包、PC/LR/栈 | `cockpit-db-ke-forensics` |
+| DB/KE/NE/HWT/SWT、Modem EE、异常包判重、PC/LR/栈 | `cockpit-db-ke-forensics` |
+
+同一采集包可包含多条故障链。先按应用、进程世代、目标与尝试分行，保留来源重叠关系。只有同一输入、对应调用与结果能相互关联时，才合并为共同原因。异常包由取证专项判读，重启范围由稳定性专项确认。
 
 7. 需要项目推进时再组合 `tpm-issue-triage`；需要正式材料时再组合 `tpm-report-5y-8d`。
 

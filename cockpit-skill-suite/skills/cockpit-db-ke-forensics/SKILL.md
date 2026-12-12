@@ -82,3 +82,7 @@ Never force a root cause when integrity, build matching, or causal continuity is
 ## 首个故障、诊断重入和内存内容的证明边界
 
 遇到相关情形时读取 [本周案例沉淀](references/weekly-evidence-2026-11-29.md)；只复用方法，案例参数和责任结论不得跨版本套用。
+
+## AEE 批量判重
+
+多份异常包、Modem ASSERT 或连续复位时，在上述取证顺序基础上按[样本、签名与生命周期](references/aee-recurrence.md)分别计数。

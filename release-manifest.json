@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-13",
   "skills": 21,
-  "changedSkills": 3,
+  "changedSkills": 4,
   "weeklyFormat": "updates/latest.md",
   "rawLogsIncluded": false,
   "files": [
@@ -32,8 +32,8 @@
     },
     {
       "path": "cockpit-skill-suite/SHA256SUMS.txt",
-      "sha256": "1bb650201b09dbb53cdc6f3d37618a3a8cb75c9356704a44b4c8625a8fafc877",
-      "bytes": 13659
+      "sha256": "fa002f3b0e2681c68b2d1af0ce52ba8611619e7ecd78dc14f95aaeb8b500470a",
+      "bytes": 14068
     },
     {
       "path": "cockpit-skill-suite/SKILL-MAP.md",
@@ -206,6 +206,11 @@
       "bytes": 18078
     },
     {
+      "path": "cockpit-skill-suite/skills/cockpit-db-ke-forensics/references/aee-recurrence.md",
+      "sha256": "95a35aa0f3b9478d9d9fbfb2828dcf3022b487d1ee4a3bdf5bb1d874c382d5bc",
+      "bytes": 1939
+    },
+    {
       "path": "cockpit-skill-suite/skills/cockpit-db-ke-forensics/references/diagnostic-playbook.md",
       "sha256": "5c531d71db63cc6385e7e8dfac897a0707afa84bfbbe8534a4df11b866afac94",
       "bytes": 24497
@@ -222,8 +227,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-db-ke-forensics/SKILL.md",
-      "sha256": "308bdb2ae5c1efaf5b321a1682d388a0cec5546f7eb1dda1df3e119a58d9865a",
-      "bytes": 6911
+      "sha256": "127c1124fdc86e22059d3bb6039e330dd6d5b880a79f2fb8b7fa51da9737f791",
+      "bytes": 7096
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-performance-jank-diagnosis/agents/openai.yaml",
@@ -266,6 +271,11 @@
       "bytes": 18078
     },
     {
+      "path": "cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/references/app-linkage.md",
+      "sha256": "96e8aaa7d397927c0f2381286d0af8cf223775d38d9f43937a270cbc18013cc0",
+      "bytes": 2131
+    },
+    {
       "path": "cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/references/diagnostic-playbook.md",
       "sha256": "bc3a7d0970ae57cd1140723efb9ba222092fda00fb72b0c201a7e0ea4e222787",
       "bytes": 16412
@@ -277,8 +287,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md",
-      "sha256": "e3c6e118c3cd98f691d3298a70399619e3b4fd9c19cb9579fbb3be76c77c60d3",
-      "bytes": 5831
+      "sha256": "7505e67c180d70f17e3b0b48ffdf04013aea3fe265ccd86c3e93c9fef2b89354",
+      "bytes": 6083
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-virtualization-tee-diagnosis/agents/openai.yaml",
@@ -321,6 +331,11 @@
       "bytes": 19689
     },
     {
+      "path": "cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/references/package-and-routine.md",
+      "sha256": "bb19e0f09aac430a0463bf45ea2946d4a393c81712ad7c9376a77a4d9e00cfb0",
+      "bytes": 2605
+    },
+    {
       "path": "cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/references/t12t-report-delivery.md",
       "sha256": "957f76c47d27b5bba179519e71da4e38b445449c95b95abf04ad1558d97ac4f2",
       "bytes": 7597
@@ -332,8 +347,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md",
-      "sha256": "96934bedb8ea1e3fbe18cb62e5135d5fa9232b72f1d401a4213253906de59364",
-      "bytes": 4692
+      "sha256": "2b4acaefa3247e3d425f367fc319b1a24657a73b9e0a5761ad0b5b2a9978eadf",
+      "bytes": 5120
     },
     {
       "path": "cockpit-skill-suite/skills/gerrit-to-github-migration/assets/ant-report.css",
@@ -427,8 +442,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md",
-      "sha256": "5a9fb630358901377b2dd10bc740b7e80a6c5b9195b9007fc6a667211cca3c32",
-      "bytes": 4180
+      "sha256": "8b54ec3af0a34d4b7e513ad542c3d84185989b3935022c21f649a25e20962b85",
+      "bytes": 4656
     },
     {
       "path": "cockpit-skill-suite/skills/touch-input-chain-diagnosis/agents/openai.yaml",
@@ -567,8 +582,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "7a01eb8e2bd2db9c1ce7656a2f43cd684dcf048de37018a8c9e3e45976bba370",
-      "bytes": 8663
+      "sha256": "053d26daefe211efea49c3bdd37c6691da7317b489be50174868839c25ff4df1",
+      "bytes": 8557
     },
     {
       "path": "tools/sync_skills.py",
@@ -577,13 +592,13 @@
     },
     {
       "path": "updates/latest.json",
-      "sha256": "bde84d3414e1b396a730bc15bbc1707382da44ba86d87acdd4d08077489e53fe",
-      "bytes": 431
+      "sha256": "51a1e16e73d3b35bb94a5002e668f26cdf3f591236e9fbec28a7b267f7fac0d2",
+      "bytes": 7123
     },
     {
       "path": "updates/latest.md",
-      "sha256": "a30874ad86853391b54cc76346d77e66aa4239a565aff0572299534c04aea179",
-      "bytes": 13389
+      "sha256": "2509706fd43d94d02a47d510c576c8c3bae94ff7970e1e264690947ead73aafc",
+      "bytes": 7631
     }
   ]
 }

@@ -597,8 +597,8 @@
     },
     {
       "path": "updates/latest.md",
-      "sha256": "2509706fd43d94d02a47d510c576c8c3bae94ff7970e1e264690947ead73aafc",
-      "bytes": 7631
+      "sha256": "df110d99dd6d44ed166bd2799fdcc89604f97c58f48bb5faf6c8741fcc28d03d",
+      "bytes": 8645
     }
   ]
 }

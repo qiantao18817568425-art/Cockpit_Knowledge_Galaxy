@@ -1,8 +1,10 @@
 # T12T 本周问题与技能更新记录
 
-北京时间 2026 年 12 月 7 日 00:00 至 12 月 13 日 00:41:39，另补查上期 12 月 6 日 20:04:24 之后的进展。
+北京时间 2026 年 12 月 7 日 00:00 至 12 月 13 日 20:00:03，另补查上期 12 月 6 日 20:04:24 之后的进展。
 
-**4 组新增调查，1 组跨周续办，7 项工程与知识进展。没有新增经修复回归确认关闭的问题。** 按调查任务计数，单独列出尝试轮次、样本和日志记录。同一采集窗口中的应用保留各自的因果链。
+**4 组新增调查，1 组跨周续办，9 项工程与知识进展。没有新增经修复回归确认关闭的问题。** 按调查任务计数，单独列出尝试轮次、样本和日志记录。同一采集窗口中的应用保留各自的因果链。
+
+晚间补查 00:41:39 之后的记录，未发现新的故障调查、结论更正或关闭证据。新增两项工程进展，分别为跨设备知识库复核和项目归档核验。沿用其他设备已提交的技能与提示词，本次补记未另改技能。
 
 本周最需要补齐三类材料。两起升级需同摘要原包与当前识别实现。基带与诊断例程需各自的输入和状态时序。多应用崩溃需匹配制品与首次初始化异常。以下结论来自既有调查、证据回查及本地会话，本轮没有执行实车修复回归。
 
@@ -77,14 +79,15 @@
 5. 12 月 9–10 日将座舱知识库整理为有主题标题的九卷。原交付核对了 1,229 份原文，部分配图依赖外部资料目录。
 6. 12 月 10 日，独立 AEE 判重工具按异常类型细分规则并保留兼容入口。本套件只吸收判据，技能总数保持 21。
 7. 12 月 11–12 日，台架监测设计按有效照片采集跨度和测试阶段区分正常黑场与异常。方案与取证工具的准备不代表台架联调通过。
+8. 12 月 13 日完成知识银河跨设备复核。对比架构分类文件，45 条知识链中有 22 条补充了检索线索、机制或证据边界。对应的技能及提示词变更合并计入本周，未重复登记故障。
+9. 12 月 13 日复核项目归档。8 份旧诊断日志副本已压缩保存，逐份比对 SHA-256 均一致，原始故障证据保留。此次仅核验已有归档，没有再次清理日志。
 
 ## 原有技能的变化
 
-- [smart-cockpit-log-diagnosis](../cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md)　综合日志入口加入升级、例程和多应用分流，避免同一采集包内不同故障被合并。
-- [cross-domain-message-state-diagnosis](../cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md)　跨域消息增加实际选段、索引、候选过滤、版本读回与分阶段确认的核对方法。
+- [smart-cockpit-log-diagnosis](../cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md)　单条日志、截图与多域材料统一先查来源、重复、时基与观测覆盖，再分流升级、例程和多应用问题。
+- [cross-domain-message-state-diagnosis](../cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md)　跨域消息增加实际选段、索引、候选过滤、版本读回与分阶段确认的核对方法，并按信号核对源端、网关缓存与发布。
 - [cockpit-db-ke-forensics](../cockpit-skill-suite/skills/cockpit-db-ke-forensics/SKILL.md)　异常包取证分别统计完整副本、同版本签名和可证实的生命周期。
 - [cockpit-stability-crash-reset-diagnosis](../cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md)　稳定性分析沿首次访问拒绝、类初始化、进程退出与拉起排查，限制跨应用推断。
-
 - [avm-video-stream-diagnosis](../cockpit-skill-suite/skills/avm-video-stream-diagnosis/SKILL.md)　将有帧但未送显与采集停流、业务主动停止和处理停滞分开。
 - [cockpit-audio-path-diagnosis](../cockpit-skill-suite/skills/cockpit-audio-path-diagnosis/SKILL.md)　复核同一音轨的全长交帧与实际听感，分开麦克风输入和回声参考。
 - [cockpit-boot-hmi-startup-diagnosis](../cockpit-skill-suite/skills/cockpit-boot-hmi-startup-diagnosis/SKILL.md)　按启动依赖核对早到请求的拒绝、排队、重试与取消。

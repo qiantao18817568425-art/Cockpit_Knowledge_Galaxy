@@ -46633,6 +46633,17 @@
           "旧版硬件图只提供核查线索。不能把历史芯片、引脚或部署方式直接代入本版本。"
         ]
       },
+      "summary": "先用本车配置确认运行域和连接，再沿用户关注的业务追踪控制、数据和电源三条路径。",
+      "aliases": [
+        "座舱拓扑",
+        "控制链",
+        "数据链",
+        "电源链"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 10,
@@ -46678,17 +46689,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "先用本车配置确认运行域和连接，再沿用户关注的业务追踪控制、数据和电源三条路径。",
-      "aliases": [
-        "座舱拓扑",
-        "控制链",
-        "数据链",
-        "电源链"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -48069,6 +48069,16 @@
           "缺少协议或时基时保留原值。转报故障的模块不能因此直接承担根因责任。"
         ]
       },
+      "summary": "将复位请求方、复位对象、执行者和异常来源分开。",
+      "aliases": [
+        "MCU时基",
+        "心跳丢失",
+        "复位字典"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 20,
@@ -48236,16 +48246,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "将复位请求方、复位对象、执行者和异常来源分开。",
-      "aliases": [
-        "MCU时基",
-        "心跳丢失",
-        "复位字典"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -48277,6 +48277,16 @@
           "截图正常仅说明截图所在位置有内容。背光点亮也不能证明面板收到有效像素。"
         ]
       },
+      "summary": "先明确异常发生在哪块实屏，再追踪内容源、图层、合成、扫描输出和屏端状态。",
+      "aliases": [
+        "背光亮黑屏",
+        "presentFence",
+        "实屏"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 10,
@@ -48873,16 +48883,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "先明确异常发生在哪块实屏，再追踪内容源、图层、合成、扫描输出和屏端状态。",
-      "aliases": [
-        "背光亮黑屏",
-        "presentFence",
-        "实屏"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -48915,6 +48915,17 @@
           "窗口响应超时只能证明未按时完成。仅凭取消事件不能定位硬件丢点。"
         ]
       },
+      "summary": "沿同一手势区分触点上报、框架派发、窗口接收、业务处理和完成回执。",
+      "aliases": [
+        "SYN_DROPPED",
+        "ACTION_CANCEL",
+        "InputDispatcher",
+        "输入超时"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 20,
@@ -48986,17 +48997,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "沿同一手势区分触点上报、框架派发、窗口接收、业务处理和完成回执。",
-      "aliases": [
-        "SYN_DROPPED",
-        "ACTION_CANCEL",
-        "InputDispatcher",
-        "输入超时"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -50366,6 +50366,16 @@
           "卷异常移除或内核断开记录不能单独证明用户实际拔出了设备。"
         ]
       },
+      "summary": "沿物理端口、USB 设备实例、块设备、卷和应用状态区分首个异常层。",
+      "aliases": [
+        "BAD_REMOVAL",
+        "USB disconnect",
+        "异常移除"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 30,
@@ -50757,16 +50767,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "沿物理端口、USB 设备实例、块设备、卷和应用状态区分首个异常层。",
-      "aliases": [
-        "BAD_REMOVAL",
-        "USB disconnect",
-        "异常移除"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -50799,6 +50799,17 @@
           "最早观测点断流不能直接判传感器故障。另一个通道仍有帧也不能证明目标画面正常。"
         ]
       },
+      "summary": "环视无画面可从主动停止、采集或传输停流、ISP 处理停滞、有帧但未送显四条路径排查。",
+      "aliases": [
+        "AVM",
+        "有帧无画面",
+        "P1停滞",
+        "视频掉流"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 10,
@@ -51585,17 +51596,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "环视无画面可从主动停止、采集或传输停流、ISP 处理停滞、有帧但未送显四条路径排查。",
-      "aliases": [
-        "AVM",
-        "有帧无画面",
-        "P1停滞",
-        "视频掉流"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -51672,6 +51672,18 @@
           "全长交帧只确认轨道侧交付。实际听感仍需同窗录音或后级输出证据。"
         ]
       },
+      "summary": "停止时仍为活动状态，不足以证明音轨被提前打断。",
+      "aliases": [
+        "AudioTrack: stop",
+        "frames delivered",
+        "STATE_ACTIVE",
+        "提示音打断",
+        "Echo Reference"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 10,
@@ -52032,18 +52044,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "停止时仍为活动状态，不足以证明音轨被提前打断。",
-      "aliases": [
-        "AudioTrack: stop",
-        "frames delivered",
-        "STATE_ACTIVE",
-        "提示音打断",
-        "Echo Reference"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -52075,6 +52075,16 @@
           "矩阵行列缺项时先核实字段位置，不能靠相邻行补出策略值。"
         ]
       },
+      "summary": "按当前车辆状态、音区、已有音源和插入音源核对仲裁结果。",
+      "aliases": [
+        "音源仲裁",
+        "AudioFocus",
+        "音区路由"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 20,
@@ -52417,16 +52427,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "按当前车辆状态、音区、已有音源和插入音源核对仲裁结果。",
-      "aliases": [
-        "音源仲裁",
-        "AudioFocus",
-        "音区路由"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -52990,6 +52990,17 @@
           "接口关闭后的无效信号值不能倒推断开前信号弱。探测失败也可能发生在关联仍有效时。"
         ]
       },
+      "summary": "区分车机客户端、热点和手机会话，从断开前最后一次有效测量回溯。",
+      "aliases": [
+        "STA",
+        "SoftAP",
+        "断连后RSSI",
+        "手机互联"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 30,
@@ -53167,17 +53178,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "区分车机客户端、热点和手机会话，从断开前最后一次有效测量回溯。",
-      "aliases": [
-        "STA",
-        "SoftAP",
-        "断连后RSSI",
-        "手机互联"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -53209,6 +53209,17 @@
           "接收端值交替不能单独锁定信号源。同窗另一事务的成功应答也不能补齐本次证据。"
         ]
       },
+      "summary": "状态发布、命令应答和执行器反馈分别取证。",
+      "aliases": [
+        "CanService",
+        "Broadcast",
+        "MCU Command Reply",
+        "信号抖动"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 10,
@@ -53416,17 +53427,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "状态发布、命令应答和执行器反馈分别取证。",
-      "aliases": [
-        "CanService",
-        "Broadcast",
-        "MCU Command Reply",
-        "信号抖动"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -53458,6 +53458,17 @@
           "读到器件标识不能证明业务链可用。复位后恢复仍需区分配置、时序和信号条件。"
         ]
       },
+      "summary": "沿实际硬件拓扑分别验证管理访问、串行链、外部端口和系统链路状态。",
+      "aliases": [
+        "SGMII",
+        "MDIO",
+        "carrier",
+        "有线断链"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 20,
@@ -53538,17 +53549,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "沿实际硬件拓扑分别验证管理访问、串行链、外部端口和系统链路状态。",
-      "aliases": [
-        "SGMII",
-        "MDIO",
-        "carrier",
-        "有线断链"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -53750,6 +53750,16 @@
           "编号可复用。销毁后的资源释放告警不能倒推成上一次终止的原因。"
         ]
       },
+      "summary": "使用本次配置和创建记录确认虚拟机角色及实例，再判断生命周期是否延续。",
+      "aliases": [
+        "VMID复用",
+        "VM generation",
+        "进程代次"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 10,
@@ -55076,16 +55086,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "使用本次配置和创建记录确认虚拟机角色及实例，再判断生命周期是否延续。",
-      "aliases": [
-        "VMID复用",
-        "VM generation",
-        "进程代次"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -55118,6 +55118,18 @@
           "启动应答成功只能确认相应阶段。等待超时不证明对端没有执行。"
         ]
       },
+      "summary": "分别核对请求转交、启动确认、最终结果、调用方消费和业务完成。",
+      "aliases": [
+        "DoIP",
+        "诊断例程",
+        "等待超时",
+        "结果晚到",
+        "事务关联"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 20,
@@ -55290,18 +55302,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "分别核对请求转交、启动确认、最终结果、调用方消费和业务完成。",
-      "aliases": [
-        "DoIP",
-        "诊断例程",
-        "等待超时",
-        "结果晚到",
-        "事务关联"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -55380,6 +55380,17 @@
           "屏幕关闭或中断计数增加，均不能单独证明系统已睡着并由该中断唤醒。"
         ]
       },
+      "summary": "每次休眠尝试独立编号，区分软件请求、进入失败和休眠后唤醒。",
+      "aliases": [
+        "suspend attempt",
+        "noirq",
+        "abort",
+        "真实唤醒"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 10,
@@ -55881,17 +55892,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "每次休眠尝试独立编号，区分软件请求、进入失败和休眠后唤醒。",
-      "aliases": [
-        "suspend attempt",
-        "noirq",
-        "abort",
-        "真实唤醒"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -55980,6 +55980,16 @@
           "进程存活、请求接受、首帧提交、屏幕可见和业务就绪需要分别确认。"
         ]
       },
+      "summary": "按实际依赖关系重建启动，保留并行阶段以及先于服务就绪到来的请求。",
+      "aliases": [
+        "早到请求",
+        "ready后重放",
+        "启动依赖"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 30,
@@ -56573,16 +56583,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "按实际依赖关系重建启动，保留并行阶段以及先于服务就绪到来的请求。",
-      "aliases": [
-        "早到请求",
-        "ready后重放",
-        "启动依赖"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -56615,6 +56615,19 @@
           "筛选为空不能直接判缺件。界面显示回滚成功，也需核对本轮是否实际执行了回滚。"
         ]
       },
+      "summary": "升级预处理要区分输入为空、目录读取失败和目录可读但筛选后没有匹配项。",
+      "aliases": [
+        "EOCD",
+        "ZIP中央目录",
+        "子包过滤",
+        "预约升级",
+        "回滚",
+        "版本读回"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 10,
@@ -56918,19 +56931,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "升级预处理要区分输入为空、目录读取失败和目录可读但筛选后没有匹配项。",
-      "aliases": [
-        "EOCD",
-        "ZIP中央目录",
-        "子包过滤",
-        "预约升级",
-        "回滚",
-        "版本读回"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -57291,6 +57291,18 @@
           "单个锚点无法估计漂移。两个误差区间相接或重叠时，只能确认同窗，不能由时间判定因果。"
         ]
       },
+      "summary": "跨系统日志先分运行周期，再用两端可见的同一事件校时。",
+      "aliases": [
+        "跨域对时",
+        "MCUtick",
+        "boottime",
+        "monotonic",
+        "时间漂移"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 20,
@@ -57315,18 +57327,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "跨系统日志先分运行周期，再用两端可见的同一事件校时。",
-      "aliases": [
-        "跨域对时",
-        "MCUtick",
-        "boottime",
-        "monotonic",
-        "时间漂移"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -57358,6 +57358,16 @@
           "整机尚有空闲不排除单核瓶颈。等待统计不能直接换算为目标线程阻塞时长。"
         ]
       },
+      "summary": "先确定工具、单位、在线核数与采样窗口，再解释高负载。",
+      "aliases": [
+        "iowait",
+        "CPU口径",
+        "单核瓶颈"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 10,
@@ -57413,16 +57423,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "先确定工具、单位、在线核数与采样窗口，再解释高负载。",
-      "aliases": [
-        "iowait",
-        "CPU口径",
-        "单核瓶颈"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -57508,6 +57508,21 @@
           "缺行时先查采集范围、轮转与埋点。仅有修复反馈时保留现场结论，未验证的传播环节继续待核。"
         ]
       },
+      "summary": "先确认用户现象与正常预期，再沿一次请求找最后有效输入和首个可证实异常输出。",
+      "aliases": [
+        "日志分析",
+        "查重",
+        "SHA-256",
+        "证据分级",
+        "最早可证实断点",
+        "5Y",
+        "8D",
+        "TPM复盘"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 10,
@@ -58449,21 +58464,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "先确认用户现象与正常预期，再沿一次请求找最后有效输入和首个可证实异常输出。",
-      "aliases": [
-        "日志分析",
-        "查重",
-        "SHA-256",
-        "证据分级",
-        "最早可证实断点",
-        "5Y",
-        "8D",
-        "TPM复盘"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -58495,6 +58495,19 @@
           "同轮两份不同包加一个副本，计三个位置、两个唯一包。缺少独立触发与业务恢复锚点时，事故数待核。"
         ]
       },
+      "summary": "同一异常签名可跨多次启动，同一轮启动也可能生成多个不同包。",
+      "aliases": [
+        "Modem EE",
+        "AEE",
+        "ASSERT",
+        "异常包判重",
+        "签名组",
+        "启动轮次"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 20,
@@ -58516,19 +58529,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "同一异常签名可跨多次启动，同一轮启动也可能生成多个不同包。",
-      "aliases": [
-        "Modem EE",
-        "AEE",
-        "ASSERT",
-        "异常包判重",
-        "签名组",
-        "启动轮次"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -58560,6 +58560,16 @@
           "相同文本可能是不同重试，不能直接去重。打印量最大者未必发起循环。"
         ]
       },
+      "summary": "区分谁触发状态、谁发起重复调用、谁被调用和谁打印日志。",
+      "aliases": [
+        "日志风暴",
+        "轮转重叠",
+        "采集缺口"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 30,
@@ -58581,16 +58591,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "区分谁触发状态、谁发起重复调用、谁被调用和谁打印日志。",
-      "aliases": [
-        "日志风暴",
-        "轮转重叠",
-        "采集缺口"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     },
     {
@@ -58623,6 +58623,17 @@
           "后续找不到类可能来自首次初始化失败。多个应用同窗异常不能单独证明缺少同一个依赖。"
         ]
       },
+      "summary": "应用启动崩溃按应用、进程代次和类加载器分支，回查同一类最早的异常。",
+      "aliases": [
+        "NoSuchMethodError",
+        "NoClassDefFoundError",
+        "ExceptionInInitializerError",
+        "首次初始化"
+      ],
+      "platforms": [
+        "MT8668",
+        "MT8676"
+      ],
       "kind": "architecture_chain",
       "hierarchyLevel": 2,
       "hierarchyOrder": 40,
@@ -58993,17 +59004,6 @@
         "统一时基与 boot/VM generation",
         "逐接口核对输入、状态、输出和完成语义",
         "验证修复及异常恢复并保留可复核证据"
-      ],
-      "summary": "应用启动崩溃按应用、进程代次和类加载器分支，回查同一类最早的异常。",
-      "aliases": [
-        "NoSuchMethodError",
-        "NoClassDefFoundError",
-        "ExceptionInInitializerError",
-        "首次初始化"
-      ],
-      "platforms": [
-        "MT8668",
-        "MT8676"
       ]
     }
   ],

@@ -89,25 +89,40 @@ export function directChildren(graph,nodeId){
   );
 }
 
-function normalizedSourceTitle(value=''){
-  return value.replace(/\s+/g,'').replace(/_V(?=\d)/i,'_V').toLocaleLowerCase();
-}
+export function dedupeSourceClaims(items = []) {
+  const groups = new Map();
 
-function dedupeSourceClaims(items=[]){
-  const rank={page_verified:5,case_verified:5,supporting_context:4,content_indexed:3,indexed:2,needs_review:1};
-  const groups=new Map();
-  for(const item of items){
-    const key=[normalizedSourceTitle(item.title||item.sourceName||item.sourceId),item.platform||'',item.version||''].join('|');
-    const current=groups.get(key);
-    if(!current){groups.set(key,{...item,duplicateCount:1,alternateSourceIds:[]});continue;}
-    current.duplicateCount+=1;
-    current.alternateSourceIds.push(item.sourceId);
-    if((rank[item.status]||0)>(rank[current.status]||0)){
-      const count=current.duplicateCount,alternates=current.alternateSourceIds;
-      Object.assign(current,item,{duplicateCount:count,alternateSourceIds:alternates});
+  for (const item of items) {
+    const hash = item.sha256;
+    const trusted = Boolean(item.sourceId) && /^[a-f0-9]{64}$/i.test(hash || '');
+    const key = trusted
+      ? JSON.stringify([
+          item.sourceId || '',
+          hash.toLowerCase()
+        ])
+      : Symbol();
+
+    const current = groups.get(key);
+
+    if (!current) {
+      groups.set(key, {
+        ...item,
+        pages: [...new Set(item.pages || [])],
+        duplicateCount: 1
+      });
+      continue;
     }
-    current.pages=[...new Set([...(current.pages||[]),...(item.pages||[])])].sort((a,b)=>a-b);
+
+    current.duplicateCount++;
+    current.pages = [
+      ...new Set([...current.pages, ...(item.pages || [])])
+    ].sort((a,b) => a-b);
+
+    if (current.status !== item.status) {
+      current.status = 'needs_review';
+    }
   }
+
   return [...groups.values()];
 }
 

@@ -275,9 +275,10 @@
       "id": "course:day-37",
       "knowledgeIds": [
         "chain:audio-policy-routing",
-        "chain:audio-paths"
+        "chain:audio-paths",
+        "chain:wireless-phone-link"
       ],
-      "basis": "依据课程标题、课程正文主题和端到端技术链进行显式映射；课程发布状态不代表已经掌握。"
+      "basis": "依据课程标题、课程正文主题和端到端技术链进行显式映射；课程发布状态不代表已经掌握。 蓝牙仅关联 Ch12 FLOW-21 的 HFP 通话和 SCO 音频。"
     },
     {
       "id": "course:day-38",

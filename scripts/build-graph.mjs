@@ -293,7 +293,164 @@ const data = {
   },
   nodes:hierarchicalNodes, edges
 };
+function finishR02(g, docs, cases) {
+  const at = id => {
+    const n = g.nodes.find(x => x.id === id);
+    if (!n) throw Error('缺少节点 ' + id);
+    return n;
+  };
+
+  const files = new Map(docs.map(d => [d.id, d]));
+
+  if (files.size !== docs.length) throw Error('来源 ID 重复');
+
+  const bt = '6035c10be62b';
+  const d = files.get(bt);
+  const w = at('chain:wireless-phone-link');
+  const old = at('chain:tbox-connectivity');
+  const unit = at('course:day-37');
+
+  if (d.sha256 !==
+    '6035c10be62bf7dc85227b467a9bef5429074ae8e9df45170e918cafdd40dab6') {
+    throw Error('蓝牙来源身份不匹配');
+  }
+
+  old.sourceClaims = (old.sourceClaims || [])
+    .filter(c => c.sourceId !== bt);
+
+  w.sourceClaims = [
+    ...(w.sourceClaims || []).filter(c => c.sourceId !== bt),
+    {
+      sourceId: bt,
+      title: d.name,
+      platform: d.platform,
+      version: d.version,
+      downloadUrl: d.downloadUrl,
+      ...d.knowledgeMappings[0]
+    }
+  ];
+
+  w.summary =
+    'Ch12 FLOW-21、Day 37 关联 HFP/SCO 通话。' +
+    'DVR 案仅涉及共享服务依赖。Ch13 FLOW-36 是蜂窝远控。' +
+    'A2DP、AVRCP、PBAP、BLE、CarLink、ICCOA、CarLife、DMSDP 的项目实现及验证待核。';
+
+  w.aliases = [...new Set([...(w.aliases || []), '蓝牙', 'SRC0349'])];
+  w.dayIds = [...new Set([...(w.dayIds || []), unit.id])];
+  unit.knowledgeIds = [...new Set([...unit.knowledgeIds, w.id])];
+
+  if (!g.edges.some(e => e.from === w.id && e.to === unit.id)) {
+    g.edges.push({
+      id: 'index:learning:' + w.id + ':' + unit.id,
+      from: w.id,
+      to: unit.id,
+      type: '内容索引',
+      layer: 'index',
+      pathClass: 'index',
+      hiddenByDefault: true
+    });
+  }
+
+  for (const n of g.nodes) {
+    if (n.kind === 'source') {
+      const s = files.get(n.id);
+      if (!s) throw Error('来源未登记 ' + n.id);
+
+      if (n.id === bt) {
+        n.knowledgeIds = s.knowledgeIds;
+        n.knowledgeMappings = s.knowledgeMappings;
+      }
+
+      if (s.contentDigest) n.contentDigest = s.contentDigest;
+
+      if (s.availability === 'archive_unavailable') {
+        n.downloadUrl = null;
+        n.availability = s.availability;
+        n.summary = '不可下载，原件、授权和可达性待核实。';
+      }
+    }
+
+    for (const c of n.sourceClaims || []) {
+      const s = files.get(c.sourceId);
+      if (!s) continue;
+
+      if (c.sha256 && c.sha256 !== s.sha256) {
+        throw Error('来源摘要冲突 ' + c.sourceId);
+      }
+
+      c.sha256 = s.sha256;
+
+      if (s.availability === 'archive_unavailable') {
+        c.downloadUrl = null;
+        c.availability = s.availability;
+      }
+    }
+  }
+
+  const pilot = at('chain:control-data-power');
+  const flow = at('subtopic:power:vm-resume');
+
+  pilot.url = flow.url;
+
+  if (pilot.url !== at('chapter:14').url + '#业务流程-flow-38') {
+    throw Error('FLOW-38 目标不符合已核验章节');
+  }
+
+  pilot.aliases = [...new Set([...(pilot.aliases || []), 'FLOW-38'])];
+  pilot.summary =
+    '分别核对控制应答、当前代数据、实际供电与低功耗驻留。' +
+    'Day 59 §4 E1—E10 独立。Week 18 周六 §3 E1—E9 ' +
+    '仅续接周日 §3 E10—E13。均为教学构造。';
+
+  pilot.dayIds = [
+    'day-38', 'day-58', 'day-59',
+    'week-18-saturday', 'week-18-sunday'
+  ].map(id => {
+    const origin = at(id === 'day-58'
+      ? 'chain:power-lifecycle'
+      : 'chain:str-display-recovery');
+
+    const course = 'course:' + id;
+    if (!origin.dayIds?.includes(course)) {
+      throw Error('已登记的次级索引缺失 ' + course);
+    }
+
+    at(course);
+    return course;
+  });
+
+  for (const to of ['chapter:14', 'chain:str-display-recovery']) {
+    if (!g.edges.some(e => e.from === pilot.id && e.to === to)) {
+      g.edges.push({
+        id: 'index:pilot:' + to,
+        from: pilot.id,
+        to,
+        type: '内容索引',
+        layer: 'index',
+        pathClass: 'index',
+        hiddenByDefault: true
+      });
+    }
+  }
+
+  for (const r of cases.mechanismReports) {
+    const n = at(r.knowledgeId);
+
+    if (n.url !== r.url || n.sourceSha256 !== r.sourceSha256) {
+      throw Error('机制报告身份不匹配 ' + r.knowledgeId);
+    }
+
+    n.verificationStatus = r.verificationStatus;
+  }
+
+  g.meta.referenceMapping.mechanismReports =
+    cases.mechanismReports.length;
+
+  g.meta.subtopicCount =
+    g.nodes.filter(n => n.kind === 'subtopic').length;
+}
+finishR02(data,sourceRegister.documents,caseRegister);
 await mkdir(path.join(projectRoot,'docs'),{recursive:true});
 await writeFile(path.join(projectRoot,'docs','graph.json'),JSON.stringify(data,null,2)+'\n','utf8');
-await writeFile(path.join(projectRoot,'docs','source-register.json'),JSON.stringify(sourceRegister,null,2)+'\n','utf8');
+await writeFile(path.join(projectRoot,'docs','source-register.json'),JSON.stringify({...sourceRegister,documents:sourceRegister.documents.map(({contentDigest,...d})=>d)},null,2)+'\n','utf8');
 console.log(`Graph generated: ${hierarchicalNodes.length} nodes, ${edges.length} edges; ${daily.length} days, ${reviews.length} reviews.`);

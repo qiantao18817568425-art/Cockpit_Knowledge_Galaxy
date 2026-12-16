@@ -152,7 +152,10 @@ test('raw materials have a distinct category and complete classified directory',
 
 test('power management has traceable, detailed learning paths',()=>{
   const branches=graph.nodes.filter(node=>node.kind==='subtopic'&&node.id.startsWith('subtopic:power:'));
-  assert.equal(branches.length,graph.meta.subtopicCount);
+  assert.equal(graph.nodes.filter(n=>n.kind==='subtopic').length,
+    graph.meta.subtopicCount);
+  assert.equal(branches.length,
+    graph.meta.powerCategoryCount+graph.meta.powerPathCount);
   assert.equal(graph.meta.powerCategoryCount,branches.filter(node=>node.depth===1).length);
   assert.equal(graph.meta.powerPathCount,branches.filter(node=>node.depth===2).length);
   assert.ok(graph.meta.powerCategoryCount>=10);

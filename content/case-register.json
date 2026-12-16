@@ -2,6 +2,24 @@
   "version": 2,
   "privacy": "公开案例页面保留脱敏技术事实、证据定位和责任域。sourceSha256 指向本地源报告的版本指纹。分析报告与原始日志分别登记。",
   "summary": {"indexedTopLevelDirectories": 287, "canonicalCaseCount": 9, "reviewedReportCount": 6},
+  "mechanismReports": [
+    {
+      "knowledgeId": "process:android-lmkd-pressure",
+      "title": "Android 16 LMKD 压力回收与业务验证",
+      "url": "case-reports/android-lmkd-memory-pressure.html",
+      "reportDate": "2026-11-06",
+      "sourceSha256": "1DC34ED32F683854AF536D89EDD767B1B5E018A2B28F1BC27DF0E006A9D06CE1",
+      "verificationStatus": "pending"
+    },
+    {
+      "knowledgeId": "process:filesystem-mount-recovery",
+      "title": "虚拟块设备挂载失败与受控恢复",
+      "url": "case-reports/filesystem-mount-recovery-design.html",
+      "reportDate": "2026-10-24",
+      "sourceSha256": "FB56B769D76CAF02DBF7699B69B8D2D6BD93B54E4941811780D037C317276314",
+      "verificationStatus": "pending"
+    }
+  ],
   "cases": [
     {
       "id": "case:display-black", "title": "显示黑屏与画面异常案例索引", "symptom": "显示黑屏、异常颜色、卡死或重启",

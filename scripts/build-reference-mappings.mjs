@@ -60,7 +60,15 @@ const reviewTargets={
 const graph=await readJson('docs/graph.json');
 const known=new Set(graph.nodes.map(node=>node.id));
 const learningNodes=graph.nodes.filter(node=>['lesson','review'].includes(node.kind));
+const curated=new Map(
+  (await readJson('content/learning-mapping.json')).items.map(x=>[x.id,x])
+);
 const learningItems=learningNodes.map(node=>{
+  if(curated.has(node.id)){
+    const item=curated.get(node.id);
+    if(!item.knowledgeIds?.length||item.knowledgeIds.some(id=>!known.has(id)))throw new Error('Invalid curated learning mapping: '+node.id);
+    return item;
+  }
   const day=Number(node.id.match(/^course:day-(\d+)$/)?.[1]);
   const knowledgeIds=Number.isInteger(day)&&day>0?dayTargets[day]:reviewTargets[node.id];
   if(!knowledgeIds?.length)throw new Error(`Missing explicit learning mapping: ${node.id}`);
@@ -117,6 +125,7 @@ function sourceTargets(source){
 }
 const sourceRegister=await readJson('content/source-register.json');
 for(const source of sourceRegister.documents){
+  if(source.knowledgeMappings?.length)continue;
   const targets=sourceTargets(source);
   const status=source.processingState==='indexed'?'indexed':'needs_review';
   source.knowledgeIds=targets;

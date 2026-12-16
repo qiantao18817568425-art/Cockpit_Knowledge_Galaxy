@@ -2395,7 +2395,7 @@
       "category": "camera",
       "platform": "MT8676",
       "version": "unspecified",
-      "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/untagged-7d7c1cf42c40cf03bb90/raw-3ffda3633b49.rar",
+      "downloadUrl": null,
       "indexedPages": 0,
       "processingState": "container_indexed",
       "knowledgeIds": [
@@ -2414,7 +2414,8 @@
         "summary": "当前只有容器或文件登记，未取得可检索正文；不生成技术结论。",
         "representativePages": [],
         "keyTerms": []
-      }
+      },
+      "availability": "archive_unavailable"
     },
     {
       "id": "59ccf9c0f25e",
@@ -4273,7 +4274,7 @@
               "seninf",
               "isp"
             ],
-            "excerpt": "MediaTek Proprietary and Confidential. © 2024 MediaTek Inc. All rights reserved. Unauthorized reproduction or disclosure of this document, in whole or in part, is strictly prohibited. 21 MT8676 Yocto Camera Driver User Manual Confidential B UT test command C:\\Users>adb shell sentest_v4l2 //just search sensor, not streaming [show_Sensors]sensorNum 2 [show_Sen"
+            "excerpt": "MediaTek Proprietary and Confidential. © 2024 MediaTek Inc. All rights reserved. Unauthorized reproduction or disclosure of this document, in whole or in part, is strictly prohibited. 21 MT8676 Yocto Camera Driver User Manual Confidential B UT test command 〔本机路径已脱敏〕>adb shell sentest_v4l2 //just search sensor, not streaming [show_Sensors]sensorNum 2 [show_Sen"
           }
         ]
       }
@@ -7403,19 +7404,19 @@
       "indexedPages": 11,
       "processingState": "indexed",
       "knowledgeIds": [
-        "chain:tbox-connectivity"
+        "chain:wireless-phone-link"
       ],
       "reviewNote": "已读取 11 页可检索正文，并按内容拆分到 1 个知识链；页级参数和现车适用性继续保留核验边界。",
       "knowledgeMappings": [
         {
-          "knowledgeId": "chain:tbox-connectivity",
+          "knowledgeId": "chain:wireless-phone-link",
           "status": "content_indexed",
-          "basis": "映射依据来自正文内容命中与章节上下文，不再只按文件名归类。当前为内容级吸收；车型、版本、接口号、寄存器值和时序仍以原文页级复核为准。",
+          "basis": "SRC0349 完整摘要一致。第 9 页索引涉及蓝牙固件日志。",
           "pages": [
             9
           ],
           "section": "全文检索后的代表页（内容级吸收，参数与时序待逐页复核）",
-          "claim": "已读取 11 页可检索正文；代表页识别到「log、firmware、使用场景和抓取方、hal、hci、host」等内容，并拆入“TBox 运行域与连接”的职责、链路、配置或观测点。"
+          "claim": "蓝牙 HAL、HCI 与固件排查线索。具体协议栈及量产配置待核。"
         }
       ],
       "contentDigest": {
@@ -7438,8 +7439,8 @@
         ],
         "representativePages": [
           {
-            "knowledgeId": "chain:tbox-connectivity",
-            "label": "TBox 运行域与连接",
+            "knowledgeId": "chain:wireless-phone-link",
+            "label": "无线与手机互联",
             "page": 9,
             "score": 10,
             "hits": [],
@@ -13031,7 +13032,7 @@
       "category": "platform",
       "platform": "MT8676",
       "version": "V2.1",
-      "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/untagged-7d7c1cf42c40cf03bb90/raw-e2519aa16e3b.zip",
+      "downloadUrl": null,
       "indexedPages": 0,
       "processingState": "container_indexed",
       "knowledgeIds": [
@@ -13050,7 +13051,8 @@
         "summary": "当前只有容器或文件登记，未取得可检索正文；不生成技术结论。",
         "representativePages": [],
         "keyTerms": []
-      }
+      },
+      "availability": "archive_unavailable"
     },
     {
       "id": "b1c3ea09c6d9",
@@ -17021,7 +17023,7 @@
       "category": "stability",
       "platform": "待确认",
       "version": "unspecified",
-      "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/untagged-7d7c1cf42c40cf03bb90/raw-543e357866a5.rar",
+      "downloadUrl": null,
       "indexedPages": 0,
       "processingState": "container_indexed",
       "knowledgeIds": [
@@ -17040,7 +17042,8 @@
         "summary": "当前只有容器或文件登记，未取得可检索正文；不生成技术结论。",
         "representativePages": [],
         "keyTerms": []
-      }
+      },
+      "availability": "archive_unavailable"
     },
     {
       "id": "e673c34c0d4c",
@@ -21691,7 +21694,7 @@
               "debug",
               "logger"
             ],
-            "excerpt": "MediaTek Proprietary and Confidential. © 2024 MediaTek Inc. All rights reserved. Unauthorized reproduction or disclosure of this document, in whole or in part, is strictly prohibited. 6 MT8676 Yocto Log User Manual Confidential B adb shell journalctl -f --no-tail > C:\\ journal.log -f 表示持续输出 log --no-tail 表示同时输出 log buffer 内容 > C:\\ journal.log 表示将 log 重定向到 PC"
+            "excerpt": "MediaTek Proprietary and Confidential. © 2024 MediaTek Inc. All rights reserved. Unauthorized reproduction or disclosure of this document, in whole or in part, is strictly prohibited. 6 MT8676 Yocto Log User Manual Confidential B adb shell journalctl -f --no-tail > 〔本机路径已脱敏〕 journal.log -f 表示持续输出 log --no-tail 表示同时输出 log buffer 内容 > 〔本机路径已脱敏〕 journal.log 表示将 log 重定向到 PC"
           }
         ]
       }
@@ -22772,7 +22775,7 @@
       "category": "audio",
       "platform": "MT8676",
       "version": "V1.2620.01",
-      "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/untagged-7d7c1cf42c40cf03bb90/raw-5a70e60b5e6d.rar",
+      "downloadUrl": null,
       "indexedPages": 0,
       "processingState": "container_indexed",
       "knowledgeIds": [
@@ -22791,7 +22794,8 @@
         "summary": "当前只有容器或文件登记，未取得可检索正文；不生成技术结论。",
         "representativePages": [],
         "keyTerms": []
-      }
+      },
+      "availability": "archive_unavailable"
     },
     {
       "id": "742b67255442",

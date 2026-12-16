@@ -1,6 +1,6 @@
-import {buildReaderModel,rankSearchResults,readerMarkdown,visibleNodeIds} from './graph-model.js?v=20261018-absorb2';
-import {buildArchitectureLayout,clampLabelX,depthLabelStyle,drillVisibleNodeIds,edgeVisualStyle,fitLabelSize,frontLabelLimit,isProjectedVisible,orbitPose,releaseVelocity,starPulse,visibleLabelIds} from './space-scene.js?v=20261018-absorb2';
-import {markdownDownloadSpec,referenceAction} from './reader-actions.js?v=20261018-absorb2';
+import {buildReaderModel,rankSearchResults,readerMarkdown,visibleNodeIds} from './graph-model.js?v=20261216-r02';
+import {buildArchitectureLayout,clampLabelX,depthLabelStyle,drillVisibleNodeIds,edgeVisualStyle,fitLabelSize,frontLabelLimit,isProjectedVisible,orbitPose,releaseVelocity,starPulse,visibleLabelIds} from './space-scene.js?v=20261216-r02';
+import {markdownDownloadSpec,referenceAction} from './reader-actions.js?v=20261216-r02';
 const canvas = document.querySelector('#galaxy');
 const ctx = canvas.getContext('2d');
 const search = document.querySelector('#search');
@@ -247,6 +247,14 @@ function renderReader(model){
   if(!model.children.length)emptyReader(children,'当前节点没有更下一层的公开节点。');
   for(const child of model.children){const button=document.createElement('button');button.type='button';button.className='drill-card';const title=document.createElement('strong');title.textContent=child.title;const text=document.createElement('span');text.textContent=child.role;button.append(title,text);button.addEventListener('click',()=>showNode(child.id));children.append(button)}
   const learning=document.querySelector('#reader-learning');learning.replaceChildren();
+  if(model.id==='chain:control-data-power'){
+    const link=document.createElement('a');
+    link.className='learning-card';
+    link.href=byId.get(model.id).url;
+    link.textContent='第 14 章 · FLOW-38 · ACC、STR、Suspend、Resume';
+    learning.append(link);
+    appendReaderChip(learning,'专题',byId.get('chain:str-display-recovery'));
+  }
   for(const item of model.courses||[]){const card=document.createElement('button');card.type='button';card.className='learning-card';const title=document.createElement('strong');title.textContent=item.title;const basis=document.createElement('span');basis.textContent=item.basis||'课程内容映射';card.append(title,basis);card.addEventListener('click',()=>showNode(item.id));learning.append(card)}
   if(!model.courses?.length)emptyReader(learning,'当前节点暂无已复核的课程映射。');
   const analysis=document.querySelector('#reader-analysis');analysis.replaceChildren();
@@ -291,7 +299,10 @@ function renderReader(model){
   const observations=document.querySelector('#reader-observations');observations.replaceChildren();
   if(!model.observations.length)emptyReader(observations,'当前没有已吸收的观测点。');else{const list=document.createElement('ul');for(const value of model.observations){const item=document.createElement('li');item.textContent=value;list.append(item)}observations.append(list)}
   const sourceMappings=document.querySelector('#reader-source-mappings');sourceMappings.replaceChildren();
-  for(const item of model.sourceClaims||[]){const card=document.createElement('article');card.className='source-mapping-card';const head=document.createElement('header');const title=document.createElement('strong');title.textContent=`${item.title||item.sourceId}${item.duplicateCount>1?`（已合并 ${item.duplicateCount} 份同名副本）`:''}`;const status=document.createElement('span');status.className='citation-meta';status.textContent=`${item.status||'needs_review'}${item.pages?.length?` · 第 ${item.pages.join('、')} 页`:''}`;head.append(title,status);card.append(head);if(item.claim)appendReason(card,'学习批注',item.claim,'citation-claim');appendReason(card,'映射理由（为什么融入当前专题）',item.basis||'资料索引命中当前知识节点。','citation-why');if(item.section)appendReason(card,'原文章节',item.section,'citation-section');appendReason(card,'证据边界',item.status==='page_verified'?'已逐页核对并登记页码；结论仍受对应车型、版本和章节范围约束。':item.status==='supporting_context'?'已逐页核对，但这里只作为上下文，不直接证明项目接口或现车实现。':item.status==='content_indexed'?'已读取全文文本并提取章节、术语和代表页；具体参数、时序和现车适用性仍需页级复核。':'当前为资料索引映射，不能单独作为页级技术结论。','citation-boundary');if(item.downloadUrl)appendReferenceActions(card,{title:item.title||item.sourceId,url:item.downloadUrl});sourceMappings.append(card)}
+  for(const item of model.sourceClaims||[]){const card=document.createElement('article');card.className='source-mapping-card';const head=document.createElement('header');const title=document.createElement('strong');title.textContent=`${item.title||item.sourceId}${item.duplicateCount>1?`（已合并 ${item.duplicateCount} 条同源声明）`:''}`;const status=document.createElement('span');status.className='citation-meta';status.textContent=`${item.status||'needs_review'}${item.pages?.length?` · 第 ${item.pages.join('、')} 页`:''}`;head.append(title,status);card.append(head);if(item.claim)appendReason(card,'学习批注',item.claim,'citation-claim');appendReason(card,'映射理由（为什么融入当前专题）',item.basis||'资料索引命中当前知识节点。','citation-why');if(item.section)appendReason(card,'原文章节',item.section,'citation-section');appendReason(card,'证据边界',item.status==='page_verified'?'已逐页核对并登记页码；结论仍受对应车型、版本和章节范围约束。':item.status==='supporting_context'?'已逐页核对，但这里只作为上下文，不直接证明项目接口或现车实现。':item.status==='content_indexed'?'已读取全文文本并提取章节、术语和代表页；具体参数、时序和现车适用性仍需页级复核。':'当前为资料索引映射，不能单独作为页级技术结论。','citation-boundary');if(item.downloadUrl)appendReferenceActions(card,{title:item.title||item.sourceId,url:item.downloadUrl});title.textContent+=' · '+(item.sourceId||item.sha256||'标识待核');
+    if(item.availability==='archive_unavailable')
+      appendReason(card,'原件','不可下载，待核实');
+    sourceMappings.append(card)}
   if(!model.sourceClaims?.length)emptyReader(sourceMappings,'当前没有登记到该节点的原始资料映射。');
   const citations=document.querySelector('#reader-citations');citations.replaceChildren();let citationCount=0;
   const represented=new Set();
@@ -370,5 +381,11 @@ try{
   const response=await fetch('./graph.json',{cache:'no-cache'});
   if(!response.ok)throw new Error(`HTTP ${response.status}`);
   prepare(await response.json());
+  function openPilot(){
+    if(location.hash==='#chain:control-data-power')
+      showNode('chain:control-data-power');
+  }
+  addEventListener('hashchange',openPilot);
+  openPilot();
   requestAnimationFrame(frame);
 }catch(error){motionLabel.textContent='图谱加载失败';document.querySelector('#counts').textContent='请检查 graph.json 是否与网页一起发布。';console.error(error)}

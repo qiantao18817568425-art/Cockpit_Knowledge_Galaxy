@@ -59,7 +59,7 @@
         if(related.length){const box=document.createElement('div');box.className='related';box.append(document.createTextNode('关联章节（待核对）：'));
           for(const chapter of related){const link=document.createElement('a');link.href=chapter.url;link.textContent=chapter.title;link.target='_blank';link.rel='noopener noreferrer';box.append(link)}card.append(box)}
         if(item.downloadUrl){const link=document.createElement('a');link.href=item.downloadUrl;link.textContent='下载原件 ↗';link.target='_blank';link.rel='noopener noreferrer';card.append(link)}
-        else{const unavailable=document.createElement('span');unavailable.className='unavailable';unavailable.textContent='下载准备中';card.append(unavailable)}
+        else{const unavailable=document.createElement('span');unavailable.className='unavailable';unavailable.textContent='不可下载，待核实';card.append(unavailable)}
         list.append(card);
       }
     }

@@ -9,7 +9,7 @@
 | **1、座舱知识银河** | [打开 3D 关系图](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/) | 搜索主题、切换中心节点、查看关联和课程顺序。 |
 | **2、座舱架构实践** | [打开架构章节](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html) | 阅读平台、运行域、模块职责与业务链路。 |
 | **3、座舱架构学习** | [打开每日与每周课程](https://qiantao18817568425-art.github.io/Architecture_Learning-/) | 按 Day / Week 学习与复盘。 |
-| **4、原始资料** | [打开分类目录](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/raw-sources.html) | 按 15 个类别检索 299 份去重资料及其图谱关系；299 份原件均可下载。 |
+| **4、原始资料** | [打开分类目录](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/raw-sources.html) | 按 15 个类别检索 299 份去重资料及其图谱关系；保留 295 条下载入口，4 份归档不可下载，待核。 |
 | **5、知识覆盖报告** | [打开覆盖报告](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/knowledge-coverage.html) | 查看 299 份资料的处理状态、平台、分类、压缩包成员与视觉核对队列。 |
 
 图谱和原站均公开发布，无需 GitHub 登录即可阅读。GitHub Pages 使用本仓库 `main` 分支的 `docs/` 目录。
@@ -50,7 +50,7 @@
 
 同步只读取这些公开页面和学习进度文件。原始资料目录由人工维护；自动更新不会覆盖它。本仓库不采集或上传私有日志、异常包、账号信息和内部项目证据。
 
-知识实体和证据位于 [`content/domain-packs`](content/domain-packs)，299 份资料的公开处理登记位于 [`content/source-register.json`](content/source-register.json)。原始资料分类由 [`content/raw-taxonomy.json`](content/raw-taxonomy.json)维护；4 份大文件位于 [GitHub Release](https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/tag/raw-sources-2026-10-16)。状态名、供电策略、跨域握手和唤醒线路是否适用于某辆车，仍须按车型、硬件、软件版本及实车证据确认。
+知识实体和证据位于 [`content/domain-packs`](content/domain-packs)，299 份资料的公开处理登记位于 [`content/source-register.json`](content/source-register.json)。原始资料分类由 [`content/raw-taxonomy.json`](content/raw-taxonomy.json)维护；4 份归档须逐件复核原件、公开授权及可达性。状态名、供电策略、跨域握手和唤醒线路是否适用于某辆车，仍须按车型、硬件、软件版本及实车证据确认。
 
 本地重建与检查（Node.js 即可，无需安装前端依赖）：
 
@@ -74,3 +74,53 @@ node scripts/serve.mjs
 - [安全同步脚本](tools/sync_skills.py)：固定提交、清单/引用核验、备份及本地修改冲突保护；默认只核验，显式 --apply 才写本地。
 - [最新分发清单](release-manifest.json)。公开报告不含原始日志包、车辆或账号身份信息。
 
+
+### CKG-20261216-R02 索引与验收
+
+对照银河 166bb74a、学习库 9a01d8bf。
+
+学习库维护实践正文、FLOW、课程正文和章课映射。
+银河维护知识链、来源身份、技术归属、案例和跨域检索。
+按双方版本及稳定 ID 复核生成页，禁止按展示标题合并原件。
+
+#### P0 来源与公开边界
+
+同一来源须核对完整 SHA-256。保密提示登记为待核，
+不代表已有逐件公开授权。失效归档保留原始身份及台账。
+
+#### P1 三条维护样例
+
+1. 控制、数据、电源。Ch01 §1.5、1.8，Ch14 FLOW-38。
+   Day 38 休眠屏障，Day 58 六流图。Day 59 §4 黑屏 E1—E10 独立。
+   Week 18 周六 §3 E1—E9 仅续接周日 §3 E10—E13。
+   case:display-black 保持症状索引。
+   同一构建和 powerCycle、attempt、boot/VM 代次下，
+   分别核对 ACK、低功耗驻留、供电、当前代帧及门状态新鲜度。
+   单独延迟一个交接，缺少业务结果时不得提前报完成。
+
+2. 设备抽象。Ch02 §2.5、2.7，Ch07 §7.7，Ch18 §18.3。
+   Day 19、41、49。FLOW-40 仅作重连对照。
+   process:filesystem-mount-recovery 是恢复设计专题。
+   case:mt8668-dvr-callback-restart 仅对照回调隔离。
+   按设备、代次和所有者验证旧回调拒绝、在途引用释放、新代有效读写。
+
+3. TBox 远程唤醒。Ch09 §9.6、Ch13 FLOW-34、36。
+   Day 8 和 20 只提供电源、时间背景，Day 39 提供恢复预算。
+   case:network-offline 是症状索引，W3 Modem EE 仅作基带背景。
+   按任务号、唤醒源、启动代次和执行读回核对幂等性、失败终态及回睡。
+
+三项实车验证均待执行。Ch23 §23.8 的关闭证据应包含
+构建、拓扑、触发、正常、恢复、相邻回归工件、评审人和重开条件。
+证据不足维持 pending。
+
+#### 蓝牙与手机互联
+
+6035c10be62b 对应 SRC0349，内容索引指向第 9 页蓝牙固件日志。
+未证实独立 TBox 蓝牙实现。SRC0362 为零字节来源，不建立跨主题关系。
+Ch12 FLOW-21 和 Day 37 仅关联 HFP/SCO 通话。
+A2DP、AVRCP、PBAP、BLE 及国产互联协议栈覆盖待核。
+
+#### 仍待核实
+
+原件逐件公开授权、四份归档匿名下载、未纳入本次试点的章节与课程
+关联、实车修复回归和个人学习掌握程度均须独立取证。

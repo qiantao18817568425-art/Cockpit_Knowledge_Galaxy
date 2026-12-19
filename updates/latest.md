@@ -2,7 +2,9 @@
 
 北京时间 2026 年 12 月 14 日 00:00 至 12 月 20 日 01:01:54。另补查上期 12 月 13 日 20:00:03 之后的进展。
 
-**新增 1 项故障调查，未发现旧案有实质进展，确认关闭 0 项。** 本周另有 3 项工程进展，补记上期截止后 1 项知识库变化。更新原有 21 项技能中的 5 项。
+**新增 2 项故障调查，未发现旧案有实质进展，确认关闭 0 项。** 本周另有 4 项工程进展，补记上期截止后 1 项知识库变化。更新原有 21 项技能中的 6 项。
+
+跨设备补查至北京时间 12 月 20 日 01:15:43。新增 W2 和第 4 项工程核对。W1 沿用原调查，运行轮次、页面重入和总线接收帧分别计数。
 
 ## W1　MT8668 宿主内核为什么反复崩溃
 
@@ -32,6 +34,16 @@ A、E 轮中，TI981 显示监控回调内的延时入队告警分别早于异�
 
 依据为 MT8668_COM16反复KE_分析报告.html，E02–E16，核算.json、核验记录.md 与原调查保留的取证片段。完整串口原件当前未在原路径找到。
 
+## W2　页面重入时局部暗闪与三维内容跳变
+
+同一段外拍中有 6 次重新进入页面。6 次均有三维内容大小或位置跳变，其中 2 次出现明显暗闪。样本来自同一片段，不能外推发生率。
+
+同一任务的 6 次首次场景请求都早于绘制面创建，调用均返回失败。其中一次在创建前请求了两个场景，共计 7 条失败记录。6 次在创建后均有场景值写入，不能从首次失败推断请求丢失。另 4 次具有相同的先后顺序，却未见同样明显的暗闪。
+
+调用时序能定位最早可见的接口异常，尚不能解释暗闪为何只在部分操作出现。外拍和日志只对齐到操作，缺少同步图层合成与实屏记录。
+
+页面与渲染团队先核实请求失败后的重试约定。窗口团队配对快照退场和首个实时帧。测试先对照有无快照，再分别核查背景和相机初值，按两种现象分别验收。
+
 ## 工程与知识进展
 
 1. 12 月 15 日，核对串行器独立出图。DS90UB981-Q1 与 DS90UB983-Q1 手册列有自定义单色、固定八色条和轮播，未列绿、红、蓝三条竖带按指定顺序同屏输出的模式。软件图片仅验证像素，独立出图未做台架验证。依据为 SLUSE46 表 7-624 和 SNLS606 表 7-376。
@@ -40,18 +52,24 @@ A、E 轮中，TI981 显示监控回调内的延时入队告警分别早于异�
 
 3. 12 月 14 日，按计划核对上期发布的技能。21 项技能、113 个文件与当时固定版本一致，未产生文件差异。
 
-4. 补查上期截止后 12 月 13 日 21:19 的知识库变更。新增“候选为空”和“晚到结果”两个检索词，分别引向升级包筛选和跨域结果消费。沿用已有图谱，本周未把这两条检索词计为新故障。
+4. 核对周期 CAN 报文。两种同源导出逐帧一致，合计一个采集窗口。208 帧产生 207 个相邻间隔，中位数为 1 秒。按报告所列全量采集终点，记录在下一预计到达时刻前 22.1 毫秒结束。窗口内未见中断，无法判定实际停发或唤醒来源。需补同版网络管理矩阵、接收状态和同步电源记录。
 
-## 变更的 5 项技能
+5. 补查上期截止后 12 月 13 日 21:19 的知识库变更。新增“候选为空”和“晚到结果”两个检索词，分别引向升级包筛选和跨域结果消费。沿用已有图谱，本周未把这两条检索词计为新故障。
 
-- [smart-cockpit-log-diagnosis](../cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md)　综合日志入口补充串口反复崩溃、串行器测试图和 CAN 回放空白的分流方法。
+## 变更的 6 项技能
+
+- [smart-cockpit-log-diagnosis](../cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md)　综合日志入口补充串口反复崩溃、串行器测试图和 CAN 回放空白的分流方法。补充页面重入和周期报文的分流。
 
 - [cockpit-db-ke-forensics](../cockpit-skill-suite/skills/cockpit-db-ke-forensics/SKILL.md)　异常包取证按每轮的加载位置和指令核对故障点，区分失效写入、对象归属和最初破坏者。
 
 - [cockpit-stability-crash-reset-diagnosis](../cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md)　稳定性诊断把转储和下一轮启动原因归回对应轮次，单列末轮串口中断及未证实的复位。
 
-- [black-flower-freeze-diagnosis](../cockpit-skill-suite/skills/black-flower-freeze-diagnosis/SKILL.md)　显示诊断补充监控任务的创建、续排与退出检查，并区分串行器同屏图案、轮播和上游出图。
+- [black-flower-freeze-diagnosis](../cockpit-skill-suite/skills/black-flower-freeze-diagnosis/SKILL.md)　显示诊断补充监控任务的创建、续排与退出检查，并区分串行器同屏图案、轮播和上游出图。将暗闪与三维内容跳变分开计数和验证。
 
-- [cross-domain-message-state-diagnosis](../cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md)　跨域消息诊断分开验证 CAN 原帧、解码值、缓存、图形布局及原工程回放。
+- [cross-domain-message-state-diagnosis](../cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md)　跨域消息诊断分开验证 CAN 原帧、解码值、缓存、图形布局及原工程回放。补充周期报文、采集边界与唤醒归因的核验方法。
+
+- [cockpit-boot-hmi-startup-diagnosis](../cockpit-skill-suite/skills/cockpit-boot-hmi-startup-diagnosis/SKILL.md)　区分页面重入、场景请求、绘制面就绪与首帧呈现。
+
+知识银河同步补充页面重入、显示交接、周期报文、唤醒证据、内核故障位置和重启轮次。可搜索 `wm_new_intent`、`surfaceCreated`、`停发判定` 或 `转储归属` 查看方法和限制。
 
 [查看全部 21 项技能](../cockpit-skill-suite/skills) · [查看结构化记录](latest.json) · [分析提示词](../prompts/t12t-analysis-full.txt)

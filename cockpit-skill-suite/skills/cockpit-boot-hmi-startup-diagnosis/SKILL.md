@@ -34,6 +34,10 @@ description: Use when automotive cold boot, STR resume, VM recreation, process/s
 10. **解释恢复动作**：重启服务、切页面、唤屏或重建VM后恢复，只说明重建范围，不自动证明根因。
 11. **条件交叉路由**：电源、显示、跨域消息、性能、稳定性或AVM证据成立时组合对应专项，同时保留启动链首个缺失里程碑。
 
+### 已有任务再次进入前台
+
+将 `wm_new_intent` 与任务、实例和恢复回调配对。逐次对照场景首次请求、栈顶状态、返回值、`surfaceCreated`、就绪后重发与首次呈现。按接口约定判断谁负责重试。场景值后来可写只证明状态更新，还需目标图层的提交、呈现和实屏证据。
+
 ## 证据边界
 
 - 把request accepted、service ready、pipeline initialized、first frame submitted/presented、layer visible和HMI ready写成独立结论。

@@ -11891,7 +11891,7 @@
       "id": "3ffda3633b49",
       "name": "CSI.rar",
       "title": "CSI.rar",
-      "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/untagged-7d7c1cf42c40cf03bb90/raw-3ffda3633b49.rar",
+      "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/raw-sources-2026-10-16/raw-3ffda3633b49.rar",
       "platforms": [
         "MT8676"
       ],
@@ -23655,7 +23655,7 @@
       "id": "e2519aa16e3b",
       "name": "P39.A03.H5_V2.1QR对外资料1023.zip",
       "title": "P39.A03.H5_V2.1QR对外资料1023.zip",
-      "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/untagged-7d7c1cf42c40cf03bb90/raw-e2519aa16e3b.zip",
+      "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/raw-sources-2026-10-16/raw-e2519aa16e3b.zip",
       "platforms": [
         "MT8676"
       ],
@@ -28029,7 +28029,7 @@
       "id": "543e357866a5",
       "name": "系统稳定性资料分享.rar",
       "title": "系统稳定性资料分享.rar",
-      "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/untagged-7d7c1cf42c40cf03bb90/raw-543e357866a5.rar",
+      "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/raw-sources-2026-10-16/raw-543e357866a5.rar",
       "platforms": [
         "待确认"
       ],
@@ -34380,7 +34380,7 @@
       "id": "5a70e60b5e6d",
       "name": "Aurisys_exe_V1.2620.01.rar",
       "title": "Aurisys_exe_V1.2620.01.rar",
-      "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/untagged-7d7c1cf42c40cf03bb90/raw-5a70e60b5e6d.rar",
+      "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/raw-sources-2026-10-16/raw-5a70e60b5e6d.rar",
       "platforms": [
         "MT8676"
       ],
@@ -47440,7 +47440,7 @@
         {
           "sourceId": "e2519aa16e3b",
           "title": "P39.A03.H5_V2.1QR对外资料1023.zip",
-          "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/untagged-7d7c1cf42c40cf03bb90/raw-e2519aa16e3b.zip",
+          "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/raw-sources-2026-10-16/raw-e2519aa16e3b.zip",
           "platform": "MT8676",
           "version": "V2.1",
           "knowledgeId": "chain:platform-family",
@@ -51191,7 +51191,7 @@
         {
           "sourceId": "3ffda3633b49",
           "title": "CSI.rar",
-          "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/untagged-7d7c1cf42c40cf03bb90/raw-3ffda3633b49.rar",
+          "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/raw-sources-2026-10-16/raw-3ffda3633b49.rar",
           "platform": "MT8676",
           "version": "unspecified",
           "knowledgeId": "chain:avm-video-flow",
@@ -51927,7 +51927,7 @@
         {
           "sourceId": "5a70e60b5e6d",
           "title": "Aurisys_exe_V1.2620.01.rar",
-          "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/untagged-7d7c1cf42c40cf03bb90/raw-5a70e60b5e6d.rar",
+          "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/raw-sources-2026-10-16/raw-5a70e60b5e6d.rar",
           "platform": "MT8676",
           "version": "V1.2620.01",
           "knowledgeId": "chain:audio-paths",
@@ -59038,7 +59038,7 @@
         {
           "sourceId": "543e357866a5",
           "title": "系统稳定性资料分享.rar",
-          "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/untagged-7d7c1cf42c40cf03bb90/raw-543e357866a5.rar",
+          "downloadUrl": "https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/download/raw-sources-2026-10-16/raw-543e357866a5.rar",
           "platform": "待确认",
           "version": "unspecified",
           "knowledgeId": "chain:stability",

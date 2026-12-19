@@ -372,6 +372,14 @@ export function buildReaderModel(graph,nodeId,{maxRelations=12,maxCitations=12,m
 
 function pageText(pages=[]){const flat=pages.flat?.(Infinity)||pages;return flat.length?`第 ${flat.join('、')} 页`:'页码未标注'}
 
+// Downloaded summaries have no website base URL for relative catalog and report links.
+function markdownLink(url){
+  if(typeof url!=='string'||!url.trim())return '';
+  let target;
+  try{target=new URL(url,'https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/')}catch{return ''}
+  return ['http:','https:'].includes(target.protocol)?'<'+target.href+'>':'';
+}
+
 export function readerMarkdown(model){
   if(!model)return'';
   const scope=[...(model.scope.platforms||[]),model.scope.runtimeDomain,model.scope.version].filter(Boolean).join(' · ')||'未限定';
@@ -395,7 +403,7 @@ export function readerMarkdown(model){
   lines.push('','## 下级节点','');
   if(model.children?.length)for(const child of model.children)lines.push(`- **${child.title}**：${child.role}`);else lines.push('- 当前节点没有更下一层的公开节点。');
   lines.push('','## 课程','');
-  if(model.courses?.length)for(const item of model.courses)lines.push(`- **${item.title}**${item.url?`：${item.url}`:''}`);else lines.push('- 暂无已映射 Day／Week。');
+  if(model.courses?.length)for(const item of model.courses)lines.push(`- **${item.title}**${item.url?`：${markdownLink(item.url)}`:''}`);else lines.push('- 暂无已映射 Day／Week。');
   lines.push('','## 分析','',`- **分析入口：** ${model.analysis.entry}`);
   if(model.analysis.skills?.length)lines.push(`- **适用技能：** ${model.analysis.skills.map(item=>item.id).join('、')}`);else lines.push('- **适用技能：** 待复核。');
   if(model.analysis.possibilities?.length)for(const item of model.analysis.possibilities)lines.push(`- **可能性：** ${item}`);
@@ -405,7 +413,7 @@ export function readerMarkdown(model){
   if(model.cases?.length)for(const item of model.cases){
     lines.push(`- **${item.title||item.symptom}**（${item.caseStatus||item.evidenceState}，置信度：${item.confidence||'待确认'}）：${item.projection?.summary||item.publicSummary}`);
     if(item.projection?.relationReason)lines.push(`  - **映射到本节点的原因：** ${item.projection.relationReason}`);
-    for(const report of item.reportVersions||[])lines.push(`  - **报告版本：** ${report.title}（${report.statusLabel||report.status}）  \n    ${report.url}`);
+    for(const report of item.reportVersions||[])lines.push(`  - **报告版本：** ${report.title}（${report.statusLabel||report.status}）  \n    ${markdownLink(report.url)}`);
   }else lines.push('- 当前没有已公开的脱敏案件摘要。');
   lines.push('','## 技术关系及关联原因','');
   const groups=Object.entries(model.technicalPaths||{});
@@ -416,7 +424,7 @@ export function readerMarkdown(model){
   for(const item of model.cases||[])for(const relation of item.technicalChain||[])lines.push(`- **案例链：${item.title||item.symptom}**：${relation.text}\n  - **故障为何传播：** ${relation.failurePropagation}${item.projection?.relationReason?`\n  - **与本节点的关系：** ${item.projection.relationReason}`:''}`);
   lines.push('','## 原始资料与证据','');
   for(const item of model.cases||[]){
-    for(const report of item.reportVersions||[])lines.push(`- **分析报告：${report.title}**（${report.statusLabel||report.status}）：${report.summary}  \n  ${report.url}`);
+    for(const report of item.reportVersions||[])lines.push(`- **分析报告：${report.title}**（${report.statusLabel||report.status}）：${report.summary}  \n  ${markdownLink(report.url)}`);
     for(const evidence of item.evidence||[])lines.push(`- **${evidence.id} · ${evidence.source}**（${evidence.type}，${evidence.location}）：${evidence.supports}\n  - **证据边界：** ${evidence.boundary}`);
   }
   if(model.sourceClaims?.length)for(const item of model.sourceClaims.slice(0,40)){
@@ -424,7 +432,7 @@ export function readerMarkdown(model){
     if(item.claim)lines.push(`  - **学习批注：** ${item.claim}`);
     if(item.basis)lines.push(`  - **为何用于本专题：** ${item.basis}`);
     if(item.section)lines.push(`  - **原文章节：** ${item.section}`);
-    if(item.downloadUrl)lines.push(`  - ${item.downloadUrl}`);
+    if(item.downloadUrl)lines.push(`  - ${markdownLink(item.downloadUrl)}`);
   }else lines.push('- 当前没有登记到该节点的原始资料映射。');
   lines.push('','> '+model.notice,'','### 补充引用资料与文章','');
   const representedReferenceUrls=new Set();
@@ -434,12 +442,12 @@ export function readerMarkdown(model){
     lines.push(`  - **为什么引用：** ${item.whyCited}`);
     lines.push(`  - **证据边界：** ${item.evidenceBoundary}`);
     for(const support of (item.displaySupports||item.supports||[]).slice(0,5))lines.push(`  - **支撑关系：** ${support.direct?'直接':'相邻'} · ${support.title}`);
-    if(item.url){lines.push(`  - ${item.url}`);representedReferenceUrls.add(item.url)}
+    if(item.url){lines.push(`  - ${markdownLink(item.url)}`);representedReferenceUrls.add(item.url)}
   }
   const articleReferences=model.references.filter(item=>item.kind==='article');
-  for(const item of articleReferences){const platformText=item.platforms?.length?`，适用 ${item.platforms.join('/')}`:'';lines.push(`- **学习文章：${item.title}**（${pageText(item.pages)}，${item.status||'published_article'}${platformText}）${item.summary?`：${item.summary}`:''}\n  - **为什么引用：** ${item.whyCited}\n  - **证据边界：** ${item.evidenceBoundary}  \n  ${item.url}`);representedReferenceUrls.add(item.url)}
+  for(const item of articleReferences){const platformText=item.platforms?.length?`，适用 ${item.platforms.join('/')}`:'';lines.push(`- **学习文章：${item.title}**（${pageText(item.pages)}，${item.status||'published_article'}${platformText}）${item.summary?`：${item.summary}`:''}\n  - **为什么引用：** ${item.whyCited}\n  - **证据边界：** ${item.evidenceBoundary}  \n  ${markdownLink(item.url)}`);representedReferenceUrls.add(item.url)}
   const sourceReferences=model.references.filter(item=>item.kind==='source'&&!representedReferenceUrls.has(item.url));
-  for(const item of sourceReferences){const platformText=item.platforms?.length?`，适用 ${item.platforms.join('/')}`:'';lines.push(`- **原始资料：${item.title}**（${pageText(item.pages)}，${item.status||'source_register'}${platformText}）${item.summary?`：${item.summary}`:''}\n  - **为什么引用：** ${item.whyCited}\n  - **证据边界：** ${item.evidenceBoundary}  \n  ${item.url}`);representedReferenceUrls.add(item.url)}
+  for(const item of sourceReferences){const platformText=item.platforms?.length?`，适用 ${item.platforms.join('/')}`:'';lines.push(`- **原始资料：${item.title}**（${pageText(item.pages)}，${item.status||'source_register'}${platformText}）${item.summary?`：${item.summary}`:''}\n  - **为什么引用：** ${item.whyCited}\n  - **证据边界：** ${item.evidenceBoundary}  \n  ${markdownLink(item.url)}`);representedReferenceUrls.add(item.url)}
   if(!model.citations.length&&!articleReferences.length&&!sourceReferences.length)lines.push('- 当前节点暂无已绑定的页码证据或可加载原始资料。');
   lines.push('','## TPM责任与验证关闭','');
   for(const [label,key] of [['触发','trigger'],['首轮牵头','firstRoundLead'],['直接失效责任','directFailureOwner'],['修复责任','repairOwner'],['接口／恢复策略方','interfaceOwner'],['验证方','verifier'],['关闭判据','closure']])if(model.tpm?.[key])lines.push(`- **${label}：** ${model.tpm[key]}`);

@@ -5,7 +5,7 @@
 - [1. 与稳定性诊断的边界](#1-与稳定性诊断的边界)
 - [2. 强制关联表与时间基准](#2-强制关联表与时间基准)
 - [3. virtqueue 端到端闭环](#3-virtqueue-端到端闭环)
-- [4. virtio_gpu、fence 与 watchdog 链](#4-virtiogpufence-与-watchdog-链)
+- [4. virtio_gpu、fence 与 watchdog 链](#4-virtio_gpufence-与-watchdog-链)
 - [5. VM kill、destroy 与 recreate](#5-vm-killdestroy-与-recreate)
 - [6. TEE 异常分类](#6-tee-异常分类)
 - [7. Cleanup 与取证缺口](#7-cleanup-与取证缺口)

@@ -256,3 +256,16 @@ test('reader exposes embedded courses sources skills cases and TPM closure metad
  for(const heading of ['本层架构','课程','分析','历史日志案例','技术关系及关联原因','原始资料与证据','TPM责任与验证关闭'])assert.match(markdown,new RegExp(heading));
  assert.match(markdown,/尚未.*页级|indexed|needs_review/);
 });
+
+test('exported Markdown links work outside the site without changing online reader addresses',()=>{
+ const model=buildReaderModel(graph,'a');
+ const category='./raw-sources.html?category=power',report='case-reports/example.html#scope';
+ model.references.push({kind:'article',title:'分类',url:category,pages:[]});
+ model.cases=[{title:'案例',reportVersions:[{title:'报告',url:report}]}];
+ const md=readerMarkdown(model);
+ assert.ok(md.includes('<https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/raw-sources.html?category=power>'));
+ assert.equal(md.split('<https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/example.html#scope>').length-1,2);
+ assert.ok(md.includes('<https://example/article>'));
+ assert.equal(model.references.at(-1).url,category);
+ assert.equal(model.cases[0].reportVersions[0].url,report);
+});

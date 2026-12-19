@@ -1,6 +1,6 @@
-import {buildReaderModel,rankSearchResults,readerMarkdown,visibleNodeIds} from './graph-model.js?v=20261018-absorb2';
-import {buildArchitectureLayout,clampLabelX,depthLabelStyle,drillVisibleNodeIds,edgeVisualStyle,fitLabelSize,frontLabelLimit,isProjectedVisible,orbitPose,releaseVelocity,starPulse,visibleLabelIds} from './space-scene.js?v=20261018-absorb2';
-import {markdownDownloadSpec,referenceAction} from './reader-actions.js?v=20261018-absorb2';
+import {buildReaderModel,rankSearchResults,readerMarkdown,visibleNodeIds} from './graph-model.js?v=20261220-links1';
+import {buildArchitectureLayout,clampLabelX,depthLabelStyle,drillVisibleNodeIds,edgeVisualStyle,fitLabelSize,frontLabelLimit,isProjectedVisible,orbitPose,releaseVelocity,starPulse,visibleLabelIds} from './space-scene.js?v=20261220-links1';
+import {downloadName,markdownDownloadSpec,referenceAction} from './reader-actions.js?v=20261220-links1';
 const canvas = document.querySelector('#galaxy');
 const ctx = canvas.getContext('2d');
 const search = document.querySelector('#search');
@@ -206,15 +206,23 @@ function showReference(reference){
   const section=document.querySelector('#reader-preview-section'),frame=document.querySelector('#reader-preview');
   document.querySelector('#reader-preview-title').textContent=reference.title||'资料预览';
   const open=document.querySelector('#reader-preview-open');open.href=action.externalUrl;
-  const download=document.querySelector('#reader-preview-download');download.hidden=!action.canDownload;download.href=action.externalUrl;download.download=reference.title||'原始资料';
+  const download=document.querySelector('#reader-preview-download');download.hidden=!action.canDownload;download.href=action.externalUrl;download.download=downloadName(action.externalUrl,reference.title);
   frame.title=`${reference.title||'资料'}在线预览`;frame.src=action.externalUrl;section.hidden=false;detail.scrollTo({top:Math.max(0,section.offsetTop-12),behavior:reducedMotion?'auto':'smooth'});
 }
 function appendReferenceActions(container,reference){
   const action=referenceAction(reference.url);if(!action.externalUrl)return;
   const actions=document.createElement('div');actions.className='citation-actions';
-  if(action.canLoad){const load=document.createElement('button');load.type='button';load.textContent='页面内加载';load.addEventListener('click',()=>showReference(reference));actions.append(load)}
-  const open=document.createElement('a');open.href=action.externalUrl;open.target='_blank';open.rel='noopener noreferrer';open.textContent='打开原文';actions.append(open);
-  if(action.canDownload){const download=document.createElement('a');download.href=action.externalUrl;download.download=reference.title||'原始资料';download.textContent='下载资料';actions.append(download)}
+  if(action.canLoad){
+    const load=document.createElement('button');load.type='button';load.textContent='页面内加载';load.addEventListener('click',()=>showReference(reference));actions.append(load);
+    const open=document.createElement('a');open.href=action.externalUrl;open.target='_blank';open.rel='noopener noreferrer';open.textContent='打开原文';actions.append(open);
+  }
+  if(action.canDownload){
+    const download=document.createElement('a');download.href=action.externalUrl;
+    download.download=downloadName(action.externalUrl,reference.title);
+    // GitHub release attachments are cross-origin, so browsers may ignore download.
+    if(download.origin!==location.origin){download.target='_blank';download.rel='noopener noreferrer'}
+    download.textContent='下载资料';actions.append(download);
+  }
   container.append(actions);
 }
 function renderReader(model){

@@ -180,3 +180,16 @@ test('three architecture originals are reachable from the galaxy and searchable 
   }
   for (const asset of ['01','02','03']) assert.ok(readme.includes('architecture/assets/'+asset+'.jpg'));
 });
+
+test('public large downloads use the published release tag in every catalogue',async()=>{
+  const large=rawCatalog.documents.filter(d=>d.downloadUrl?.includes('/releases/download/'));
+  assert.ok(large.length>=4);
+  for(const file of ['content/source-register.json','docs/source-register.json','docs/graph.json','docs/raw-sources.json']){
+    const catalogue=await readFile(path.join(projectRoot,file),'utf8');
+    assert.doesNotMatch(catalogue,/\/releases\/download\/untagged-/);
+    for(const item of large){
+      assert.ok(catalogue.includes(item.downloadUrl),file+' '+item.id);
+      assert.ok(item.downloadUrl.endsWith('/raw-'+item.sha256.slice(0,12)+path.extname(item.name).toLowerCase()));
+    }
+  }
+});

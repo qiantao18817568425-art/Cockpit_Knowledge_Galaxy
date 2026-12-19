@@ -32,7 +32,7 @@
     },
     {
       "path": "cockpit-skill-suite/SHA256SUMS.txt",
-      "sha256": "3c2c71655044be3b1b580c6428219e49e70c89114a51770e4199b1e7470433dd",
+      "sha256": "1262897a2691ee39939c5821e0fe95cec37d41c16d2b6ec175d252ddba30636e",
       "bytes": 14068
     },
     {
@@ -302,8 +302,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-virtualization-tee-diagnosis/references/diagnostic-playbook.md",
-      "sha256": "6b1651f34e014646fab944a57a8df96ea3b0114da9e529bf74e108fcf521e4ea",
-      "bytes": 17302
+      "sha256": "d2d45f5bc19df64c89cdce06018691c68c9ef55e3260de68e283602d3a9a5d22",
+      "bytes": 17303
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-virtualization-tee-diagnosis/references/t12t-report-delivery.md",

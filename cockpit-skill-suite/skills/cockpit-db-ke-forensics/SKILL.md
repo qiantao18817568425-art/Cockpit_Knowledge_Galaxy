@@ -85,4 +85,4 @@ Never force a root cause when integrity, build matching, or causal continuity is
 
 ## AEE 批量判重
 
-多份异常包、Modem ASSERT 或连续复位时，在上述取证顺序基础上按[样本、签名与生命周期](references/aee-recurrence.md)分别计数。
+多份异常包、Modem ASSERT、串口反复 Oops 或连续复位时，在上述取证顺序基础上按[样本、签名与生命周期](references/aee-recurrence.md)分别计数。只有串口片段时，标出缺失的异常包、符号和上下文，逐轮比较可核实的故障位置。

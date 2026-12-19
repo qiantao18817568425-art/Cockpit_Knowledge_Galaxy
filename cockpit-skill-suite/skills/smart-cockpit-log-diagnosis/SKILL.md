@@ -29,7 +29,7 @@ description: "日志分析统一入口。适用于单条日志、截图、归档
 
 | 主线 | 专项 Skill |
 |---|---|
-| 黑屏、花屏、白/绿屏、冻帧、闪屏 | `black-flower-freeze-diagnosis` |
+| 黑屏、花屏、白/绿屏、冻帧、闪屏、串行器独立测试图（PATGEN） | `black-flower-freeze-diagnosis` |
 | 触摸、多指、CANCEL、InputReader/InputDispatcher | `touch-input-chain-diagnosis` |
 | AVM、摄像头无流、主动 stop、ISP/P1、有帧无画面 | `avm-video-stream-diagnosis` |
 | STR、suspend、wakeUp、noirq、IRQ 唤醒 | `android-yocto-power-sleep-analysis` |
@@ -39,12 +39,14 @@ description: "日志分析统一入口。适用于单条日志、截图、归档
 | SGMII、PCS、MDIO、PHY、SerDes 以太网 | `automotive-ethernet-sgmii-diagnosis` |
 | Wi-Fi、蓝牙、热点、CarPlay、HiCar | `wireless-phone-connectivity-diagnosis` |
 | OTA 提交成功后异步失败、整包与子包识别、DoIP 例程等待 | `cross-domain-message-state-diagnosis` |
-| UART/IIC/CAN/RPC、跨域状态不同步 | `cross-domain-message-state-diagnosis` |
+| UART/IIC/CAN/RPC、跨域状态不同步、CAN 回放波形缺失 | `cross-domain-message-state-diagnosis` |
 | 开机动画、HMI/Launcher、首帧、启动慢 | `cockpit-boot-hmi-startup-diagnosis` |
 | 日志刷屏、重复调用、轮转、留存不足 | `log-storm-retention-diagnosis` |
 | USB 断开、Type-C、U盘、vold、挂载 | `usb-typec-storage-diagnosis` |
 | VMID、Hypervisor、virtio、TEE、安全域 | `cockpit-virtualization-tee-diagnosis` |
-| DB/KE/NE/HWT/SWT、Modem EE、异常包判重、PC/LR/栈 | `cockpit-db-ke-forensics` |
+| DB/KE/NE/HWT/SWT、串口反复 Oops、Modem EE、异常包判重、PC/LR/栈 | `cockpit-db-ke-forensics` |
+
+一份串口日志跨多轮启动时，先标出刷写或主动复位边界。按启动轮次保留原文件行号和本轮时钟，再由取证专项核对故障指令，稳定性专项核对转储与重启。看到显示监控任务告警时，交给显示专项核对同一工作项的来源和退出过程。
 
 同一采集包可包含多条故障链。先按应用、进程世代、目标与尝试分行，保留来源重叠关系。只有同一输入、对应调用与结果能相互关联时，才合并为共同原因。异常包由取证专项判读，重启范围由稳定性专项确认。
 

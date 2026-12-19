@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "skills": 21,
-  "changedSkills": 9,
+  "changedSkills": 5,
   "weeklyFormat": "updates/latest.md",
   "rawLogsIncluded": false,
   "files": [
@@ -32,7 +32,7 @@
     },
     {
       "path": "cockpit-skill-suite/SHA256SUMS.txt",
-      "sha256": "5507a3325212ec1ead517de30ca48af1b3d113994e39c4a5aa7ed57642d34ca7",
+      "sha256": "1de747246fe435e363bc01742cb150cb3526707bcc463c35686c8676b825aa38",
       "bytes": 14068
     },
     {
@@ -127,8 +127,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/black-flower-freeze-diagnosis/references/diagnostic-playbook.md",
-      "sha256": "6ab61e10652c9d32099a6d21d16da066afebd98cbb281da4261f0f7a5a905c16",
-      "bytes": 17432
+      "sha256": "2519fb1a73c8da3b52f10282ca82c38703813920bceb28f913b17dfac2a7d2dc",
+      "bytes": 19278
     },
     {
       "path": "cockpit-skill-suite/skills/black-flower-freeze-diagnosis/references/t12t-report-delivery.md",
@@ -137,8 +137,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/black-flower-freeze-diagnosis/SKILL.md",
-      "sha256": "42bd41df910075ce3ca46b6e1fddf557ce857d1d97212c25470b61109d25cc4a",
-      "bytes": 3925
+      "sha256": "2ae128b1d1be5d8e8e94467c6de1262a19cf5ae4dde2890c27f0dfb2bc895355",
+      "bytes": 4072
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-audio-path-diagnosis/agents/openai.yaml",
@@ -207,8 +207,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-db-ke-forensics/references/aee-recurrence.md",
-      "sha256": "95a35aa0f3b9478d9d9fbfb2828dcf3022b487d1ee4a3bdf5bb1d874c382d5bc",
-      "bytes": 1939
+      "sha256": "ef4fc4643a629d88fb1b2d90f35b031b6e2e59777e61e9ca4043ef03a7689f64",
+      "bytes": 3092
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-db-ke-forensics/references/diagnostic-playbook.md",
@@ -227,8 +227,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-db-ke-forensics/SKILL.md",
-      "sha256": "127c1124fdc86e22059d3bb6039e330dd6d5b880a79f2fb8b7fa51da9737f791",
-      "bytes": 7096
+      "sha256": "764db13d4d511a962d8fdf972ba1df3fff3b974901e6960e8a02fbccc4d2693d",
+      "bytes": 7227
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-performance-jank-diagnosis/agents/openai.yaml",
@@ -277,8 +277,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/references/diagnostic-playbook.md",
-      "sha256": "bc3a7d0970ae57cd1140723efb9ba222092fda00fb72b0c201a7e0ea4e222787",
-      "bytes": 16412
+      "sha256": "51d301f426cc74560c4f8cc88249aa430862ac8b9dc073eebac9bc8c64384387",
+      "bytes": 17793
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/references/t12t-report-delivery.md",
@@ -287,8 +287,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md",
-      "sha256": "7505e67c180d70f17e3b0b48ffdf04013aea3fe265ccd86c3e93c9fef2b89354",
-      "bytes": 6083
+      "sha256": "2937849e71ccc0ccd08280bfbfc35e4fc925d9d010b492e519b57c01100dcdf7",
+      "bytes": 6212
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-virtualization-tee-diagnosis/agents/openai.yaml",
@@ -327,8 +327,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/references/diagnostic-playbook.md",
-      "sha256": "8fe1743dd5c0bb5fefa43d6316ecd090112f7f6cb936f1c7b5a129542b5a5083",
-      "bytes": 19689
+      "sha256": "69ec8de7cfe2dd4d835817ac1535abb34e518a66c31a88de382afdfe7c1027fb",
+      "bytes": 20726
     },
     {
       "path": "cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/references/package-and-routine.md",
@@ -347,8 +347,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md",
-      "sha256": "879880da96e36ec1c1cdcb84107906d00c44d5f74223a37340152583794aed2d",
-      "bytes": 5424
+      "sha256": "175719157d2bd8f60b3295383ff37d4e66d46952f184fe09a6b76b86006a2dec",
+      "bytes": 5567
     },
     {
       "path": "cockpit-skill-suite/skills/gerrit-to-github-migration/assets/ant-report.css",
@@ -442,8 +442,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md",
-      "sha256": "a005e319bd18aa3229d33ce29298e28a7a6ad9d65d5b0c691c2b37473857b0d3",
-      "bytes": 5162
+      "sha256": "68162b65151cbdcfc621ac390c124c063dbed47333694b1461dbc1752759883b",
+      "bytes": 5560
     },
     {
       "path": "cockpit-skill-suite/skills/touch-input-chain-diagnosis/agents/openai.yaml",
@@ -592,13 +592,13 @@
     },
     {
       "path": "updates/latest.json",
-      "sha256": "226331d5a66e3075d1b8bfcb59a44c34524c6f3ba26fa1a4d5275b0f05c6a790",
-      "bytes": 7969
+      "sha256": "18a7d774992cee4f98e597516459e959d4dca1846a49bb5926ff49fde693e2ad",
+      "bytes": 5824
     },
     {
       "path": "updates/latest.md",
-      "sha256": "977d3d356496b7b2538167495f53658f20f9c5520e0a6ac8f64c49115dba8850",
-      "bytes": 10743
+      "sha256": "b1e644bfa92ebf2490b7eda73fe9cd57e38c57b5d9cb0c3d15856227d015970d",
+      "bytes": 5626
     }
   ]
 }

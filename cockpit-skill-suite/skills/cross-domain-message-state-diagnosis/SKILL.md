@@ -39,6 +39,8 @@ description: Use when automotive UART, SPI, Ethernet, CAN, RPC, channel, session
 
 ## 证据边界
 
+- CAN 离线回放没有波形时，按手册第 3 节先核对源帧、解码、缓存和绘图。不要从空白窗口判定车辆断报。
+
 - 状态发布按信号和时间窗匹配，命令按会话、方向和序号匹配。协议应答、总线活动、执行器反馈与应用消费分列。同窗的另一条应答不能替代本次结果。
 
 - 把“物理链活着”“channel活着”“目标topic新鲜”“consumer状态更新”写成四个独立结论。

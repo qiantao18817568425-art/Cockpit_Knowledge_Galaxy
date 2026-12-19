@@ -34,6 +34,9 @@ description: Use when cockpit software crashes, hangs, restarts, rebuilds an And
 
 ## 强制证据边界
 
+多轮串口记录按手册第 2 节逐轮核对本轮异常、后续转储、下一轮启动原因及真正的重启范围。
+
+
 - `KillAndWait → <VMID> terminated → <VMID> Destroyed → <guest reboot marker>/<VMID> → <VM create/guest boot>` 是同一 VM generation 生命周期结束与重建的直接证据，不是 App kill；具体 marker 和 VMID 按当前项目字典取值。
 - `unexpected answer from TEE` 紧邻 kill，且重复出现 `Create → TEE 异常 → Destroy` 时，提高 TEE/虚拟化优先级；没有 service UUID、command、caller 和调用链时不写最终根因。
 - VM Destroy 后出现的 CMDQ、Mali、GPU、Display warning 默认放入 cleanup/资源释放槽，不能倒推 GPU 触发此前 VM 销毁。

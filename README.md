@@ -12,6 +12,14 @@
 | **4、原始资料** | [打开分类目录](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/raw-sources.html) | 按 15 个类别检索 299 份去重资料及其图谱关系；299 份原件均可下载。 |
 | **5、知识覆盖报告** | [打开覆盖报告](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/knowledge-coverage.html) | 查看 299 份资料的处理状态、平台、分类、压缩包成员与视觉核对队列。 |
 
+## 三张架构原图
+
+点击图片查看原尺寸，也可[进入架构实践对照原图与重绘图](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html#originals)。
+
+| 系统通讯架构 | 系统整体架构 | 安卓架构 |
+| --- | --- | --- |
+| [![系统通讯架构](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/assets/03.jpg)](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/assets/03.jpg) | [![系统整体架构](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/assets/02.jpg)](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/assets/02.jpg) | [![安卓架构](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/assets/01.jpg)](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/assets/01.jpg) |
+
 图谱和原站均公开发布，无需 GitHub 登录即可阅读。GitHub Pages 使用本仓库 `main` 分支的 `docs/` 目录。
 
 报告更新、架构归类及尚待关闭的证据项见 [2026-11-07 分类与闭环复核](docs/knowledge-audit-2026-11-07.md)。

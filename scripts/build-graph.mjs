@@ -94,7 +94,7 @@ for (const number of chapterNumbers) {
   const html = await readFile(path.join(archDir, `${number}.html`), 'utf8');
   const title = plain(html.match(/<title>(.*?)<\/title>/i)?.[1]?.split(' · ')[0] || `${number} 章`);
   const assignedTopics=chapterTopics[number] || classify(title);
-  nodes.push({ id:`chapter:${number}`, title:`${number} ${title}`, kind:'chapter', description:'公开架构正文。主题关联用于导航，不代表当前车型连接已被实车验证。', url:`${siteBase}architecture/${number}.html`, source:'座舱架构实践 · 中文版', topics:assignedTopics });
+  nodes.push({ id:`chapter:${number}`, title:`${number} ${title}`, kind:'chapter', ...(number==='01'?{aliases:['系统通讯架构','系统通信架构','系统整体架构','安卓架构','三张架构原图']}:{}), description:'公开架构正文。主题关联用于导航，不代表当前车型连接已被实车验证。', url:`${siteBase}architecture/${number}.html`, source:'座舱架构实践 · 中文版', topics:assignedTopics });
   for (const topic of assignedTopics) edges.push({ from:`topic:${topic}`, to:`chapter:${number}`, type:'主题归类' });
 }
 

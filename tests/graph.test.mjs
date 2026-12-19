@@ -169,3 +169,14 @@ test('power management has traceable, detailed learning paths',()=>{
     assert.ok(powerTargets.has(target),target);
   }
 });
+
+test('three architecture originals are reachable from the galaxy and searchable by their names',async()=>{
+  const {rankSearchResults}=await import('../docs/graph-model.js');
+  const home=await readFile(path.join(projectRoot,'docs/index.html'),'utf8');
+  const readme=await readFile(path.join(projectRoot,'README.md'),'utf8');
+  assert.ok(home.includes('Architecture_Learning-/architecture/index.html#originals'));
+  for(const name of ['安卓架构','系统整体架构','系统通讯架构','系统通信架构']){
+    assert.ok(rankSearchResults(graph.nodes,name).slice(0,10).some(n=>n.id==='chapter:01'),name);
+  }
+  for (const asset of ['01','02','03']) assert.ok(readme.includes('architecture/assets/'+asset+'.jpg'));
+});

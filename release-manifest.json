@@ -582,8 +582,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "053d26daefe211efea49c3bdd37c6691da7317b489be50174868839c25ff4df1",
-      "bytes": 8557
+      "sha256": "35f27f9825f2b7884dc06839f5c3ac05681a4932cd05fce47f6e4c1d9df43cb4",
+      "bytes": 9470
     },
     {
       "path": "tools/sync_skills.py",

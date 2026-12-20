@@ -2,6 +2,11 @@ name: Update public knowledge graph
 
 on:
   workflow_dispatch:
+    inputs:
+      course_sha:
+        description: Optional expected full SHA of public course main
+        type: string
+        required: false
   push:
     paths:
       - 'scripts/build-graph.mjs'
@@ -20,8 +25,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Read public architecture site source
+        env:
+          MANUAL_EXPECTED_COURSE_SHA: ${{ inputs.course_sha }}
         run: |
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/qiantao18817568425-art/Architecture_Learning-.git upstream
+          expected="$MANUAL_EXPECTED_COURSE_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            expected="$(git log -1 --format=%B | sed -n 's/^Course-SHA: //p' | tail -n 1)"
+          fi
+          if [[ -n "$expected" && ! "$expected" =~ ^[0-9a-f]{40}$ ]]; then
+            echo 'Expected Course SHA must be a full lowercase Git SHA.' >&2
+            exit 1
+          fi
+          git clone --branch main --single-branch --depth 1 --filter=blob:none --sparse https://github.com/qiantao18817568425-art/Architecture_Learning-.git upstream
+          actual="$(git -C upstream rev-parse --verify HEAD)"
+          echo "Course commit: $actual"
+          if [[ -n "$expected" && "$actual" != "$expected" ]]; then
+            echo 'Public Course main differs from the expected release SHA; graph not rebuilt.' >&2
+            exit 1
+          fi
           git -C upstream sparse-checkout set --no-cone docs/index.html docs/architecture/ docs/lessons/ content/learning-progress.json
       - uses: actions/setup-node@v4
         with:

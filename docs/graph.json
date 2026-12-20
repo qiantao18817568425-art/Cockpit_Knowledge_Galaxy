@@ -53027,7 +53027,11 @@
         "STA",
         "SoftAP",
         "断连后RSSI",
-        "手机互联"
+        "手机互联",
+        "蓝牙电话",
+        "HFP",
+        "SCO",
+        "FLOW-21"
       ],
       "platforms": [
         "MT8668",
@@ -53038,6 +53042,7 @@
       "hierarchyOrder": 30,
       "branchType": "architecture-chain",
       "navigationOnly": false,
+      "url": "https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/12.html#业务流程-flow-21",
       "skillIds": [
         "t12t-wireless-phone-link"
       ],
@@ -55942,6 +55947,13 @@
       "layer": "hierarchy",
       "id": "chain:str-display-recovery",
       "title": "STR 唤醒与显示业务恢复",
+      "aliases": [
+        "STR 唤醒后黑屏",
+        "STR唤醒后黑屏",
+        "STR 后黑屏",
+        "唤醒黑屏",
+        "FLOW-38"
+      ],
       "order": 20,
       "primaryParentId": "architecture:power",
       "secondaryParentIds": [
@@ -55966,6 +55978,7 @@
       "hierarchyOrder": 20,
       "branchType": "architecture-chain",
       "navigationOnly": false,
+      "url": "https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#业务流程-flow-38",
       "dayIds": [
         "course:day-38",
         "course:day-39",

@@ -213,6 +213,17 @@ const hierarchy=await loadHierarchy(path.join(projectRoot,'content','hierarchy.j
 const architectureNodes=applyArchitectureTaxonomy(nodes,architectureTaxonomy);
 const hierarchicalNodes=applyHierarchy(architectureNodes,hierarchy);
 const hierarchicalById=new Map(hierarchicalNodes.map(node=>[node.id,node]));
+// Keep the two public teaching links synchronized with the checked-out course.
+for(const [id,file,heading] of [
+  ['chain:str-display-recovery','14.html','业务流程-flow-38'],
+  ['chain:wireless-phone-link','12.html','业务流程-flow-21'],
+]){
+  const coursePage=await readFile(path.join(archDir,file),'utf8');
+  if(!coursePage.includes(`id="${heading}"`))throw Error(`Missing paired heading: ${heading}`);
+  const chain=hierarchicalById.get(id);
+  if(!chain)throw Error(`Missing public teaching chain: ${id}`);
+  chain.url=siteBase+'architecture/'+file+'#'+heading;
+}
 const mergeAbsorption=(node,absorbed)=>{
   if(!node||!absorbed)return;
   Object.assign(node,absorbed,{sourceClaims:[...(absorbed.sourceClaims||[])]});

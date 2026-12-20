@@ -32,7 +32,7 @@
     },
     {
       "path": "cockpit-skill-suite/SHA256SUMS.txt",
-      "sha256": "1262897a2691ee39939c5821e0fe95cec37d41c16d2b6ec175d252ddba30636e",
+      "sha256": "78be2f3e7b0faf6f480771c4b292f46710869f87f95227dc35f7dcb52f643c44",
       "bytes": 14068
     },
     {
@@ -207,8 +207,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-db-ke-forensics/references/aee-recurrence.md",
-      "sha256": "ef4fc4643a629d88fb1b2d90f35b031b6e2e59777e61e9ca4043ef03a7689f64",
-      "bytes": 3092
+      "sha256": "fd46cfaa5b445cf3a4dd1054f62fc16c8c06109ceae3b39b0854171014d96f50",
+      "bytes": 3713
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-db-ke-forensics/references/diagnostic-playbook.md",
@@ -272,8 +272,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/references/app-linkage.md",
-      "sha256": "96e8aaa7d397927c0f2381286d0af8cf223775d38d9f43937a270cbc18013cc0",
-      "bytes": 2131
+      "sha256": "5e9dc29c2b8f3d0bee9e53a35dc5f537ea2a2c7fa3a8db32f25ee682ff646868",
+      "bytes": 2503
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/references/diagnostic-playbook.md",
@@ -592,13 +592,13 @@
     },
     {
       "path": "updates/latest.json",
-      "sha256": "f4653468ce5d6d4326fc7082991fe59e627bdd3711f05a8b620174952ad3fd93",
-      "bytes": 9415
+      "sha256": "d91b32baaa5ddca41c47fb97ea3e1e3c66eb81751aece7b139219eeec7727e37",
+      "bytes": 11242
     },
     {
       "path": "updates/latest.md",
-      "sha256": "6bef61922147c7dc4f99387a159c7f4ad666d62a8cb9c636d67e8673af8e83c8",
-      "bytes": 8887
+      "sha256": "87ee295639047f63433bc12391c5215bb50cf8c2c3148b34ed3665a2aeeb3d07",
+      "bytes": 10351
     }
   ]
 }

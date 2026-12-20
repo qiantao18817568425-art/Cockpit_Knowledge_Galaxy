@@ -1,6 +1,6 @@
 {
   "start": "2026-12-14 00:00:00 +08:00",
-  "cutoff": "2026-12-20 20:02:37 +08:00",
+  "cutoff": "2026-12-20 21:02:10 +08:00",
   "previousCutoff": "2026-12-13 20:00:03 +08:00",
   "technicalWorkItems": 2,
   "newTechnicalWorkItems": 2,
@@ -107,8 +107,8 @@
   ],
   "skillChanges": {
     "smart-cockpit-log-diagnosis": "综合日志入口补充串口反复崩溃、串行器测试图和 CAN 回放空白的分流方法。补充页面重入和周期报文的分流。",
-    "cockpit-db-ke-forensics": "异常包取证按每轮的加载位置和指令核对故障点，区分失效写入、对象归属和最初破坏者。",
-    "cockpit-stability-crash-reset-diagnosis": "稳定性诊断把转储和下一轮启动原因归回对应轮次，单列末轮串口中断及未证实的复位。",
+    "cockpit-db-ke-forensics": "异常包取证按每轮的加载位置和指令核对故障点，区分失效写入、对象归属和最初破坏者。 补充定时器、延时工作项与 ARM64 访存状态检索，以及旧摘录的证据边界。",
+    "cockpit-stability-crash-reset-diagnosis": "稳定性诊断把转储和下一轮启动原因归回对应轮次，单列末轮串口中断及未证实的复位。 核对实际制品来源及构建，模拟导出只验证工具流程。",
     "black-flower-freeze-diagnosis": "显示诊断补充监控任务的创建、续排与退出检查，并区分串行器同屏图案、轮播和上游出图。将暗闪与三维内容跳变分开计数和验证。",
     "cross-domain-message-state-diagnosis": "跨域消息诊断分开验证 CAN 原帧、解码值、缓存、图形布局及原工程回放。补充周期报文、采集边界与唤醒归因的核验方法。",
     "cockpit-boot-hmi-startup-diagnosis": "区分页面重入、场景请求、绘制面就绪与首帧呈现。"
@@ -133,5 +133,62 @@
     "additionalSkillsEditedThisPass": 0,
     "coverage": "按原案合并同周跨设备记录。页面重入与周期报文沿用提交 95fdf76 中的调查结果，原外拍、轨迹和报文未在本次独立复核。课程链接按配套课程 a2792ce 的页面源码核对。"
   },
-  "supportingMaintenance": "虚拟化与 TEE 参考手册仅修正目录锚点，诊断方法未变，不计入六项方法更新。"
+  "supportingMaintenance": "虚拟化与 TEE 参考手册仅修正目录锚点，诊断方法未变，不计入六项方法更新。",
+  "desktopFollowup": {
+    "through": "2026-12-20 21:02:10 +08:00",
+    "priorWeeklyCommit": "166bb74afe3f5ece55f7dffbf94c119555487b56",
+    "recoveredEvidenceForExistingCases": [
+      {
+        "weekEnding": "2026-12-20",
+        "id": "W1",
+        "scope": "本地留存报告摘录、核算与指令窗口，完整原件及匹配符号待补"
+      },
+      {
+        "weekEnding": "2026-12-13",
+        "id": "W1",
+        "scope": "12 份日志来源摘要一致，ZIP 索引断点保持"
+      },
+      {
+        "weekEnding": "2026-12-13",
+        "id": "W2",
+        "scope": "5 份日志来源摘要一致，候选过滤断点保持"
+      },
+      {
+        "weekEnding": "2026-12-13",
+        "id": "W3",
+        "scope": "留存判重及生命周期账本，原始解码样本待补"
+      },
+      {
+        "weekEnding": "2026-12-13",
+        "id": "W4",
+        "scope": "留存的同一 Host 事务摘录，完整双端原件待补"
+      },
+      {
+        "weekEnding": "2026-12-13",
+        "id": "W5",
+        "scope": "9 份异常包副本摘要一致；七个模拟导出对照用于工具流程，实际安装制品待补"
+      }
+    ],
+    "newLocalInvestigations": 0,
+    "newConfirmedClosures": 0,
+    "additionalSkillsEditedThisPass": 2,
+    "updatedExistingKnowledgeChains": [
+      "chain:db-ke-forensics",
+      "chain:stability"
+    ],
+    "addedGraphAliases": [
+      "__run_timer_base",
+      "__queue_delayed_work",
+      "WnR",
+      "模拟导出"
+    ],
+    "logSearchEntries": [
+      "__run_timer_base",
+      "__queue_delayed_work",
+      "WnR"
+    ],
+    "methodSearchEntries": [
+      "模拟导出"
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 # T12T 本周问题与技能更新记录
 
-北京时间 2026 年 12 月 14 日 00:00 至 12 月 20 日 20:02:37。另补查上期 12 月 13 日 20:00:03 之后的进展。
+北京时间 2026 年 12 月 14 日 00:00 至 12 月 20 日 21:02:10。另补查上期 12 月 13 日 20:00:03 之后的进展。
 
 **新增 2 项故障调查，未发现旧案有实质进展，确认关闭 0 项。** 本周另有 6 项工程进展，补记上期截止后 1 项知识库变化。更新原有 21 项技能中的 6 项。
 
@@ -68,9 +68,9 @@ A、E 轮中，TI981 显示监控回调内的延时入队告警分别早于异�
 
 - [smart-cockpit-log-diagnosis](../cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md)　综合日志入口补充串口反复崩溃、串行器测试图和 CAN 回放空白的分流方法。补充页面重入和周期报文的分流。
 
-- [cockpit-db-ke-forensics](../cockpit-skill-suite/skills/cockpit-db-ke-forensics/SKILL.md)　异常包取证按每轮的加载位置和指令核对故障点，区分失效写入、对象归属和最初破坏者。
+- [cockpit-db-ke-forensics](../cockpit-skill-suite/skills/cockpit-db-ke-forensics/SKILL.md)　异常包取证按每轮的加载位置和指令核对故障点，区分失效写入、对象归属和最初破坏者；补充实际日志检索入口及摘录复核的证据边界。
 
-- [cockpit-stability-crash-reset-diagnosis](../cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md)　稳定性诊断把转储和下一轮启动原因归回对应轮次，单列末轮串口中断及未证实的复位。
+- [cockpit-stability-crash-reset-diagnosis](../cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md)　稳定性诊断把转储和下一轮启动原因归回对应轮次，单列末轮串口中断及未证实的复位，并补充真实制品来源及模拟导出验证的证据边界。
 
 - [black-flower-freeze-diagnosis](../cockpit-skill-suite/skills/black-flower-freeze-diagnosis/SKILL.md)　显示诊断补充监控任务的创建、续排与退出检查，并区分串行器同屏图案、轮播和上游出图。将暗闪与三维内容跳变分开计数和验证。
 
@@ -81,5 +81,12 @@ A、E 轮中，TI981 显示监控回调内的延时入队告警分别早于异�
 虚拟化与 TEE 参考手册仅修正目录锚点，诊断方法未变，不计入六项方法更新。晚间沿用已合并的技能内容。
 
 知识银河同步补充页面重入、显示交接、周期报文、唤醒证据、内核故障位置和重启轮次。可搜索 `wm_new_intent`、`surfaceCreated`、`停发判定` 或 `转储归属` 查看方法和限制。
+
+## 12 月 20 日跨设备补查（21:02:10 资料快照）
+
+- 本周 W1 已找到本地留存的终稿、核算与证据卡，复算三轮的相对位置、指令窗口及两轮告警间隔，与已公布的调查结论一致。完整串口原件和匹配产品符号仍待补；这是对旧摘录与核算的复核。
+- 补查[上期周报](https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/166bb74afe3f5ece55f7dffbf94c119555487b56/updates/latest.md)的 W1–W5。上期 W1、W2 分别找回并核对 12、5 份日志来源摘要，两个预处理断点仍各自保留。W3、W4 的留存结果和事务摘录可复核，完整原始材料仍待取得。
+- 上期 W5 找回 9 份异常包副本并核对原调查的摘要。另核到七个制品导出对照场景均基于模拟设备，清单和夹具内容用于验证导出流程。实际运行版应用、系统库及加载顺序仍需匹配实装制品核验。
+- 本轮沿用既有调查编号与窗口，新增独立故障调查 0、确认关闭 0。已更新的 6 项公开技能中，异常取证与稳定性两项补足检索及证据边界，仍为本周 6 项方法变更。知识银河复用原 DB/KE 和稳定性节点，新增 `__run_timer_base`、`__queue_delayed_work`、`WnR` 三个日志检索入口与“模拟导出”方法检索入口。
 
 [查看全部 21 项技能](../cockpit-skill-suite/skills) · [查看结构化记录](latest.json) · [分析提示词](../prompts/t12t-analysis-full.txt)

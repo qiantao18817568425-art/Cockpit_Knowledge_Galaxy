@@ -87,3 +87,37 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #a9d9
 @media(max-width:720px){.workbench{min-height:620px}.controls{top:10px;left:10px;width:170px;padding:11px}.brand{gap:6px;margin-bottom:10px}.brand-orb{width:18px;height:18px}.brand h1{font-size:13px}.brand p{font-size:9px}.motion{top:10px;right:10px;padding:6px;font-size:10px}.detail{position:fixed;inset:0;z-index:6;width:100%;max-width:none;min-width:0;max-height:none;padding:20px 16px 28px;border:0;border-radius:0;background:linear-gradient(145deg,#091425fa,#020711f7)}.detail h2{font-size:22px}.detail p{font-size:15px}.reader-breadcrumb{overflow-x:auto}.reader-children{grid-template-columns:1fr}.drill-card{width:100%}.reader-preview-section iframe{height:58vh}.zoom{right:10px;bottom:10px}.hint{left:10px;bottom:12px;max-width:45%;font-size:9px}.counts{font-size:9px}}
 @media(max-width:400px){.controls{width:148px}.brand h1{font-size:12px}.motion{gap:4px}.motion button{padding:2px 4px}.reader-heading{align-items:flex-start;flex-direction:column}.citation-card header{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Keep the projected canvas full size under the floating controls. */
+#menu-toggle,.controls[hidden]{display:none}
+.controls{width:264px;padding:16px;scrollbar-width:thin}
+.controls :is(.brand p,.results small,.section-label,.sequence,.path-legend,.counts,.source-nav a,.chip,.search-label),
+.motion,.motion button{font-size:12px}
+.controls .chip[aria-pressed=true]{border-color:#80d5ff;background:#184876;color:white}
+.search-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;color:#b6cbea;font-size:12px}
+.search-tools{justify-content:space-between}
+.search-tools button,#menu-toggle{color:#cbebff;border:1px solid #476889;border-radius:8px;background:#10243d;padding:6px 10px;text-decoration:none}
+.search-tools button:hover{background:#214d7a}
+.reader-heading h3{scroll-margin-top:44px}
+.reader-heading h3:focus{outline:1px solid #7fe2cd;outline-offset:4px}
+@media(max-width:720px){
+  .workbench{min-height:0;height:100dvh}
+  #menu-toggle{display:block;left:10px;top:10px;min-height:44px;z-index:5;font-size:14px}
+  .controls{top:64px;width:min(360px,calc(100vw - 20px));max-height:calc(100dvh - 76px);z-index:4;background:#081528f7}
+  .brand h1{font-size:16px}
+  #search{height:44px;font-size:16px}
+  .filter,.controls .chip,.sequence,.source-nav a,.results button{min-height:36px;font-size:14px}
+  .detail-close,.zoom button{width:44px;height:44px}
+  .motion{min-height:44px}
+  .motion button{min-height:34px}
+  .hint{display:none}
+  .detail{overscroll-behavior:contain;overflow-wrap:anywhere}
+}
+
+@media(min-width:721px){
+  #detail:not([hidden])~.zoom{right:calc(min(100vw - 310px,clamp(580px,42vw,700px)) + 32px)}
+  #detail:not([hidden])~.hint{display:none}
+}
+@media(min-width:721px) and (max-width:1020px){
+  #detail:not([hidden])~.zoom{top:16px;bottom:auto;right:220px}
+}

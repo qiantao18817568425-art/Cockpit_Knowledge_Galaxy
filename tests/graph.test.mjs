@@ -9,7 +9,7 @@ const graph = JSON.parse(await readFile(new URL('../docs/graph.json', import.met
 const rawCatalog = JSON.parse(await readFile(new URL('../docs/raw-sources.json', import.meta.url),'utf8'));
 const ids = new Set(graph.nodes.map(n=>n.id));
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const sourceRoot = ['upstream', '../Architecture_Learning-'].map(p=>path.resolve(projectRoot,p)).find(p=>existsSync(path.join(p,'docs','index.html')));
+const sourceRoot = process.env.ARCHITECTURE_SOURCE || ['upstream', '../Architecture_Learning-'].map(p=>path.resolve(projectRoot,p)).find(p=>existsSync(path.join(p,'docs','index.html')));
 
 test('public learning content is complete and traceable',()=>{
   assert.ok(graph.nodes.filter(n=>n.kind==='chapter').length>=25);
@@ -179,6 +179,35 @@ test('three architecture originals are reachable from the galaxy and searchable 
     assert.ok(rankSearchResults(graph.nodes,name).slice(0,10).some(n=>n.id==='chapter:01'),name);
   }
   for (const asset of ['01','02','03']) assert.ok(readme.includes('architecture/assets/'+asset+'.jpg'));
+});
+
+test('DDR chapters are searchable and reachable from the existing architecture chains',async()=>{
+  const {buildReaderModel,rankSearchResults}=await import('../docs/graph-model.js');
+  const readme=await readFile(path.join(projectRoot,'README.md'),'utf8');
+  const byId=new Map(graph.nodes.map(node=>[node.id,node]));
+  const chapters=[
+    ['25','理论带宽',['mtk-compute-resources','resource-budget']],
+    ['26','多屏带宽',['avm-video-flow','display-output','resource-budget']],
+    ['27','并发预算',['resource-budget','mtk-compute-resources']],
+    ['28','带宽优化',['performance-diagnosis','resource-budget','evidence-ledger']]
+  ];
+  for(const [number,keyword,chains] of chapters){
+    const id=`chapter:${number}`,node=byId.get(id);
+    assert.equal(node?.kind,'chapter',id);
+    assert.equal(node.url,`${graph.meta.sourceSite}architecture/${number}.html`);
+    assert.ok(readme.includes(node.url),id);
+    assert.equal(node.primaryParentId,`chain:${chains[0]}`);
+    for(const query of ['DDR','DDR 带宽','DDR带宽',keyword]){
+      assert.ok(rankSearchResults(graph.nodes,query).slice(0,10).some(hit=>hit.id===id),`${query} → ${id}`);
+    }
+    const chapter=buildReaderModel(graph,id);
+    assert.ok(chapter.references.some(item=>item.kind==='article'&&item.url===node.url),id);
+    for(const chain of chains){
+      const model=buildReaderModel(graph,`chain:${chain}`);
+      assert.ok(model.navigation.some(item=>item.relationType==='内容索引'&&item.relatedId===id),`${chain} → ${id}`);
+      assert.ok(!model.courses.some(item=>item.id===id),id);
+    }
+  }
 });
 
 test('public large downloads use the published release tag in every catalogue',async()=>{

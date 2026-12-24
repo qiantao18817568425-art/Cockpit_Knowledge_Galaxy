@@ -3,7 +3,7 @@
     "title": "座舱知识银河",
     "sourceSite": "https://qiantao18817568425-art.github.io/Architecture_Learning-/",
     "sourceUpdatedOn": "2026-11-15",
-    "chapterCount": 25,
+    "chapterCount": 29,
     "lessonCount": 60,
     "reviewCount": 37,
     "subtopicCount": 30,
@@ -35,15 +35,15 @@
       "concreteSources": 299
     },
     "hierarchy": {
-      "nodeCount": 743,
-      "edgeCount": 798,
+      "nodeCount": 747,
+      "edgeCount": 802,
       "maxLevel": 6
     },
     "architecture": {
       "l2Count": 17,
       "l3Count": 45,
       "multiParentL3Count": 42,
-      "l4Count": 233
+      "l4Count": 237
     },
     "layers": {
       "hierarchy": true,
@@ -754,6 +754,191 @@
         "display"
       ],
       "primaryParentId": "chain:system-overview",
+      "hierarchyOrder": 0,
+      "branchType": "chapter",
+      "navigationOnly": true,
+      "hiddenByDefault": true,
+      "hierarchyLevel": 3
+    },
+    {
+      "id": "chapter:25",
+      "title": "25 DDR带宽计算基础",
+      "kind": "chapter",
+      "knowledgeIds": [
+        "chain:mtk-compute-resources",
+        "chain:resource-budget"
+      ],
+      "aliases": [
+        "DDR 带宽计算",
+        "DDR带宽计算",
+        "内存带宽",
+        "MT/s",
+        "GB/s"
+      ],
+      "knowledge": {
+        "role": "从传输速率和总数据位宽计算 DDR 理论带宽，区分内存容量、带宽和业务可用预算。",
+        "input": [
+          "每引脚传输速率、已启用通道及各通道的数据位宽"
+        ],
+        "mechanism": [
+          "同速通道的理论带宽（GB/s）= 每引脚传输速率（MT/s）× 总数据位宽（bit）÷ 8 ÷ 1000。MT/s 已计入双倍数据传输。"
+        ],
+        "output": [
+          "以十进制 GB/s 表示的理论峰值"
+        ],
+        "observations": [
+          "核对板级通道配置、工作档位和速率单位。"
+        ],
+        "limits": [
+          "持续可用带宽还需在目标读写负载下实测。"
+        ]
+      },
+      "description": "从传输速率和总数据位宽计算 DDR 理论带宽，区分内存容量、带宽和业务可用预算。",
+      "url": "https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/25.html",
+      "source": "座舱架构实践 · 中文版",
+      "topics": [
+        "system"
+      ],
+      "primaryParentId": "chain:mtk-compute-resources",
+      "hierarchyOrder": 0,
+      "branchType": "chapter",
+      "navigationOnly": true,
+      "hiddenByDefault": true,
+      "hierarchyLevel": 3
+    },
+    {
+      "id": "chapter:26",
+      "title": "26 多摄像头与多屏带宽计算",
+      "kind": "chapter",
+      "knowledgeIds": [
+        "chain:avm-video-flow",
+        "chain:display-output",
+        "chain:resource-budget"
+      ],
+      "aliases": [
+        "多摄像头 DDR 带宽",
+        "多屏DDR带宽",
+        "摄像头带宽",
+        "扫描输出",
+        "stride"
+      ],
+      "knowledge": {
+        "role": "沿摄像头采集、拼接、合成和多屏扫描路径，逐段列出帧缓冲区的读写量。",
+        "input": [
+          "各路图像格式、行跨度、帧率、各屏刷新率及实际处理路径"
+        ],
+        "mechanism": [
+          "区分生产者写入和各消费者读取，按每次访问的字节数和每秒访问次数分项求和。"
+        ],
+        "output": [
+          "每条通路的读写明细与合计带宽"
+        ],
+        "observations": [
+          "核对共享缓冲区、额外拷贝、合成方式和实际扫描次数。"
+        ],
+        "limits": [
+          "共享缓冲区仍可能被多次读取。缓存和压缩也会改变控制器测得的流量。"
+        ]
+      },
+      "description": "沿摄像头采集、拼接、合成和多屏扫描路径，逐段列出帧缓冲区的读写量。",
+      "url": "https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/26.html",
+      "source": "座舱架构实践 · 中文版",
+      "topics": [
+        "camera",
+        "display"
+      ],
+      "primaryParentId": "chain:avm-video-flow",
+      "hierarchyOrder": 0,
+      "branchType": "chapter",
+      "navigationOnly": true,
+      "hiddenByDefault": true,
+      "hierarchyLevel": 3
+    },
+    {
+      "id": "chapter:27",
+      "title": "27 整机并发预算与平台选型",
+      "kind": "chapter",
+      "knowledgeIds": [
+        "chain:resource-budget",
+        "chain:mtk-compute-resources"
+      ],
+      "aliases": [
+        "DDR 带宽预算",
+        "DDR带宽选型",
+        "整机并发预算",
+        "带宽余量"
+      ],
+      "knowledge": {
+        "role": "按同一时间窗内并发的业务估算整机带宽需求，比较候选平台的可用余量。",
+        "input": [
+          "并发场景、业务读写明细、候选平台的持续带宽与预留目标"
+        ],
+        "mechanism": [
+          "分开核算持续负载和短时峰值，去除重复统计后再与同条件的可用预算比较。"
+        ],
+        "output": [
+          "各候选平台的场景余量与待验证项"
+        ],
+        "observations": [
+          "核对温度、工作频率、读写比例和采样窗口。"
+        ],
+        "limits": [
+          "选型还需检查关键业务的时延和帧截止时间。"
+        ]
+      },
+      "description": "按同一时间窗内并发的业务估算整机带宽需求，比较候选平台的可用余量。",
+      "url": "https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/27.html",
+      "source": "座舱架构实践 · 中文版",
+      "topics": [
+        "system"
+      ],
+      "primaryParentId": "chain:resource-budget",
+      "hierarchyOrder": 0,
+      "branchType": "chapter",
+      "navigationOnly": true,
+      "hiddenByDefault": true,
+      "hierarchyLevel": 3
+    },
+    {
+      "id": "chapter:28",
+      "title": "28 DDR带宽优化与实测闭环",
+      "kind": "chapter",
+      "knowledgeIds": [
+        "chain:performance-diagnosis",
+        "chain:resource-budget",
+        "chain:evidence-ledger"
+      ],
+      "aliases": [
+        "DDR 带宽优化",
+        "DDR带宽实测",
+        "带宽计数器",
+        "零拷贝"
+      ],
+      "knowledge": {
+        "role": "用同场景对照实验验证 DDR 带宽优化收益，并检查相邻业务是否受影响。",
+        "input": [
+          "基线与优化方案、访问路径、控制器计数器定义和业务验收目标"
+        ],
+        "mechanism": [
+          "一次改变一个条件，在相同采样窗口内对照实际读写流量、帧时延和丢帧情况。"
+        ],
+        "output": [
+          "优化前后的带宽差值、业务表现与回归结果"
+        ],
+        "observations": [
+          "记录采样周期、频率、温度、图像质量与关键帧交付情况。"
+        ],
+        "limits": [
+          "流量下降可能来自少出帧，需先确认输出质量和工作量可比。"
+        ]
+      },
+      "description": "用同场景对照实验验证 DDR 带宽优化收益，并检查相邻业务是否受影响。",
+      "url": "https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/28.html",
+      "source": "座舱架构实践 · 中文版",
+      "topics": [
+        "diagnosis"
+      ],
+      "primaryParentId": "chain:performance-diagnosis",
       "hierarchyOrder": 0,
       "branchType": "chapter",
       "navigationOnly": true,
@@ -59326,6 +59511,121 @@
     },
     {
       "from": "topic:system",
+      "to": "chapter:25",
+      "type": "主题归类"
+    },
+    {
+      "id": "index:chain:mtk-compute-resources:chapter:25",
+      "from": "chain:mtk-compute-resources",
+      "to": "chapter:25",
+      "type": "内容索引",
+      "pathClass": "index",
+      "layer": "index",
+      "hiddenByDefault": true
+    },
+    {
+      "id": "index:chain:resource-budget:chapter:25",
+      "from": "chain:resource-budget",
+      "to": "chapter:25",
+      "type": "内容索引",
+      "pathClass": "index",
+      "layer": "index",
+      "hiddenByDefault": true
+    },
+    {
+      "from": "topic:camera",
+      "to": "chapter:26",
+      "type": "主题归类"
+    },
+    {
+      "from": "topic:display",
+      "to": "chapter:26",
+      "type": "主题归类"
+    },
+    {
+      "id": "index:chain:avm-video-flow:chapter:26",
+      "from": "chain:avm-video-flow",
+      "to": "chapter:26",
+      "type": "内容索引",
+      "pathClass": "index",
+      "layer": "index",
+      "hiddenByDefault": true
+    },
+    {
+      "id": "index:chain:display-output:chapter:26",
+      "from": "chain:display-output",
+      "to": "chapter:26",
+      "type": "内容索引",
+      "pathClass": "index",
+      "layer": "index",
+      "hiddenByDefault": true
+    },
+    {
+      "id": "index:chain:resource-budget:chapter:26",
+      "from": "chain:resource-budget",
+      "to": "chapter:26",
+      "type": "内容索引",
+      "pathClass": "index",
+      "layer": "index",
+      "hiddenByDefault": true
+    },
+    {
+      "from": "topic:system",
+      "to": "chapter:27",
+      "type": "主题归类"
+    },
+    {
+      "id": "index:chain:resource-budget:chapter:27",
+      "from": "chain:resource-budget",
+      "to": "chapter:27",
+      "type": "内容索引",
+      "pathClass": "index",
+      "layer": "index",
+      "hiddenByDefault": true
+    },
+    {
+      "id": "index:chain:mtk-compute-resources:chapter:27",
+      "from": "chain:mtk-compute-resources",
+      "to": "chapter:27",
+      "type": "内容索引",
+      "pathClass": "index",
+      "layer": "index",
+      "hiddenByDefault": true
+    },
+    {
+      "from": "topic:diagnosis",
+      "to": "chapter:28",
+      "type": "主题归类"
+    },
+    {
+      "id": "index:chain:performance-diagnosis:chapter:28",
+      "from": "chain:performance-diagnosis",
+      "to": "chapter:28",
+      "type": "内容索引",
+      "pathClass": "index",
+      "layer": "index",
+      "hiddenByDefault": true
+    },
+    {
+      "id": "index:chain:resource-budget:chapter:28",
+      "from": "chain:resource-budget",
+      "to": "chapter:28",
+      "type": "内容索引",
+      "pathClass": "index",
+      "layer": "index",
+      "hiddenByDefault": true
+    },
+    {
+      "id": "index:chain:evidence-ledger:chapter:28",
+      "from": "chain:evidence-ledger",
+      "to": "chapter:28",
+      "type": "内容索引",
+      "pathClass": "index",
+      "layer": "index",
+      "hiddenByDefault": true
+    },
+    {
+      "from": "topic:system",
       "to": "course:day-1",
       "type": "主题归类"
     },
@@ -72497,6 +72797,42 @@
       "id": "hierarchy:chain:system-overview:chapter:24",
       "from": "chain:system-overview",
       "to": "chapter:24",
+      "type": "primary_contains",
+      "pathClass": "hierarchy",
+      "layer": "hierarchy",
+      "navigationOnly": true
+    },
+    {
+      "id": "hierarchy:chain:mtk-compute-resources:chapter:25",
+      "from": "chain:mtk-compute-resources",
+      "to": "chapter:25",
+      "type": "primary_contains",
+      "pathClass": "hierarchy",
+      "layer": "hierarchy",
+      "navigationOnly": true
+    },
+    {
+      "id": "hierarchy:chain:avm-video-flow:chapter:26",
+      "from": "chain:avm-video-flow",
+      "to": "chapter:26",
+      "type": "primary_contains",
+      "pathClass": "hierarchy",
+      "layer": "hierarchy",
+      "navigationOnly": true
+    },
+    {
+      "id": "hierarchy:chain:resource-budget:chapter:27",
+      "from": "chain:resource-budget",
+      "to": "chapter:27",
+      "type": "primary_contains",
+      "pathClass": "hierarchy",
+      "layer": "hierarchy",
+      "navigationOnly": true
+    },
+    {
+      "id": "hierarchy:chain:performance-diagnosis:chapter:28",
+      "from": "chain:performance-diagnosis",
+      "to": "chapter:28",
       "type": "primary_contains",
       "pathClass": "hierarchy",
       "layer": "hierarchy",

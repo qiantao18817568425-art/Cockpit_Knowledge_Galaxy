@@ -56,7 +56,61 @@ const chapterTopics = {
   '05':['cross','diagnosis'],'06':['android'],'07':['yocto'],'08':['mcu','power'],'09':['tbox','power'],
   '10':['mcu','cross'],'11':['display','camera'],'12':['audio'],'13':['tbox','cross'],
   '14':['power'],'15':['diagnosis','power'],'16':['diagnosis'],'17':['system'],'18':['yocto'],
-  '19':['camera'],'20':['cross'],'21':['diagnosis'],'22':['diagnosis'],'23':['diagnosis','power'],'24':['power','display']
+  '19':['camera'],'20':['cross'],'21':['diagnosis'],'22':['diagnosis'],'23':['diagnosis','power'],'24':['power','display'],
+  '25':['system'],'26':['camera','display'],'27':['system'],'28':['diagnosis']
+};
+
+// Architecture chapters have their own reading links. Only Day/Week units enter the course sequence.
+const chapterGuides = {
+  '01':{aliases:['系统通讯架构','系统通信架构','系统整体架构','安卓架构','三张架构原图']},
+  '25':{
+    knowledgeIds:['chain:mtk-compute-resources','chain:resource-budget'],
+    aliases:['DDR 带宽计算','DDR带宽计算','内存带宽','MT/s','GB/s'],
+    knowledge:{
+      role:'从传输速率和总数据位宽计算 DDR 理论带宽，区分内存容量、带宽和业务可用预算。',
+      input:['每引脚传输速率、已启用通道及各通道的数据位宽'],
+      mechanism:['同速通道的理论带宽（GB/s）= 每引脚传输速率（MT/s）× 总数据位宽（bit）÷ 8 ÷ 1000。MT/s 已计入双倍数据传输。'],
+      output:['以十进制 GB/s 表示的理论峰值'],
+      observations:['核对板级通道配置、工作档位和速率单位。'],
+      limits:['持续可用带宽还需在目标读写负载下实测。']
+    }
+  },
+  '26':{
+    knowledgeIds:['chain:avm-video-flow','chain:display-output','chain:resource-budget'],
+    aliases:['多摄像头 DDR 带宽','多屏DDR带宽','摄像头带宽','扫描输出','stride'],
+    knowledge:{
+      role:'沿摄像头采集、拼接、合成和多屏扫描路径，逐段列出帧缓冲区的读写量。',
+      input:['各路图像格式、行跨度、帧率、各屏刷新率及实际处理路径'],
+      mechanism:['区分生产者写入和各消费者读取，按每次访问的字节数和每秒访问次数分项求和。'],
+      output:['每条通路的读写明细与合计带宽'],
+      observations:['核对共享缓冲区、额外拷贝、合成方式和实际扫描次数。'],
+      limits:['共享缓冲区仍可能被多次读取。缓存和压缩也会改变控制器测得的流量。']
+    }
+  },
+  '27':{
+    knowledgeIds:['chain:resource-budget','chain:mtk-compute-resources'],
+    aliases:['DDR 带宽预算','DDR带宽选型','整机并发预算','带宽余量'],
+    knowledge:{
+      role:'按同一时间窗内并发的业务估算整机带宽需求，比较候选平台的可用余量。',
+      input:['并发场景、业务读写明细、候选平台的持续带宽与预留目标'],
+      mechanism:['分开核算持续负载和短时峰值，去除重复统计后再与同条件的可用预算比较。'],
+      output:['各候选平台的场景余量与待验证项'],
+      observations:['核对温度、工作频率、读写比例和采样窗口。'],
+      limits:['选型还需检查关键业务的时延和帧截止时间。']
+    }
+  },
+  '28':{
+    knowledgeIds:['chain:performance-diagnosis','chain:resource-budget','chain:evidence-ledger'],
+    aliases:['DDR 带宽优化','DDR带宽实测','带宽计数器','零拷贝'],
+    knowledge:{
+      role:'用同场景对照实验验证 DDR 带宽优化收益，并检查相邻业务是否受影响。',
+      input:['基线与优化方案、访问路径、控制器计数器定义和业务验收目标'],
+      mechanism:['一次改变一个条件，在相同采样窗口内对照实际读写流量、帧时延和丢帧情况。'],
+      output:['优化前后的带宽差值、业务表现与回归结果'],
+      observations:['记录采样周期、频率、温度、图像质量与关键帧交付情况。'],
+      limits:['流量下降可能来自少出帧，需先确认输出质量和工作量可比。']
+    }
+  }
 };
 
 const keywordTopics = [
@@ -94,8 +148,14 @@ for (const number of chapterNumbers) {
   const html = await readFile(path.join(archDir, `${number}.html`), 'utf8');
   const title = plain(html.match(/<title>(.*?)<\/title>/i)?.[1]?.split(' · ')[0] || `${number} 章`);
   const assignedTopics=chapterTopics[number] || classify(title);
-  nodes.push({ id:`chapter:${number}`, title:`${number} ${title}`, kind:'chapter', ...(number==='01'?{aliases:['系统通讯架构','系统通信架构','系统整体架构','安卓架构','三张架构原图']}:{}), description:'公开架构正文。主题关联用于导航，不代表当前车型连接已被实车验证。', url:`${siteBase}architecture/${number}.html`, source:'座舱架构实践 · 中文版', topics:assignedTopics });
-  for (const topic of assignedTopics) edges.push({ from:`topic:${topic}`, to:`chapter:${number}`, type:'主题归类' });
+  const id=`chapter:${number}`,guide=chapterGuides[number];
+  nodes.push({ id, title:`${number} ${title}`, kind:'chapter', ...guide,
+    description:guide?.knowledge?.role||'公开架构正文。主题关联用于导航，不代表当前车型连接已被实车验证。',
+    url:`${siteBase}architecture/${number}.html`, source:'座舱架构实践 · 中文版', topics:assignedTopics, primaryParentId:guide?.knowledgeIds?.[0] });
+  for (const topic of assignedTopics) edges.push({ from:`topic:${topic}`, to:id, type:'主题归类' });
+  for (const chain of guide?.knowledgeIds||[]) edges.push({
+    id:`index:${chain}:${id}`, from:chain, to:id, type:'内容索引', pathClass:'index', layer:'index', hiddenByDefault:true
+  });
 }
 
 const home = await readFile(path.join(sourceRoot,'docs','index.html'),'utf8');

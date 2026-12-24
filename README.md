@@ -12,6 +12,17 @@
 | **4、原始资料** | [打开分类目录](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/raw-sources.html) | 按 15 个类别检索 299 份去重资料及其图谱关系；299 份原件均可下载。 |
 | **5、知识覆盖报告** | [打开覆盖报告](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/knowledge-coverage.html) | 查看 299 份资料的处理状态、平台、分类、压缩包成员与视觉核对队列。 |
 
+## 座舱 DDR 带宽计算与优化
+
+四章按计算、拆解、选型和验证的顺序阅读。也可以在银河搜索 `DDR 带宽`，或在“资源预算与共享资源竞争”的“导航关系与内容归类”中选择章节。这组架构实践独立于 Day／Week 课程。
+
+| 章节 | 读完可以回答的问题 |
+| --- | --- |
+| [25 DDR带宽计算基础](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/25.html) | 已知 MT/s 和总数据位宽，怎样算出理论峰值？ |
+| [26 多摄像头与多屏带宽计算](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/26.html) | 从采集、拼接到多屏扫描，每一帧发生几次读写？ |
+| [27 整机并发预算与平台选型](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/27.html) | 多个业务同时运行时，候选平台还剩多少带宽余量？ |
+| [28 DDR带宽优化与实测闭环](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/28.html) | 如何用计数器和帧时延验证优化效果，排除丢帧造成的流量下降？ |
+
 ## 三张架构原图
 
 点击图片查看原尺寸，也可[进入架构实践对照原图与重绘图](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html#originals)。
@@ -60,7 +71,7 @@
 
 知识实体和证据位于 [`content/domain-packs`](content/domain-packs)，299 份资料的公开处理登记位于 [`content/source-register.json`](content/source-register.json)。原始资料分类由 [`content/raw-taxonomy.json`](content/raw-taxonomy.json)维护；4 份大文件位于 [GitHub Release](https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/releases/tag/raw-sources-2026-10-16)。状态名、供电策略、跨域握手和唤醒线路是否适用于某辆车，仍须按车型、硬件、软件版本及实车证据确认。
 
-本地重建与检查（Node.js 即可，无需安装前端依赖）：
+本地重建与检查只需 Node.js。链接测试默认读取 `upstream` 或 `../Architecture_Learning-`。若课程仓库放在其他位置，请将环境变量 `ARCHITECTURE_SOURCE` 设为与 `--source` 相同的路径。
 
 ```text
 node scripts/build-graph.mjs --source <Architecture_Learning- 的本地路径>

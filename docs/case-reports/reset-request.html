@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>页面提示重启，系统为何收到擦除请求 · 升级与恢复</title>
+<meta name="description" content="按四次独立输入、Binder 入站身份和两个恢复轮次核实直接调用方，区分重启请求与实际擦除。">
+<style>
+:root{--bg:#f5f5f5;--paper:#fff;--ink:#1f1f1f;--muted:#595959;--primary:#1677ff;--link:#0958d9;--line:#d9d9d9;--ok:#236329;--bad:#a61d24;--warn:#874d00;--r:8px;--gap:clamp(16px,1.5vw,32px);--nav:clamp(236px,17vw,316px);--mono:Consolas,"Cascadia Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","Segoe UI",sans-serif;overflow-wrap:anywhere}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+nav{position:fixed;inset:0 auto 0 0;width:var(--nav);background:var(--paper);border-right:1px solid var(--line);overflow:auto;padding:28px 16px}
+nav strong{display:block;padding:0 12px 18px;line-height:1.5}nav a{display:block;padding:10px 12px;border-left:3px solid transparent;color:var(--muted);text-decoration:none;font-size:15px}
+nav a:focus-visible,nav a:hover{color:var(--link);border-color:var(--primary);background:#e6f4ff}
+button{display:none}main{margin-left:var(--nav);padding:var(--gap)}
+main>section,footer{background:var(--paper);padding:clamp(18px,2vw,40px);border:1px solid #e5e5e5;border-radius:var(--r);margin:0 0 var(--gap);scroll-margin:12px}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(25px,2.2vw,42px);line-height:1.4}h2{font-size:clamp(21px,1.5vw,31px);line-height:1.4}h3{font-size:18px;line-height:1.5}
+.meta,.back,footer,small{color:var(--muted);font-size:14px}.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;margin-bottom:16px}
+.lead{font-size:clamp(17px,1.2vw,22px);max-width:68em}.lead strong{color:var(--bad)}
+.pair{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0}
+.rail{border-top:4px solid var(--bad);padding:16px;background:#fff5f3}.control{border-color:var(--ok);background:#f3faf2}
+.rail h3{color:var(--bad)}.control h3{color:var(--ok)}
+.rail b{font-size:18px;display:block}.rail p{margin:5px 0}
+.note{background:#f0f6ff;border-left:4px solid var(--primary);padding:12px 16px;margin:16px 0}
+.hyp{background:#fffbe6;border:1px dashed #ad6800;color:#704100;padding:12px 16px;margin-top:14px}
+ol{padding-left:1.5em}li{margin:8px 0;padding-left:3px}
+code,time{font-family:var(--mono);font-variant-numeric:tabular-nums}code{font-size:.95em}p:last-child{margin-bottom:0}
+.row{display:grid;grid-template-columns:minmax(150px,21%) 1fr;gap:12px;padding:12px 0;border-top:1px solid #e8e8e8}
+.row>div,.pair>div{min-width:0}.row>div{max-width:68em}.row b,.row time{color:#173c68}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:8px}th{background:#f5f5f5}
+.back{margin-top:12px}.back a{margin-right:16px}
+:target{scroll-margin-top:16px}.row:target{background:#f0f6ff}
+@media(max-width:920px){main{margin-left:0;padding:12px}nav{position:static;width:100%;padding:12px;border-bottom:1px solid var(--line)}nav strong{display:inline-block;padding:7px 0}.js button{display:block;float:right;color:var(--link);border:1px solid #91caff;background:#fff;border-radius:6px;padding:8px 12px;font:inherit;line-height:1.4}.js nav:not(.open) div{display:none}nav div{clear:both}.pair,.row{grid-template-columns:1fr}.row{gap:4px}.pair{gap:14px}th,td{padding:6px 4px}.meta{font-size:13px}}
+@media print{@page{size:A4;margin:14mm}body{font-size:10pt;line-height:1.55;background:white}nav,.back,button{display:none}main{margin:0;padding:0}main>section,footer{padding:8pt 0;margin:0;border:none}h1{font-size:18pt}h2{font-size:15pt}h3,.rail b{font-size:12pt}.lead{font-size:11pt}.pair{display:block;margin:8px 0}.pair>div,.row,table,.note,.hyp,li{break-inside:avoid}.pair>div{margin-bottom:8pt}.row{grid-template-columns:25% 1fr}h1,h2,h3{break-after:avoid}a{color:inherit}*{print-color-adjust:exact}}
+
+html{scroll-padding-top:12px}nav a{padding:7px 10px}nav summary{font-weight:700;cursor:pointer;padding:8px}nav summary:focus-visible{outline:2px solid var(--primary)}
+code{white-space:normal}.pin{font-family:var(--mono);font-size:.88em;white-space:nowrap;text-decoration:none;padding:0 .25em;background:#e6f4ff;border-radius:4px}
+:target:not(section){outline:2px solid #69b1ff;outline-offset:3px}
+.track,.proofs{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0}
+.track{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;gap:10px}
+.track li,.proofs article{border:1px solid #d9d9d9;border-radius:8px;padding:16px;min-width:0;margin:0}
+.track li{border-top:3px solid var(--primary);background:#fafcff}.track b{display:block;color:#173c68}.track .unknown{border-style:dashed;border-top-color:#d48806;background:#fffbe6}.track .signal{border-top-color:#cf1322}
+.proofs h3{color:#173c68}.proofs p{font-size:15px}.proofs .sample{background:#f5f5f5;border-radius:4px;padding:8px 10px}
+.proofs .back{display:block}.proofs article:target{background:#f0f6ff}.toc{font-size:14px}.toc a{display:inline-block;margin:0 .6em .2em 0}
+th,td{text-align:left;vertical-align:top}tr{break-inside:avoid}td:first-child{font-weight:600}a:focus-visible{outline:2px solid var(--primary)}
+@media(max-width:920px){.track,.proofs{grid-template-columns:1fr}table{font-size:14px;table-layout:fixed}nav div{display:grid;grid-template-columns:1fr 1fr}nav a{font-size:14px}.pin{white-space:normal}}
+@media print{.proofs,.track{display:block}.proofs article,.track li{break-inside:avoid;margin:5pt 0;padding:6pt}.proofs p{font-size:10pt;margin:2pt 0}.proofs .back,nav,.toc{display:none}table{break-inside:auto}main>section{break-inside:auto}}
+</style></head>
+<body>
+<nav aria-label="目录"><details open id="contents"><summary>升级与恢复　／　目录</summary><div>
+<a href="#overview">00　结论与调用链</a>
+<a href="#scope">01　提示与实际动作</a>
+<a href="#materials">02　材料和版本</a>
+<a href="#architecture">03　运行域与接口</a>
+<a href="#clock">04　两轮时间基准</a>
+<a href="#timeline">05　四组输入对照</a>
+<a href="#breakpoint">06　最早可证偏离</a>
+<a href="#ledger">07　证据与限制</a>
+<a href="#hypotheses">08　竞争解释</a>
+<a href="#owners">09　协查分工</a>
+<a href="#check">10　验证与关闭</a>
+<a href="#summary">11　复盘结论</a>
+<a href="#log-directory">A　检索口径</a>
+<a href="#evidence">A⁺　22 张证据卡</a>
+<a href="#coverage">B　诊断覆盖</a>
+</div></details></nav>
+<main>
+<section id="overview">
+<div class="meta"><span>02　升级与恢复　／　2026 年 12 月 23 日</span><span>脱敏报告　·　待验证</span></div>
+<h1>页面提示重启，系统为何收到擦除请求？</h1>
+<p class="lead"><strong>晚间第四次点击后，Android 收到了清除用户数据的请求。</strong>直接调用执行服务的是动作分发服务。它与配置页点击之间有四组对应记录，仍缺连接两端的事务标识。系统已写入启动控制块并请求进入恢复环境，当晚是否完成擦除尚无证据。</p>
+<div class="pair">
+<div class="rail control"><h3>上午　有完成记录，发起者未知</h3><p>恢复环境留下格式化与完成记录。上一段应用日志缺失。 <a class="pin" href="#E02">E02</a> <a class="pin" href="#E03">E03</a> <a class="pin" href="#E04">E04</a></p></div>
+<div class="rail"><h3>晚间　有请求记录，执行结果未知</h3><p>可核对入站调用、系统动作与重启请求。日志未覆盖下一轮恢复执行。 <a class="pin" href="#E12">E12</a> <a class="pin" href="#E15">E15</a> <a class="pin" href="#E16">E16</a></p></div></div>
+<h2 id="route">从末次点击追到最后一个可见阶段</h2>
+<ol class="track">
+<li><b>1　投屏输入 → 配置窗口</b>输入到达目标窗口，能确认注入通道，操作者未知。 <a class="pin" href="#E09">E09</a> <a class="pin" href="#E11">E11</a></li>
+<li class="unknown"><b>2　按钮 → 动作分发</b>四次时序吻合，按钮回调与分发参数尚未直接关联。 <a class="pin" href="#E10">E10</a> <a class="pin" href="#E12">E12</a></li>
+<li class="signal"><b>3　分发服务 → 执行服务</b>入站身份与分发方匹配，动作已成为恢复出厂请求。 <a class="pin" href="#E05">E05</a> <a class="pin" href="#E12">E12</a></li>
+<li><b>4　执行服务 → 系统框架</b>广播后出现系统清除记录和用户数据擦除参数。 <a class="pin" href="#E14">E14</a> <a class="pin" href="#E15">E15</a></li>
+<li><b>5　写入成功 → 请求重启</b>写入服务回报成功，随后记录进入恢复环境的意图。 <a class="pin" href="#E21">E21</a> <a class="pin" href="#E16">E16</a></li>
+<li class="unknown"><b>6　恢复执行 → 数据状态</b>尚缺本轮恢复日志与重启后的数据核验。不得借用上午的完成记录。 <a class="pin" href="#E02">E02</a></li></ol>
+<p class="note">实线框表示已有阶段证据，虚线框表示关键连接或结果待补。先由产品与应用团队检查按钮承诺，再对照同版服务映射。调用事实置信度高，设计意图与最终根因待查。</p>
+<div class="toc"><a href="index.html#reset-request">报告分类</a><a href="architecture-cases.html#reset-request">架构导读</a><a href="../index.html#chain:android-app-framework">知识银河</a><a href="#evidence">查看证据卡</a></div>
+</section>
+<section id="scope"><h2 id="scope-head">01　提示与实际动作</h2>
+<p>配置变更提示要求重启以便设置生效，可选“重启”或“取消”。现有控件记录未提示用户数据会被清除。<a class="pin" href="#E06">E06</a> <a class="pin" href="#E07">E07</a> <a class="pin" href="#E10">E10</a></p><p>以普通重启为对照，确认后应保留用户数据并使配置生效，取消不产生副作用。如果切换配置按设计必须清除数据，仍需核对产品要求、影响范围告知和独立确认。只看提示文字无法确定设计意图。</p>
+</section>
+<section id="materials"><h2 id="materials-head">02　材料和版本</h2>
+<p>本次公开复核依据同一份原报告的 22 组摘录。原调查登记一包 Android 日志，含 160 个非目录文件，其中 143 个 gzip 文件，按解压后内容指纹归为 151 种。未将重复采集、相同行或多次打印计为独立动作。<a class="pin" href="#E01">E01</a></p><p>已知 Android 16 调试构建。硬件阶段、SoC 料号及其他域构建未经独立核实。未重新取得原始日志包、屏幕录像、控制端记录、同版源码和修复版实测。公开版用角色、相对时间和文件代号替代内部标识，保留<a href="#log-directory">来源索引与复查行号</a>。</p>
+</section>
+<section id="architecture"><h2 id="architecture-head">03　运行域与接口</h2>
+<div class="row"><b>控制路径</b><div>投屏服务注入 → 测试页面 → 动作分发服务 → 执行服务 → Android 框架。窗口完成分发、框架接收、业务执行三个终点分开核对。<a class="pin" href="#E06">E06</a> <a class="pin" href="#E07">E07</a> <a class="pin" href="#E11">E11</a> <a class="pin" href="#E12">E12</a></div></div>
+<div class="row"><b>调用身份</b><div>Binder 是 Android 进程间通信机制。入站时用 <code>Binder.getCallingUid()</code> 对照本轮进程映射，核实共享身份与转发关系。切换到工作线程后再读身份，可能只看到执行者。此处未证实发生跨虚拟机调用。<a class="pin" href="#E05">E05</a> <a class="pin" href="#E12">E12</a></div></div>
+<div class="row"><b>数据路径</b><div>框架生成清除参数，由写入服务保存到启动控制块（BCB），供后续恢复环境（Recovery）读取。写入回报只覆盖命令持久化阶段。<a class="pin" href="#E15">E15</a> <a class="pin" href="#E16">E16</a> <a class="pin" href="#E21">E21</a></div></div>
+<div class="row"><b>侧向联动</b><div>音频设置出现重置动作，TBox 分支回报完成。MCU 只见发送侧写入。还需查三方自己的执行结果和数据范围。<a class="pin" href="#E13">E13</a> <a class="pin" href="#E14">E14</a></div></div>
+<div class="row"><b>电源与代次</b><div>现有证据只到 Android 软件重启请求。若 Android 部署为 Guest，另取 Hypervisor 的实例代次、Yocto Host 的启动标识，联查 MCU 复位计数、电源轨及 TBox 独立运行记录。不能据此断言虚拟机重建或整机掉电。<a class="pin" href="#E16">E16</a></div></div>
+</section>
+<section id="clock"><h2 id="clock-head">04　两轮时间基准</h2>
+<p>上午的恢复记录、随后的 Android 启动和晚间的清除请求分属不同阶段。先用引导记录划界，再比较事件。<a class="pin" href="#E02">E02</a> <a class="pin" href="#E03">E03</a> <a class="pin" href="#E04">E04</a> <a class="pin" href="#E05">E05</a></p><div class="row"><b>上午回留</b><div>按恢复命令、同轮进程与内核后续重启关联。原因字段中的时间后缀未经校准，不据此推定偏移。启动早期尚未校准的日期不用于跨轮排序。</div></div>
+<div class="row"><b>晚间输入</b><div>以末次抬手的事件时间作参考，点击事件晚 6 ms。无障碍回调晚些才打印，不能据打印时刻倒推按钮在服务受理后才触发。<a class="pin" href="#E10">E10</a> <a class="pin" href="#E11">E11</a></div></div>
+<div class="row"><b>内核与进程</b><div>调度记录与应用日志按父子关系和进程代次匹配。系统启动写入服务与写入方按进程对应，未将内核采集外层时间与应用时间直接相减。跨域偏差、启动标识和 VM 代次仍待核。<a class="pin" href="#E21">E21</a> <a class="pin" href="#E22">E22</a></div></div>
+</section>
+<section id="timeline"><h2 id="timeline-head">05　四组输入对照</h2>
+<p>同一前台页面出现四组独立输入和四次入站请求。前三次关联投屏进程甲，第四次关联新进程乙。甲、乙仅为本案代号。<a class="pin" href="#E07">E07</a> <a class="pin" href="#E08">E08</a> <a class="pin" href="#E09">E09</a></p>
+<table><thead><tr><th>输入与证据</th><th>抬手至点击</th><th>车况记录</th><th>覆盖范围内的后续</th></tr></thead><tbody>
+<tr><td>① <a class="pin" href="#E17">E17</a></td><td>6 ms</td><td>状态甲</td><td>未见对应系统清除记录</td></tr>
+<tr><td>② <a class="pin" href="#E18">E18</a></td><td>5 ms</td><td>状态甲</td><td>未见对应系统清除记录</td></tr>
+<tr><td>③ <a class="pin" href="#E19">E19</a></td><td>10 ms</td><td>状态甲</td><td>未见对应系统清除记录</td></tr>
+<tr><td>④ <a class="pin" href="#E12">E12</a></td><td>6 ms</td><td>状态乙</td><td>写入成功并请求重启 <a class="pin" href="#E16">E16</a></td></tr></tbody></table>
+<p class="hyp">状态乙在该构建的车况记录中标为驻车挡。状态甲含义不明。前三次缺少拒绝原因，无法认定挡位是唯一条件。<a class="pin" href="#E20">E20</a></p>
+<h3>末次输入的关键时序</h3><p>采用原调查主日志的同一打印时基，以目标窗口收到末次抬手的时刻为零点，时间约至毫秒。下表反映记录顺序，不能直接作为各模块耗时。</p><div class="row"><b>−4.555 s 至 −0.631 s</b><div>投屏服务乙出现，配置变更提示随后可见。<a class="pin" href="#E09">E09</a> <a class="pin" href="#E10">E10</a> <a class="pin" href="#E22">E22</a></div></div>
+<div class="row"><b>−0.400 s 至 0</b><div>按下、抬起并向目标窗口投递。<a class="pin" href="#E11">E11</a></div></div>
+<div class="row"><b>+2 至 +6 ms</b><div>动作分发、执行服务入站和车况记录。<a class="pin" href="#E12">E12</a></div></div>
+<div class="row"><b>+8 至 +61 ms</b><div>音频设置动作与 TBox 分支回报。<a class="pin" href="#E13">E13</a></div></div>
+<div class="row"><b>+2.014 至 +2.036 s</b><div>通知外围、发送广播，系统产生清除参数。<a class="pin" href="#E14">E14</a> <a class="pin" href="#E15">E15</a></div></div>
+<div class="row"><b>+3.069 s</b><div>启动控制块写入回报成功。<a class="pin" href="#E16">E16</a> <a class="pin" href="#E21">E21</a></div></div>
+<div class="row"><b>+3.423 s 至约 +3.646 s</b><div>请求重启进入 Recovery。主日志随即结束，后继恢复动作未知。<a class="pin" href="#E16">E16</a></div></div>
+</section>
+<section id="breakpoint"><h2 id="breakpoint-head">06　最早可证偏离</h2>
+<p>若需求是保留数据的普通重启，<strong>第一处有直接证据表明动作不同的是分发服务向执行服务提交清除请求</strong>。按钮回调和动作字典仍可能更早发生偏差，现有证据不能认定是哪一方选错。<a class="pin" href="#E10">E10</a> <a class="pin" href="#E12">E12</a></p><p>复查时从重启原因倒查 BCB 和请求类型，再沿入站身份、窗口序号与事件时间回到控件。不要将页面启动者、输入注入者、直接调用者、异步执行者当成同一角色。<a class="pin" href="#E16">E16</a> <a class="pin" href="#E15">E15</a> <a class="pin" href="#E05">E05</a> <a class="pin" href="#E11">E11</a></p>
+</section>
+<section id="ledger"><h2 id="ledger-head">07　证据与限制</h2>
+<div class="row"><b>直接证据</b><div>系统收到明确的清除请求，写入成功并发起软件重启。该段置信度高。<a class="pin" href="#E12">E12</a> <a class="pin" href="#E15">E15</a> <a class="pin" href="#E16">E16</a></div></div>
+<div class="row"><b>强相关</b><div>四组点击、分发、入站身份依次相符。业务入口关联度高，尚缺端到端事务或同版调用栈。<a class="pin" href="#E10">E10</a> <a class="pin" href="#E11">E11</a> <a class="pin" href="#E17">E17</a> <a class="pin" href="#E18">E18</a> <a class="pin" href="#E19">E19</a></div></div>
+<div class="row"><b>背景</b><div>工具页打开了配置页。仅凭页面启动记录无法判定直接调用方。<a class="pin" href="#E06">E06</a></div></div>
+<div class="row"><b>反证</b><div>晚间清除参数与仅请求普通重启的解释冲突。此处的 TBox 回报晚于服务受理，不能作为本次上游触发证据。<a class="pin" href="#E13">E13</a> <a class="pin" href="#E15">E15</a></div></div>
+<div class="row"><b>缺失</b><div>不清楚上午操作来自何处，晚间又是否实际清除。没有可核验的操作者、引发偏差的代码或修复效果。<a class="pin" href="#E02">E02</a> <a class="pin" href="#E16">E16</a> <a class="pin" href="#E22">E22</a></div></div>
+</section>
+<section id="hypotheses"><h2 id="hypotheses-head">08　竞争解释</h2>
+<p>直接机制已有证据，是否存在设计或实现缺陷仍待确认。四次请求分别对应输入，暂不支持自动重试四次的解释。未见独立证据说明有其他因素放大了影响。</p><div class="row"><b>需求要求清除</b><div>核对同版配置变更要求、影响范围、确认记录与页面文案。若要求清除，优先核对告知与确认是否充分。</div></div>
+<div class="row"><b>按钮或分发映射错误</b><div>分别导出按钮提交含义、分发动作定义和接收侧解析结果。找到第一个由普通重启变为清除的边界，不能只看最后一层。</div></div>
+<div class="row"><b>车况策略限制</b><div>固定构建和其他条件，在模拟接收端比对两种状态的决策、输入新鲜度和原因码。若相同状态得到不同结果，继续查其他条件。</div></div>
+<div class="row"><b>人工或脚本发起</b><div>调试通道能证明输入来源，不能识别操作者。仅在获授权时对照控制端会话与任务记录。</div></div>
+</section>
+<section id="owners"><h2 id="owners-head">09　协查分工</h2>
+<div class="row"><b>应用与产品牵头</b><div>核对按钮回调、需求、风险提示和取消路径。普通重启若可错误触发清除，优先评估限制入口和排查影响版本。</div></div>
+<div class="row"><b>分发与执行服务</b><div>对照入站身份、动作定义、实际参数、权限及状态校验。解释前三次与末次的差异，返回可核对的拒绝原因。</div></div>
+<div class="row"><b>平台与测试</b><div>分别补上午上一包与晚间后继恢复记录。按启动代次和命令归属核对执行结果，检查重启后配置与数据状态。</div></div>
+<div class="row"><b>外围接口</b><div>音频、TBox、MCU 按同轮记录各自的接收与落地状态。核实超时、晚到和部分成功的处理方式。</div></div><p class="note">直接修复团队和计划时间待证据确认。首轮牵头团队负责对齐预期，不据此判定缺陷归属。</p>
+</section>
+<section id="check"><h2 id="check-head">10　验证与关闭</h2>
+<p>以下为拟验证项。先查已有记录并用隔离模拟环境拦截请求，禁止将此报告用作在真实用户设备上执行清除的操作方案。</p><div class="row"><b>普通重启与取消</b><div>取消时无业务副作用。普通重启路径不产生清除请求，配置应生效且用户数据保留。对照投屏和本地输入。</div></div>
+<div class="row"><b>明确的清除请求</b><div>模拟接收端只有在明确告知、独立确认、权限与车况皆满足时才收到一次预期请求。实际结果需另取对应恢复轮次和数据状态证据。</div></div>
+<div class="row"><b>保护与失败恢复</b><div>对照重复点击、无效状态、无权限、TBox 超时、BCB 写入失败、旧请求晚到。应能识别拒绝或失败，不重复提交、不误报完成，部分结果可追溯。</div></div>
+<div class="row"><b>版本与邻接回归</b><div>按原版与候选版复核映射。检查启动、音频配置、通信侧状态、MCU 对端结果及正常维护路径。保留每轮输入、终态与结果，实机证据缺失则维持待验。</div></div>
+</section>
+<section id="summary"><h2 id="summary-head">11　复盘结论</h2>
+<p>本案最容易混淆两件事。投屏工具送出了点击，向执行服务提交清除动作的是分发服务。上午有清除完成记录，晚间只确认到重启请求。跨服务要查入站身份，跨重启要查记录属于哪一轮。在产品意图、动作映射和后继恢复记录补齐前，不判定最终责任，也不宣称修复完成。</p>
+</section>
+<section id="log-directory"><h2 id="log-directory-head">A　检索口径</h2>
+<p>原调查对 160 个文件按大小写精确匹配。主日志共 108 份，按每次入站转交前的记录计一次请求。先将每次输入和窗口交付配对，再查同轮进程、分发和服务入站，转交后回显、参数复述或回调不另计。</p>
+<div class="note">四次动作分发，四次入站记录。<code>!!! FACTORY RESET !!!</code>、<code>setup bcb successfully finished</code> 和 <code>Rebooting, reason: recovery</code> 各一次。<code>--wipe_data</code> 共五处，上午三处、晚间两处。<code>Data wipe complete.</code> 仅一处，归上午。以上为原调查统计，参数出现五次不能换算为五次擦除。</div>
+<p>以下十个文件用类别和字母区分。主日志 A 早于 B，B 早于 C。卡片列出原报告所选解压文本行号，首行为第 1 行。复查时在首末行之间按检索片段分别查找，再按事件、调用与周期相互印证。检索词是只读定位线索，语义摘录不作逐字匹配。</p><div class="row" id="file41"><b>调度跟踪</b><div><a class="pin" href="#E22">E22</a> 投屏进程的来源</div></div>
+<div class="row" id="file44"><b>Android 事件</b><div><a class="pin" href="#E05">E05</a> 绑定分发者与接收者　<a class="pin" href="#E07">E07</a> 同一页面存续</div></div>
+<div class="row" id="file45"><b>本轮启动内核</b><div><a class="pin" href="#E04">E04</a> 下一次启动读到历史原因</div></div>
+<div class="row" id="file47"><b>本轮运行内核</b><div><a class="pin" href="#E21">E21</a> 系统创建写入服务</div></div>
+<div class="row" id="file48"><b>上轮恢复日志</b><div><a class="pin" href="#E02">E02</a> 上午已完成清除</div></div>
+<div class="row" id="file49"><b>上轮内核</b><div><a class="pin" href="#E03">E03</a> 上午完成后重启</div></div>
+<div class="row" id="file154"><b>主日志 A</b><div><a class="pin" href="#E08">E08</a> 早先的输入源</div></div>
+<div class="row" id="file155"><b>主日志 B</b><div><a class="pin" href="#E06">E06</a> 配置入口　<a class="pin" href="#E09">E09</a> 末次输入源　<a class="pin" href="#E17">E17</a> 第一次输入　<a class="pin" href="#E18">E18</a> 第二次输入　<a class="pin" href="#E19">E19</a> 第三次输入　<a class="pin" href="#E20">E20</a> 车况标注的局限</div></div>
+<div class="row" id="file156"><b>主日志 C</b><div><a class="pin" href="#E10">E10</a> 提示与按钮　<a class="pin" href="#E11">E11</a> 输入完成分发　<a class="pin" href="#E12">E12</a> 直接调用来源　<a class="pin" href="#E13">E13</a> 外围业务回报　<a class="pin" href="#E14">E14</a> 通知与广播　<a class="pin" href="#E15">E15</a> 系统动作已经明确　<a class="pin" href="#E16">E16</a> 证据止于重启请求</div></div>
+<div class="row" id="file159"><b>版本属性</b><div><a class="pin" href="#E01">E01</a> 版本与相邻采集段</div></div>
+</section>
+<section id="evidence"><h2 id="evidence-head">A⁺　22 张证据卡</h2>
+<p>下列内容为原调查的脱敏技术摘录，保留关键日志片段和证据编号。文字说明已改写，未附原始日志、控制命令或内部标识。</p><div class="proofs">
+<article id="E01"><h3>E01　版本与相邻采集段</h3><p><a href="#file159">版本属性</a>　选行 7、8、199、203、245、246</p><p class="sample"><code>ro.build.version.release</code></p><p>Android 16 调试构建。属性中能查到上一包的名称。要找上午发起者，应先取前包末段。机型字符串不能证明芯片料号。</p><p class="back"><a href="#materials">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E02"><h3>E02　上午已完成清除</h3><p><a href="#file48">上轮恢复日志</a>　选行 119、120、754、864</p><p class="sample"><code>Formatting · Data wipe complete.</code></p><p>先有恢复环境的引导记录，再见用户数据分区格式化和完成记录。原因字段不能反推出发起应用。</p><p class="back"><a href="#clock">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E03"><h3>E03　上午完成后重启</h3><p><a href="#file49">上轮内核</a>　选行 2833、2871</p><p class="sample"><code>sys.powerctl · Restarting system</code></p><p>上轮内核在相对时间约 3.984–4.007 秒记录重启请求和重启阶段。文字中的用户请求标记无法证明有实体按键操作。</p><p class="back"><a href="#clock">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E04"><h3>E04　下一次启动读到历史原因</h3><p><a href="#file45">本轮启动内核</a>　选行 1851</p><p class="sample"><code>reboot,factory_reset</code></p><p>上午新启动阶段约 28.368 秒的历史回报与上轮完成记录相符。它早于晚间四次输入。</p><p class="back"><a href="#clock">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E05"><h3>E05　绑定分发者与接收者</h3><p><a href="#file44">Android 事件</a>　选行 134、194、743、1333、1779</p><p class="sample"><code>boot_progress_start · am_proc_start</code></p><p>事件流记录系统启动及三个应用角色。用同轮身份映射交叉核验 E12。系统身份可由多个进程使用，不跨进程代次沿用。</p><p class="back"><a href="#architecture">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E06"><h3>E06　配置入口</h3><p><a href="#file155">主日志 B</a>　选行 9108、12931</p><p class="sample"><code>ActivityTaskManager · START</code></p><p>工具页发起配置页启动。这个时间点只能说明从哪个页面进入，不能据此认定谁直接向服务请求清除。</p><p class="back"><a href="#scope">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E07"><h3>E07　同一页面存续</h3><p><a href="#file44">Android 事件</a>　选行 22138、22161、22449</p><p class="sample"><code>wm_create_activity · wm_on_top_resumed_gained_called · wm_pause_activity</code></p><p>本轮页面创建、获得前台到暂停的区间涵盖四次交互。仅有前台状态无法证明点击。</p><p class="back"><a href="#scope">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E08"><h3>E08　早先的输入源</h3><p><a href="#file154">主日志 A</a>　选行 48321</p><p class="sample"><code>AndroidRuntime · scrcpy.Server</code></p><p>投屏服务实例甲与前三组输入关联。末次需重新核对进程身份。</p><p class="back"><a href="#timeline">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E09"><h3>E09　末次输入源</h3><p><a href="#file155">主日志 B</a>　选行 300849、312910</p><p class="sample"><code>AndroidRuntime · scrcpy.Server</code></p><p>末次点击前出现新的投屏服务实例乙。结合 E22 确认服务来源，控制端身份仍未知。</p><p class="back"><a href="#timeline">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E10"><h3>E10　提示与按钮</h3><p><a href="#file156">主日志 C</a>　选行 8203、9878、15800</p><p class="sample"><code>TYPE_WINDOW_STATE_CHANGED · TYPE_VIEW_CLICKED</code></p><p>记录中的配置提示提到重启生效，按钮为“重启”和“取消”。未见数据清除提示。无障碍事件只能还原部分界面。</p><p class="back"><a href="#scope">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E11"><h3>E11　输入完成分发</h3><p><a href="#file156">主日志 C</a>　选行 13662、14134、14136、14143、14152</p><p class="sample"><code>ACTION_DOWN · ACTION_UP · FINISHED</code></p><p>目标窗口收到注入的手势。抬手与点击的事件时间相差 6 ms。输入结束标记只能证明这一层完成分发。</p><p class="back"><a href="#timeline">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E12"><h3>E12　直接调用来源</h3><p><a href="#file156">主日志 C</a>　选行 14166、14167、14170、14176、14178</p><p class="sample"><code>Binder · caller uid</code></p><p>动作分发后，执行服务的入站身份与 E05 的分发服务匹配。记录调用方身份的这一行缺少有效进程号，进程对应来自同窗分发记录和事件表。切换至工作线程后的本地身份不代表来方。</p><p class="back"><a href="#breakpoint">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E13"><h3>E13　外围业务回报</h3><p><a href="#file156">主日志 C</a>　选行 14181、14187、14227、14228、14229、14232</p><p class="sample"><code>音频设置 → 车载通信服务回报（语义摘录）</code></p><p>执行服务受理后出现音频设置重置和车载通信分支的完成回报。它只覆盖相应分支，不能证明 Android 数据已清除。</p><p class="back"><a href="#architecture">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E14"><h3>E14　通知与广播</h3><p><a href="#file156">主日志 C</a>　选行 16914、16915、16916、16930</p><p class="sample"><code>setProperty · ContextImpl</code></p><p>发送侧有写属性和广播调用痕迹。尚缺 MCU 对端接收和执行记录。告警行本身不能证明广播失败。</p><p class="back"><a href="#architecture">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E15"><h3>E15　系统动作已经明确</h3><p><a href="#file156">主日志 C</a>　选行 16947、16950、16952、16966、16967</p><p class="sample"><code>MasterClear · rebootWipeUserData · --wipe_data</code></p><p>系统声明请求清除用户数据，并生成相应参数。记录未要求额外清除外部存储。请求指向的范围与最终实际变更需分别验证。</p><p class="back"><a href="#breakpoint">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E16"><h3>E16　证据止于重启请求</h3><p><a href="#file156">主日志 C</a>　选行 17961、17962、17974、21186、22139、22150</p><p class="sample"><code>uncrypt · setup bcb successfully finished · Rebooting, reason: recovery</code></p><p>启动控制块写入成功，随后请求重启进入恢复环境。末行只界定采集终点，晚间的完成回报缺失。</p><p class="back"><a href="#timeline">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E17"><h3>E17　第一次输入</h3><p><a href="#file155">主日志 B</a>　选行 57658、57667、57688、57693、57697、59385</p><p class="sample"><code>ACTION_UP · TYPE_VIEW_CLICKED · Binder</code></p><p>同一窗口交付、动作分发、入站调用与状态甲匹配，抬手至点击 6 ms。已覆盖窗口未见对应的清除阶段。</p><p class="back"><a href="#timeline">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E18"><h3>E18　第二次输入</h3><p><a href="#file155">主日志 B</a>　选行 104000、104009、104035、104037、104042、105208</p><p class="sample"><code>ACTION_UP · TYPE_VIEW_CLICKED · Binder</code></p><p>投屏服务实例甲，同一页面的另一组手势。抬手至点击 5 ms，入站调用后仍见状态甲。缺少单次拒绝原因。</p><p class="back"><a href="#timeline">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E19"><h3>E19　第三次输入</h3><p><a href="#file155">主日志 B</a>　选行 147387、147402、147424、147429、147434、148662</p><p class="sample"><code>ACTION_UP · TYPE_VIEW_CLICKED · Binder</code></p><p>抬手至点击 10 ms，之后同样记录了状态甲。与另两次分别计数，不能由相同状态推断唯一限制条件。</p><p class="back"><a href="#timeline">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E20"><h3>E20　车况标注的局限</h3><p><a href="#file155">主日志 B</a>　选行 292600</p><p class="sample"><code>gear</code></p><p>执行服务所在进程将状态乙标为驻车挡。状态甲的定义、实际车况、信号新鲜度及策略判定均待查。</p><p class="back"><a href="#hypotheses">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E21"><h3>E21　系统创建写入服务</h3><p><a href="#file47">本轮运行内核</a>　选行 75178、75180、75181</p><p class="sample"><code>init · setup-bcb</code></p><p>系统进程请求启动写入服务。新进程能与 E16 的写入阶段对应，不能把内核外层采集时刻直接拿来计算应用耗时。</p><p class="back"><a href="#clock">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+<article id="E22"><h3>E22　投屏进程的来源</h3><p><a href="#file41">调度跟踪</a>　选行 178631、178636</p><p class="sample"><code>sched_process_fork · adbd</code></p><p>按父子进程关系复核调试通道启动的服务实例乙。无法区分人工控制与自动化脚本。</p><p class="back"><a href="#architecture">返回分析</a><a href="#route">调用链</a><a href="#timeline">输入对照</a></p></article>
+</div>
+</section>
+<section id="coverage"><h2 id="coverage-head">B　诊断覆盖</h2>
+<p>按 21 项诊断入口逐一核对。已深入查阅取证方法、平台边界、触控、稳定性、启动、跨域消息、虚拟化、MCU 与电源手册。明确缺口的专项仅用于界定取证范围。</p><div class="row"><b>通用与协查，5 项</b><div>综合诊断区分触发与结果。日志分析核对同轮证据。平台架构划分服务和运行域。TPM 分责与 5Y/8D 分别组织协查和关闭条件。</div></div>
+<div class="row"><b>本案适用，4 项</b><div>触摸输入核查窗口交付 <a class="pin" href="#E11">E11</a>，跨域消息区分进程间调用与外围回报 <a class="pin" href="#E12">E12</a> <a class="pin" href="#E13">E13</a>，稳定性与启动分别检查重启层级和新一轮记录 <a class="pin" href="#E03">E03</a> <a class="pin" href="#E04">E04</a> <a class="pin" href="#E16">E16</a>。</div></div>
+<div class="row"><b>材料不足，4 项</b><div>音频仅见设置动作 <a class="pin" href="#E13">E13</a>。MCU 缺对端记录 <a class="pin" href="#E14">E14</a>。虚拟化缺实例代次，电源休眠缺电源轨与驻留证据。</div></div>
+<div class="row"><b>无对应故障，8 项</b><div>显示、相机、性能、以太网、无线互联、日志风暴、USB 存储、异常转储未提供可独立归因的故障链。末行外设提示只用于标记日志截止。</div></div>
+</section>
+<footer><h2>继续核对架构</h2>
+<p class="toc"><a href="../index.html#chain:android-app-framework">应用与框架</a><a href="../index.html#chain:android-internal-ipc">Android 进程间通信</a><a href="../index.html#chain:stability">稳定性与复位</a></p>
+<p class="toc"><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-reset-request">第 06 章　Android 内部机制与稳定性</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#case-reset-request">第 14 章　系统生命周期业务流程</a></p>
+<p class="toc"><a href="architecture-cases.html#reset-request">架构案例导读</a><a href="index.html#reset-request">报告分类</a><a href="#overview">回到结论</a></p></footer>
+</main></body></html>

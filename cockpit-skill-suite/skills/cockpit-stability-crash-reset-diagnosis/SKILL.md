@@ -69,3 +69,7 @@ description: Use when cockpit software crashes, hangs, restarts, rebuilds an And
 ## 启动时类或方法解析异常
 
 出现 `NoSuchMethodError`、`NoClassDefFoundError`、`IllegalAccessError` 或同包多应用崩溃时，按[启动异常的关联与反证](references/app-linkage.md)检查最早拒绝和首次初始化失败。
+
+## 重启请求与数据清除分轮
+
+用 MasterClear、rebootWipeUserData 和 --wipe_data 定位清除请求与参数，分开记录 setup-bcb、请求进入 Recovery、恢复环境实际执行及重启后数据状态。历史 Data wipe complete 必须核对对应启动轮次。用同版动作定义、调用身份与隔离模拟接收端核验普通重启不会请求清除，不在真实用户数据上试擦。

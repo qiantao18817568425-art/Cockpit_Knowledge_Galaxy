@@ -41524,8 +41524,8 @@
               "id": "report:reset-request",
               "title": "页面提示重启，系统为何收到擦除请求",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#reset-request",
+              "statusLabel": "脱敏分析报告",
+              "url": "case-reports/reset-request.html",
               "sourceSha256": "E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B",
               "summary": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
             }
@@ -43329,8 +43329,8 @@
               "id": "report:reset-request",
               "title": "页面提示重启，系统为何收到擦除请求",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#reset-request",
+              "statusLabel": "脱敏分析报告",
+              "url": "case-reports/reset-request.html",
               "sourceSha256": "E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B",
               "summary": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
             }
@@ -43394,8 +43394,8 @@
               "id": "report:reset-request",
               "title": "页面提示重启，系统为何收到擦除请求",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#reset-request",
+              "statusLabel": "脱敏分析报告",
+              "url": "case-reports/reset-request.html",
               "sourceSha256": "E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B",
               "summary": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
             }
@@ -50682,8 +50682,8 @@
               "id": "report:reset-request",
               "title": "页面提示重启，系统为何收到擦除请求",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#reset-request",
+              "statusLabel": "脱敏分析报告",
+              "url": "case-reports/reset-request.html",
               "sourceSha256": "E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B",
               "summary": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
             }
@@ -53538,8 +53538,8 @@
               "id": "report:reset-request",
               "title": "页面提示重启，系统为何收到擦除请求",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#reset-request",
+              "statusLabel": "脱敏分析报告",
+              "url": "case-reports/reset-request.html",
               "sourceSha256": "E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B",
               "summary": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
             }
@@ -57068,8 +57068,8 @@
               "id": "report:reset-request",
               "title": "页面提示重启，系统为何收到擦除请求",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#reset-request",
+              "statusLabel": "脱敏分析报告",
+              "url": "case-reports/reset-request.html",
               "sourceSha256": "E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B",
               "summary": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
             }
@@ -60040,8 +60040,8 @@
               "id": "report:reset-request",
               "title": "页面提示重启，系统为何收到擦除请求",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#reset-request",
+              "statusLabel": "脱敏分析报告",
+              "url": "case-reports/reset-request.html",
               "sourceSha256": "E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B",
               "summary": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
             }
@@ -64405,8 +64405,8 @@
               "id": "report:reset-request",
               "title": "页面提示重启，系统为何收到擦除请求",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#reset-request",
+              "statusLabel": "脱敏分析报告",
+              "url": "case-reports/reset-request.html",
               "sourceSha256": "E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B",
               "summary": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
             }
@@ -64933,8 +64933,8 @@
               "id": "report:reset-request",
               "title": "页面提示重启，系统为何收到擦除请求",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#reset-request",
+              "statusLabel": "脱敏分析报告",
+              "url": "case-reports/reset-request.html",
               "sourceSha256": "E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B",
               "summary": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
             }
@@ -78455,8 +78455,8 @@
               "id": "report:reset-request",
               "title": "页面提示重启，系统为何收到擦除请求",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#reset-request",
+              "statusLabel": "脱敏分析报告",
+              "url": "case-reports/reset-request.html",
               "sourceSha256": "E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B",
               "summary": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
             }

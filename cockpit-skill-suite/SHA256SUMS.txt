@@ -20,7 +20,7 @@ a38bcadb071b9980e2791e91c1c959ac460bf3880c3244df9fb26f3cf07ba35e  skills/avm-vid
 961a62f418fa1b0a3d7b697214a62e65f3eb5afeb8f3499bc7a1944cb6ae71b3  skills/avm-video-stream-diagnosis/assets/ant-report.css
 696df9fcebce0d48fb05c1b50da43e41f58ecde13cfb34e6f4b2491b5b6e6d3b  skills/avm-video-stream-diagnosis/references/diagnostic-playbook.md
 957f76c47d27b5bba179519e71da4e38b445449c95b95abf04ad1558d97ac4f2  skills/avm-video-stream-diagnosis/references/t12t-report-delivery.md
-6544988c54ec30de1791bdbc73a096d247aba7fb82c16f8a8d207cea4845a12e  skills/black-flower-freeze-diagnosis/SKILL.md
+897ddb342bb18b9daa3ed4dc114d30c26b338b2221ff119c85558d468d4f7d39  skills/black-flower-freeze-diagnosis/SKILL.md
 3de4d1017f6edd3d6c27b3596c9957246d3478394fa3dbb77d797dfbc61de4ce  skills/black-flower-freeze-diagnosis/agents/openai.yaml
 961a62f418fa1b0a3d7b697214a62e65f3eb5afeb8f3499bc7a1944cb6ae71b3  skills/black-flower-freeze-diagnosis/assets/ant-report.css
 2519fb1a73c8da3b52f10282ca82c38703813920bceb28f913b17dfac2a7d2dc  skills/black-flower-freeze-diagnosis/references/diagnostic-playbook.md
@@ -49,7 +49,7 @@ aed9ccdda860507902d832fea5f6a1526f5732ed461a0e59128e8ea1dc120053  skills/cockpit
 7e7ef179196ec9ca3f84c5217e36e4ad0f5605bcccc7723a9765b3ffad2cf871  skills/cockpit-performance-jank-diagnosis/references/diagnostic-playbook.md
 957f76c47d27b5bba179519e71da4e38b445449c95b95abf04ad1558d97ac4f2  skills/cockpit-performance-jank-diagnosis/references/t12t-report-delivery.md
 e64dbc2900570da5ba46aa6c3b7c30e99af34af8c94791e9f4ad2ad102ce7d01  skills/cockpit-performance-jank-diagnosis/references/weekly-methods-2026-12-06.md
-2937849e71ccc0ccd08280bfbfc35e4fc925d9d010b492e519b57c01100dcdf7  skills/cockpit-stability-crash-reset-diagnosis/SKILL.md
+e519434f4ede09b8f6dba33806fd7c6c6783eba6c3d3dd5ac88bee9ebb3bb804  skills/cockpit-stability-crash-reset-diagnosis/SKILL.md
 b77c2715c4c99d4d08572540e12df5eae907568958695b8144f5c71a82b48596  skills/cockpit-stability-crash-reset-diagnosis/agents/openai.yaml
 961a62f418fa1b0a3d7b697214a62e65f3eb5afeb8f3499bc7a1944cb6ae71b3  skills/cockpit-stability-crash-reset-diagnosis/assets/ant-report.css
 51d301f426cc74560c4f8cc88249aa430862ac8b9dc073eebac9bc8c64384387  skills/cockpit-stability-crash-reset-diagnosis/references/diagnostic-playbook.md
@@ -81,7 +81,7 @@ ae6b3c197bffe13be9e41da4cc67ef98820db14492bbcaa552a96d62d8aead87  skills/github-
 961a62f418fa1b0a3d7b697214a62e65f3eb5afeb8f3499bc7a1944cb6ae71b3  skills/log-storm-retention-diagnosis/assets/ant-report.css
 6b95ca1eb7fe92bcf4561bba8733ca7a6971cfe3b47831537d1ac4708b5df939  skills/log-storm-retention-diagnosis/references/diagnostic-playbook.md
 957f76c47d27b5bba179519e71da4e38b445449c95b95abf04ad1558d97ac4f2  skills/log-storm-retention-diagnosis/references/t12t-report-delivery.md
-0477af6cbfa8dfd35bbcc421ee56b665113153ed01cae6c4d99db8ea91ee5bf0  skills/smart-cockpit-log-diagnosis/SKILL.md
+56ef303907b043635df0daef38a3750982352cb8b902b1b7edee8388de9d7211  skills/smart-cockpit-log-diagnosis/SKILL.md
 c6e0923dd42f7f95e85cabb64bc6f520707240895b53c00cc233c74f850f6f0f  skills/smart-cockpit-log-diagnosis/agents/openai.yaml
 961a62f418fa1b0a3d7b697214a62e65f3eb5afeb8f3499bc7a1944cb6ae71b3  skills/smart-cockpit-log-diagnosis/assets/ant-report.css
 45e6fabd8977e9ed7803b27772f4823d7aa78aa7be86de490aa5ae4a7293316a  skills/smart-cockpit-log-diagnosis/references/diagnostic-playbook.md
@@ -95,7 +95,7 @@ ad21cf8f8e3c3e144d30378bee77bec1fda35d2e79bbb0f5ece3d9f8e214d640  skills/touch-i
 bd03c1b7448217834270b94e74afe6a96d3aaf2407cbf77e891dc9b4dda007c6  skills/tpm-issue-triage/SKILL.md
 961a62f418fa1b0a3d7b697214a62e65f3eb5afeb8f3499bc7a1944cb6ae71b3  skills/tpm-issue-triage/assets/ant-report.css
 957f76c47d27b5bba179519e71da4e38b445449c95b95abf04ad1558d97ac4f2  skills/tpm-issue-triage/references/t12t-report-delivery.md
-bba14e1430b02e9b25f840663deac67c473ffef525c215d536a2d6ad9eb3d18f  skills/tpm-report-5y-8d/SKILL.md
+e11ba14c1fc6220ffa0aacfe88ff7b2290da54d02184251eec4cd570c6430f39  skills/tpm-report-5y-8d/SKILL.md
 961a62f418fa1b0a3d7b697214a62e65f3eb5afeb8f3499bc7a1944cb6ae71b3  skills/tpm-report-5y-8d/assets/ant-report.css
 957f76c47d27b5bba179519e71da4e38b445449c95b95abf04ad1558d97ac4f2  skills/tpm-report-5y-8d/references/t12t-report-delivery.md
 139462ae86114861e245a76aa508d31915a1a85177db781a303cffc78695ca17  skills/tpm-report-5y-8d/references/weekly-evidence-2026-11-29.md

@@ -4,9 +4,13 @@
 
 ## 从现场问题读架构
 
+[问题分析报告库](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/index.html) · [报告归档规范](REPORTS.md)
+
+可按主题、运行域、资料类型和证据状态筛选。尝试搜索“仪表 黑屏”“MasterClear”或“Keyguard”。报告正文保留可公开的证据和验证方法，历史版本、补充材料与同案当前稿一起显示。仅有导读的条目单独标出。
+
 [仪表有背光为何仍黑屏](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/mt8668-cluster-video.html) · [对照四个架构环节](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html#cluster-video)
 
-[按链路查阅 42 个案例与方法](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html)。54 条来源记录对应 52 个不同的内容指纹，同一内容的多种用途保留各自引用。可搜索“仪表上电黑屏”“解锁黑屏”“ICC升级”“Keyguard”等词进入对应链路，再从案例回到架构章节。案例保留来源指纹和验证边界，原始全文与日志留在本地。
+[按链路查阅 42 个案例与方法](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html)。54 条来源记录对应 52 个不同的内容指纹，同一内容的多种用途保留各自引用。可搜索“仪表上电黑屏”“解锁黑屏”“ICC升级”“Keyguard”等词进入对应链路，再从案例回到架构章节。案例保留来源指纹和验证边界，原始内部稿与日志留在本地，脱敏正文以报告库登记为准。
 
 ## 在线阅读入口
 

@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-26",
   "skills": 21,
-  "changedSkills": 8,
+  "changedSkills": 10,
   "weeklyFormat": "updates/latest.md",
   "rawLogsIncluded": false,
   "files": [
@@ -32,7 +32,7 @@
     },
     {
       "path": "cockpit-skill-suite/SHA256SUMS.txt",
-      "sha256": "32f42cef6307367b202ff5850fc943f3f3ff4cef4f2d9bb47d7da7f9b89c996b",
+      "sha256": "35202755b3edf28a486194d2866e27ba89e9ab908f29d23f2e995fad9583ad62",
       "bytes": 14068
     },
     {
@@ -137,8 +137,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/black-flower-freeze-diagnosis/SKILL.md",
-      "sha256": "6544988c54ec30de1791bdbc73a096d247aba7fb82c16f8a8d207cea4845a12e",
-      "bytes": 4858
+      "sha256": "897ddb342bb18b9daa3ed4dc114d30c26b338b2221ff119c85558d468d4f7d39",
+      "bytes": 5294
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-audio-path-diagnosis/agents/openai.yaml",
@@ -287,8 +287,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md",
-      "sha256": "2937849e71ccc0ccd08280bfbfc35e4fc925d9d010b492e519b57c01100dcdf7",
-      "bytes": 6212
+      "sha256": "e519434f4ede09b8f6dba33806fd7c6c6783eba6c3d3dd5ac88bee9ebb3bb804",
+      "bytes": 6629
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-virtualization-tee-diagnosis/agents/openai.yaml",
@@ -442,8 +442,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md",
-      "sha256": "0477af6cbfa8dfd35bbcc421ee56b665113153ed01cae6c4d99db8ea91ee5bf0",
-      "bytes": 6821
+      "sha256": "56ef303907b043635df0daef38a3750982352cb8b902b1b7edee8388de9d7211",
+      "bytes": 7284
     },
     {
       "path": "cockpit-skill-suite/skills/touch-input-chain-diagnosis/agents/openai.yaml",
@@ -507,8 +507,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/tpm-report-5y-8d/SKILL.md",
-      "sha256": "bba14e1430b02e9b25f840663deac67c473ffef525c215d536a2d6ad9eb3d18f",
-      "bytes": 2893
+      "sha256": "e11ba14c1fc6220ffa0aacfe88ff7b2290da54d02184251eec4cd570c6430f39",
+      "bytes": 3257
     },
     {
       "path": "cockpit-skill-suite/skills/usb-typec-storage-diagnosis/agents/openai.yaml",
@@ -582,8 +582,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "32b0b4e308acf54c0c048544d3d9b53db143074f728ff50ae930d53d9006258b",
-      "bytes": 11546
+      "sha256": "b7b96a8e568f7edf720ba7a9487469c7a0a4750110e765b8600af37d6e97866b",
+      "bytes": 12023
     },
     {
       "path": "tools/sync_skills.py",
@@ -592,13 +592,13 @@
     },
     {
       "path": "updates/latest.json",
-      "sha256": "16ea51444af331795c61b45e35a5b5e94569ea99c177e58651b9b1f42bdbe426",
-      "bytes": 10786
+      "sha256": "cb6e6fa13eaceff0d4ffbf3a369ca366cc611145dcd2980d1aa4173c216d4764",
+      "bytes": 11256
     },
     {
       "path": "updates/latest.md",
-      "sha256": "4bf8e0a38f8a2117c66e84b51882c0c4782b8a637e12491eedb62a5472ad40b9",
-      "bytes": 12402
+      "sha256": "a989a8d21287111633528d71099d69f60b225cb345d1f963b8a9085457ac99d9",
+      "bytes": 13235
     }
   ]
 }

@@ -29,386 +29,386 @@ summary{cursor:pointer}code{display:block;font:13px/1.5 Consolas,monospace}foote
 @media print{@page{size:A4;margin:14mm}body{font-size:10pt;background:white}nav,.intro label,input,output,footer{display:none}main{margin:0;padding:0}article{break-inside:avoid;padding:12pt;margin:0 0 12pt}.flow li,.fact{font-size:11pt}.pair{grid-template-columns:1fr 1fr}h2{font-size:16pt}article[hidden]{display:block!important}}
 </style></head>
 <body id="top"><nav aria-label="案例目录"><details open id="toc"><summary>架构案例目录</summary><section><h3>音频、语音与车辆信号</h3><a href="#mt8676-driving-mode-audio-loop">MT8676 驾驶模式提示音反复重播</a><a href="#voice-consent">MT8668 语音助手停在授权检查</a><a href="#call-mic">蓝牙与 CarPlay 通话双向无声</a><a href="#hmi-link">MT8668 车设迟迟收不到 ON 状态</a></section><section><h3>输入、显示与相机</h3><a href="#settings-grey">MT8668 车设置灰与页面重建</a><a href="#dim-drop">车设窗口被命中却收不到触摸</a><a href="#clean-freeze">屏幕清洁遮罩长按三秒仍不退出</a><a href="#unlock-dark">MT8668 解锁后中控背光未开启</a><a href="#cluster-video">MT8668 仪表上电黑屏有背光，中控正常</a><a href="#reboot-backlight">组合键重启后仪表亮而中控黑屏</a><a href="#line-dark">产线黑屏怎样找对证据窗口</a><a href="#avm-bypass">环视四路与前视出流的接口边界</a></section><section><h3>启动、虚拟化与资源</h3><a href="#boot-window">MT8668 桌面出现后仍等约两秒</a><a href="#android-phases">Android 从 PMS 就绪到动画结束的 4.854 秒</a><a href="#host-21s">21 秒目标应以哪个系统的完成事件验收</a><a href="#guest-heartbeat">客体有心跳，启动画面怎样交接</a><a href="#recovery-loop">Android 用户初始化标记与恢复循环</a><a href="#cpu-budget">MT8668 双域共享核的负载怎样核算</a><a href="#rss-window">分清进程 RSS 增长和系统内存压力</a><a href="#pressure">Android 16 内存压力触发到进程回收</a></section><section><h3>升级、诊断与恢复</h3><a href="#mtk-flash-boot-a-transport-collapse">刷写 boot_a 时会话失去响应</a><a href="#t12t-soc-mcu-upgrade-breakpoints">组合升级中断和单独升级进不去</a><a href="#slot-success">目标槽启动后为何又回到旧槽</a><a href="#remount-data">不支持的源版本进入 U 盘升级</a><a href="#zip-map">OTA 验签成功后目录映射失败</a><a href="#image-empty">ICC 已准备，镜像列表却为空</a><a href="#zip-index">其他 ECU 返回成功，ICC 仍在包准备阶段失败</a><a href="#soc-candidate">ICC 预约触发后找不到 SoC 子包</a><a href="#cwc-block">预约升级在第 40 块中止</a><a href="#routine-result">DoIP 例程启动和最终结果的交接</a></section><section><h3>应用、内核与复位</h3><a href="#view-init">个人中心页面创建时访问未初始化控件</a><a href="#login-mml">登录页面切换后 Android 虚拟机重启</a><a href="#carplay-mml">CarPlay 接入后图像任务异常与内核重启</a><a href="#host-timer">MT8668 宿主连续内核异常</a><a href="#watchdog">CPU0 约三十秒未喂狗</a><a href="#modem-ee">19 轮 Modem 异常怎样判重</a><a href="#reset-request">页面提示重启，系统为何收到擦除请求</a></section><section><h3>时间、采集与证据</h3><a href="#journal-limit">日志量越线为何生成 System API Dump</a><a href="#rtc-correction">RTC 校时之后如何复原事件顺序</a><a href="#log-capacity">日志留存如何按最短有效窗口验收</a><a href="#log-pack">跨域日志包如何保留上下文</a><a href="#mcu-decode">MCU 离线记录怎样还原为可读时间与事件</a></section></details></nav>
-<main><div class="intro"><a href="../">知识银河</a>　/　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html">架构学习</a><h1>座舱架构案例</h1>
+<main><div class="intro"><a href="../">知识银河</a>　/　<a href="index.html">问题分析报告库</a>　/　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html">架构学习</a><h1>座舱架构案例</h1>
 <p>从屏上现象回到信号、服务和硬件。箭头标识查证顺序，因果判断见各条证据。以下为本地报告和时序图的脱敏摘述。</p>
 <label for="query">查找现象、模块或关键词</label><input id="query" type="search" placeholder="解锁、背光、MML、ZIP、Keyguard…" autocomplete="off"><output id="count" aria-live="polite"></output></div>
 <article id="mt8676-driving-mode-audio-loop">
-    <header><a href="#mt8676-driving-mode-audio-loop">音频、语音与车辆信号</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/12.html#field-cases">第 12 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/13.html#field-cases">第 13 章 ↗</a></span></header>
+    <header><a href="#mt8676-driving-mode-audio-loop">音频、语音与车辆信号</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/12.html#case-mt8676-driving-mode-audio-loop">第 12 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/13.html#case-mt8676-driving-mode-audio-loop">第 13 章 ↗</a></span></header>
     <h2>MT8676 驾驶模式提示音反复重播</h2><p class="fact">两路总线各自稳定在 1 和 0，合流后交替上报。无效值映射为 −1，回到 1 又被识别为变化，约 3.43 秒内发起 16 次播放。</p>
     <ol class="flow" aria-label="阅读顺序"><li>双路车信号</li><li>MCU 仲裁</li><li>模式映射</li><li>提示音</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>CAN/CANFD/LIN 车辆总线</b>两路输入各自稳定，合流后为什么反复变化？</li><li><b>音频播放与采集链</b>如何从每次创建和播放记录解释听到的断续声？</li></ul></section>
     <section><h3>结论边界</h3><p>项目已确认来源冲突。单看任一路抓包都可能漏掉冲突。</p><h3>怎样验证</h3><p>固定一路并交替切换另一路，联查仲裁输出和播放次数，再验证一次真实模式变化只触发一次。</p></section></div>
     <details><summary>来源与 SHA-256 · 4 份材料</summary><ul><li>异响复核 <code>AFA598145C24983671B23A1BD5FEEE224E3558D7B1F9F6296C51BC08514EA08E</code></li><li>异响 5Y <code>D99B8904BCFBE7BA5A2A51C49B0E65FAFD9F0450087C70CAC69AFECD9B150785</code></li><li>声音链分析笔记 <code>DFD13F16B1449AEB821593B8BD99D70645E9CFDE6985508F64E3605DFCD6268D</code></li><li>异响初次调查 <code>69086A8BDD3E558762DC4B194866F7327310638D4466E371C36286CB2E7A6885</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#mt8676-driving-mode-audio-loop">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="voice-consent">
-    <header><a href="#voice-consent">音频、语音与车辆信号</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/12.html#field-cases">第 12 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a></span></header>
+    <header><a href="#voice-consent">音频、语音与车辆信号</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/12.html#case-voice-consent">第 12 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-voice-consent">第 06 章 ↗</a></span></header>
     <h2>MT8668 语音助手停在授权检查</h2><p class="fact">助手周期检查读到隐私同意为假，并提示用方向盘语音键获取权限。</p>
     <ol class="flow" aria-label="阅读顺序"><li>唤醒词</li><li>隐私条件</li><li>对话服务</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>音频播放与采集链</b>录音链是否启动，算法是否收到了该次发声？</li><li><b>应用到 Framework 调用链</b>业务隐私开关与系统权限分别由谁读取？</li></ul></section>
     <section><h3>结论边界</h3><p>本次发声时刻与算法回调缺少配对。应用隐私同意和系统麦克风授权需各自核实。</p><h3>怎样验证</h3><p>记录按键、授权、音频输入、算法回调和对话开始，比较授权前后同一口令。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>语音唤醒检查 <code>7EF445BFD142CD0060AFCFAF299C4E9AB76C6F2A57CC6924601E2521A2781A7D</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#voice-consent">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="call-mic">
-    <header><a href="#call-mic">音频、语音与车辆信号</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/12.html#field-cases">第 12 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/13.html#field-cases">第 13 章 ↗</a></span></header>
+    <header><a href="#call-mic">音频、语音与车辆信号</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/12.html#case-call-mic">第 12 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/13.html#case-call-mic">第 13 章 ↗</a></span></header>
     <h2>蓝牙与 CarPlay 通话双向无声</h2><p class="fact">两个通道都曾启动录放对象。现场确认纠正 MIC 接线后，双方通话均恢复。</p>
     <ol class="flow" aria-label="阅读顺序"><li>通话建链</li><li>录放音</li><li>物理麦克风及扬声器</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>无线与手机互联</b>两种接入都失败时，共用的车内硬件有哪些？</li><li><b>音频播放与采集链</b>线程正常运行时，哪里可以量到第一段有效语音？</li></ul></section>
     <section><h3>结论边界</h3><p>物理接线故障有现场对照。下行同时静音的内部机制、具体错接线序仍缺材料。</p><h3>怎样验证</h3><p>沿采集、通话上行、下行与功放逐段量测 PCM 电平，在两类通话中分别验收双向听感。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>通话无声复核 <code>2D97F2A4520CB9BE7D0CB86E247F8721905E67762D26B6043E311D0F541D7AB1</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#call-mic">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="hmi-link">
-    <header><a href="#hmi-link">音频、语音与车辆信号</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#field-cases">第 05 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/13.html#field-cases">第 13 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#field-cases">第 20 章 ↗</a></span></header>
+    <header><a href="#hmi-link">音频、语音与车辆信号</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#case-hmi-link">第 05 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/13.html#case-hmi-link">第 13 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#case-hmi-link">第 20 章 ↗</a></span></header>
     <h2>MT8668 车设迟迟收不到 ON 状态</h2><p class="fact">HAL 在约 8.624 秒发起订阅。以太网服务约 33.95 秒启动并配置地址，随后约 149 毫秒完成跨域连接。</p>
     <ol class="flow" aria-label="阅读顺序"><li>车端订阅</li><li>虚拟网口</li><li>FDBus</li><li>状态更新</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>以太网物理链与 L3</b>网卡出现到具备通信地址之间等了多久？</li><li><b>跨域消息传输</b>已订阅的服务从何时开始能跨域传值？</li></ul></section>
     <section><h3>结论边界</h3><p>等待主要落在地址就绪以前。服务进程启动只代表软件入口已运行。</p><h3>怎样验证</h3><p>用同一启动时钟记录地址生效、路由、首次连接和首次有效状态，比较提前配址的影响。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>跨域建链耗时 <code>D5E6EAD9241C250C06973C64E74B1E5CDF4E3DF54448AC2CBB76A0A4733A60C1</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#hmi-link">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="settings-grey">
-    <header><a href="#settings-grey">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#field-cases">第 20 章 ↗</a></span></header>
+    <header><a href="#settings-grey">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-settings-grey">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#case-settings-grey">第 20 章 ↗</a></span></header>
     <h2>MT8668 车设置灰与页面重建</h2><p class="fact">重启后窗口内 132 次整数读取均为 2。旧实例布局显示禁用，重建后新实例显示启用。另一个版本的 5 次禁用判断后 6–16 毫秒内申请提示。</p>
     <ol class="flow" aria-label="阅读顺序"><li>车辆状态</li><li>条件计算</li><li>控件刷新</li><li>点击处理</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>CarService、VHAL 与车辆服务</b>读取值、默认参数、缓存时效能否逐个辨认？</li><li><b>触摸输入链</b>触摸是否到达业务回调，禁用发生在哪个控件实例？</li></ul></section>
     <section><h3>结论边界</h3><p>取证分属录像、重启后和异版对照。原页面是否自行恢复、谁最后写入禁用仍待查。</p><h3>怎样验证</h3><p>同一轮保留页面，捕捉订阅代次、enabled 写入、按下和提示资源，再与重建组对照。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>车辆设置置灰 <code>641875C0D966606789667C01925322AB12BA4CF3EC3EE17808ED962784D03E0D</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#settings-grey">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="dim-drop">
-    <header><a href="#dim-drop">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#field-cases">第 11 章 ↗</a></span></header>
+    <header><a href="#dim-drop">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-dim-drop">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-dim-drop">第 11 章 ↗</a></span></header>
     <h2>车设窗口被命中却收不到触摸</h2><p class="fact">InputDispatcher 已选中车设窗口，随后在 Dim Layer 遮挡校验中丢弃事件，业务因此收不到这次触摸。</p>
     <ol class="flow" aria-label="阅读顺序"><li>输入命中</li><li>遮挡校验</li><li>窗口投递</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>触摸输入链</b>命中之后，哪条拒绝记录先于应用收件？</li><li><b>HMI 窗口、焦点与多屏</b>谁在页面切换时保留了遮罩及其输入属性？</li></ul></section>
     <section><h3>结论边界</h3><p>命中标志记录候选目标。共享遮罩由谁创建、接管或遗漏释放仍待追踪。</p><h3>怎样验证</h3><p>串起窗口令牌、图层所有者和事务代次，比较有无遮罩时同坐标的投递结果。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>车设触摸无响应 <code>7D20B1FA7702EB3C8779361E2417411E4BB770559C1A7D9FC939333BA642BF90</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#dim-drop">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="clean-freeze">
-    <header><a href="#clean-freeze">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#field-cases">第 11 章 ↗</a></span></header>
+    <header><a href="#clean-freeze">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-clean-freeze">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-clean-freeze">第 11 章 ↗</a></span></header>
     <h2>屏幕清洁遮罩长按三秒仍不退出</h2><p class="fact">遮罩仍可见时进程被冻结，输入分发随后停止给该无响应窗口送事件。重新打开后约 3 秒完成倒计时并退出。</p>
     <ol class="flow" aria-label="阅读顺序"><li>主界面切走</li><li>遮罩存活</li><li>进程调度</li><li>长按计时</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>HMI 窗口、焦点与多屏</b>独立遮罩为何跨越主界面生命周期？</li><li><b>应用到 Framework 调用链</b>冻结决策是否计入了可交互窗口？</li></ul></section>
     <section><h3>结论边界</h3><p>成功对照说明手势在可运行进程中有效。冻结策略是否漏识别可见窗口仍需核对。</p><h3>怎样验证</h3><p>复现切页，检查窗口可见性、进程优先级、冻结决策与倒计时回调。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>屏幕清洁长按 <code>A20B88BDB15C39303568BA2A73776EE9F69427A3029B527822D2C884014CAA3D</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#clean-freeze">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="unlock-dark">
-    <header><a href="#unlock-dark">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#field-cases">第 08 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#field-cases">第 14 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#field-cases">第 11 章 ↗</a></span></header>
+    <header><a href="#unlock-dark">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#case-unlock-dark">第 08 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#case-unlock-dark">第 14 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-unlock-dark">第 11 章 ↗</a></span></header>
     <h2>MT8668 解锁后中控背光未开启</h2><p class="fact">项目确认 MCU 误判电源状态。重新握手仍为模式 15，哨兵退出约 800 毫秒后切到 2，随后约 5 毫秒使能，切换后 21 毫秒回读开。</p>
     <ol class="flow" aria-label="阅读顺序"><li>解锁输入</li><li>MCU 模式裁决</li><li>Host 使能</li><li>背光回读</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>整车上下电与休眠生命周期</b>解锁时哪项特殊模式仍参与电源仲裁？</li><li><b>MCU—SoC 控制交接</b>重握手与业务模式退出，谁先改变了控制值？</li><li><b>显示输出链</b>开灯命令、硬件回读和可见画面分别何时成立？</li></ul></section>
     <section><h3>结论边界</h3><p>第二次解锁时部分字段沿用旧读值，缺少新上报证据。回读只能确认背光状态，具体仲裁分支及屏幕出光待测。</p><h3>怎样验证</h3><p>同步记录唤醒源、模式优先级、退出延时、背光电流和屏幕录像，做哨兵开关对照。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>解锁黑屏与电源裁决 <code>1B700E7D5FDB48A842703C7B6C35F7B097F0CF1177C38D926DF2CF1CE0ECFA88</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#unlock-dark">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="cluster-video">
-    <header><a href="#cluster-video">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#field-cases">第 11 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#field-cases">第 07 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/10.html#field-cases">第 10 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#field-cases">第 08 章 ↗</a></span></header>
+    <header><a href="#cluster-video">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-cluster-video">第 11 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#case-cluster-video">第 07 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/10.html#case-cluster-video">第 10 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#case-cluster-video">第 08 章 ↗</a></span></header>
     <h2>MT8668 仪表上电黑屏有背光，中控正常</h2><p class="fact">背光负责照明，图像还需要逐行传输。仪表视频接收端没有建立有效行时序，因而有光却看不到正常画面。同次启动，中控 VP0 行总长为 2672。仪表 VP1 的 12 次行总长读数全部为 0，按本次配置应约为 2000。约 299.705 秒内记录了 292 组 DSI1 错误。</p><p><a href="mt8668-cluster-video.html">阅读脱敏分析报告 ↗</a></p>
     <ol class="flow" aria-label="阅读顺序"><li>确认仪表输出映射</li><li>区分背光与视频</li><li>比较双屏行总长</li><li>核对四路同步</li><li>实屏确认</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>显示输出链</b>背光仍亮，为什么要比较两路视频的行总长？</li><li><b>HAL—驱动—硬件边界</b>主机的 DSI-2 为什么对应接收端 DSI1？</li><li><b>HMI 窗口、焦点与多屏</b>仪表应用发出 HmiReady 后，怎样确认画面真的送到了屏上？</li><li><b>MCU—SoC 控制交接</b>背光开关反馈恢复后，怎样区分持续黑屏与短暂关灯？</li></ul></section>
     <section><h3>结论边界</h3><p>292 组是监测记录，不能换算为故障次数或丢帧数。同步和溢出位图均为 0x0e，若端口、寄存器页和四路配置无误，优先查逻辑 D0 的对齐。物理断点及最终责任仍未确认。</p><h3>怎样验证</h3><p>先核对通道映射、反序和寄存器读清规则，再在同一轮黑屏时同步测量发送与接收端。分段注入测试图，最后确认仪表实屏内容正确、中控不受影响。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>仪表上电黑屏与双屏行时序对照 <code>576F4213FD0D673953797DDCE38C1D3D95CF19969AE7B3B7D8874E7E483C8B4F</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#cluster-video">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="reboot-backlight">
-    <header><a href="#reboot-backlight">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#field-cases">第 11 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#field-cases">第 08 章 ↗</a></span></header>
+    <header><a href="#reboot-backlight">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-reboot-backlight">第 11 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#case-reboot-backlight">第 08 章 ↗</a></span></header>
     <h2>组合键重启后仪表亮而中控黑屏</h2><p class="fact">中控亮度恢复到 20，驱动发现 bl_onoff 仍关闭，跳过发送。同轮仪表具备使能并已发送。</p>
     <ol class="flow" aria-label="阅读顺序"><li>模式同步</li><li>逐屏使能</li><li>亮度发送</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>显示输出链</b>亮度数值恢复后，驱动还检查了哪个开关？</li><li><b>MCU—SoC 控制交接</b>从哪条上游模式通知开始，两块屏的命令不同？</li></ul></section>
     <section><h3>结论边界</h3><p>直接阻断在中控开关。需要补齐上游模式与中控使能之间的交接。</p><h3>怎样验证</h3><p>逐屏排列正常轮和故障轮，查模式回调、最后一次关灯、使能请求和驱动读回。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>组合键重启黑屏 <code>A189148E579741B635895CEE41D39024BEE505C00E8724DC962FDFD19E5310C3</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#reboot-backlight">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="line-dark">
-    <header><a href="#line-dark">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#field-cases">第 11 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#field-cases">第 15 章 ↗</a></span></header>
+    <header><a href="#line-dark">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-line-dark">第 11 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-line-dark">第 15 章 ↗</a></span></header>
     <h2>产线黑屏怎样找对证据窗口</h2><p class="fact">显示快照保留导出时的状态。故障前后的变化要回查连续内核与业务日志，若有重启再按宿主和客体核对异常包。</p>
     <ol class="flow" aria-label="阅读顺序"><li>导出快照</li><li>连续日志</li><li>重启边界</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>显示输出链</b>哪份材料记录故障前最后一次提交？</li><li><b>材料盘点、时间线与证据账本</b>快照与连续采集各覆盖哪个时段？</li></ul></section>
     <section><h3>结论边界</h3><p>这是取证方法。恢复后导出的正常快照只能支持导出时刻。</p><h3>怎样验证</h3><p>固定故障时刻与屏号，用帧提交、背光及启动标记确认日志覆盖。</p></section></div>
     <details><summary>来源与 SHA-256 · 2 份材料</summary><ul><li>产线黑屏取证指南 <code>02F0C656ACA4F4A82D0F27F3E390CA244FEEBE5C8B60FDD884D8A36E4F63A974</code></li><li>产线导出日志结构 <code>726A58DF0E39B732FEF99990A263E688334E6CF036A288EFD77535EFB98F5009</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#line-dark">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="avm-bypass">
-    <header><a href="#avm-bypass">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#field-cases">第 11 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/19.html#field-cases">第 19 章 ↗</a></span></header>
+    <header><a href="#avm-bypass">输入、显示与相机</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-avm-bypass">第 11 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/19.html#case-avm-bypass">第 19 章 ↗</a></span></header>
     <h2>环视四路与前视出流的接口边界</h2><p class="fact">该配置中两条物理链路各复用两个虚拟通道，合计四路独立环视流。前视由另一条 RTSP 路径主动出流。</p>
     <ol class="flow" aria-label="阅读顺序"><li>环视输入</li><li>双路 LVDS</li><li>虚拟通道解复用</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>Camera / AVM 视频流</b>单路无图与同一物理端口的两路同时无图分别查哪里？</li><li><b>HAL—驱动—硬件边界</b>接收端如何把 VC 编号映射到各自缓冲区？</li></ul></section>
     <section><h3>结论边界</h3><p>接口说明适用于该配置。物理链路数量、视频流数量和拼接结果需分别核对。</p><h3>怎样验证</h3><p>按物理端口与 VC 配对检查帧号和时戳，再单独验证前视会话和解码首帧。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>环视接口说明 <code>E0937F8B7A1B0A1CD517FDC6293372AD5CDC81AB01889433BA141F4E5DE120E0</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#avm-bypass">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="boot-window">
-    <header><a href="#boot-window">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/24.html#field-cases">第 24 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a></span></header>
+    <header><a href="#boot-window">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/24.html#case-boot-window">第 24 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-boot-window">第 06 章 ↗</a></span></header>
     <h2>MT8668 桌面出现后仍等约两秒</h2><p class="fact">两批共 11 轮。后批源 4–6 轮从桌面记录到停动画约 1.96–2.00 秒。Launcher 等车服务约 1 秒，锁屏服务 Keyguard 连接到绘制回调约 8–12 毫秒。</p>
     <ol class="flow" aria-label="阅读顺序"><li>Launcher 绘制与 SystemUI 启动并行</li><li>WM 启屏</li><li>动画退出</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>冷启动、STR 与 VM 重建</b>哪一个就绪条件最后允许退出动画？</li><li><b>性能与卡顿观测</b>服务等待与绘制回调哪些区间发生重叠？</li><li><b>跨域时间与日志对齐</b>怎样用多对同事件锚点复原两批轮次？</li></ul></section>
     <section><h3>结论边界</h3><p>对照轮提前启屏后仍等待约 2.12 秒。并行耗时存在重叠，收益取决于最后满足的条件。</p><h3>怎样验证</h3><p>基线、仅改桌面、仅改 SystemUI 和同时修改四组测量，保留锁屏检查并观察首次有效输入。</p></section></div>
     <details><summary>来源与 SHA-256 · 5 份材料</summary><ul><li>第二批六轮总图 <code>DAB631FA1C161AD01A22DA6DB1FCD40C40E6AE76434D3F6F30D682BE7FF9DB5D</code></li><li>第二批客户轮次图 <code>893CE1E8CFCF91292D02B5130D4877B259A62E31CAAC350588F0EFD626B9014C</code></li><li>第二批源轮次 4–6 <code>893CE1E8CFCF91292D02B5130D4877B259A62E31CAAC350588F0EFD626B9014C</code></li><li>第一批五轮图 <code>652B3CC7B5AB308BB6F36591A58943516CE57A6D90ED594BE7BCCF219BFE99A6</code></li><li>第一批第 2、3 轮图 <code>652B3CC7B5AB308BB6F36591A58943516CE57A6D90ED594BE7BCCF219BFE99A6</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#boot-window">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="android-phases">
-    <header><a href="#android-phases">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/24.html#field-cases">第 24 章 ↗</a></span></header>
+    <header><a href="#android-phases">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/24.html#case-android-phases">第 24 章 ↗</a></span></header>
     <h2>Android 从 PMS 就绪到动画结束的 4.854 秒</h2><p class="fact">单轮相邻耗时为 1182、1110、2561、1 毫秒。启屏至 WM 的 2562 毫秒已经覆盖最后两段。</p>
     <ol class="flow" aria-label="阅读顺序"><li>PMS 就绪</li><li>AMS 就绪</li><li>启屏</li><li>SF 停动画</li><li>WM 完成</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>冷启动、STR 与 VM 重建</b>首尾差是否等于相邻段之和？</li><li><b>性能与卡顿观测</b>包含区间在哪一步重复计时？</li></ul></section>
     <section><h3>结论边界</h3><p>记录终点为 14.713 秒的 WM 标记。平台、手指可操作时刻和实机优化收益待补。</p><h3>怎样验证</h3><p>用 Trace 对齐相邻事件，追查最长区间内的实际等待对象，再核实首个可见响应。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>Android 单轮启动时间轴 <code>9A9E43E65290B215332E2E906057BC3AC31A6277080299E3905561172AC83119</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#android-phases">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="host-21s">
-    <header><a href="#host-21s">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/24.html#field-cases">第 24 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#field-cases">第 07 章 ↗</a></span></header>
+    <header><a href="#host-21s">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/24.html#case-host-21s">第 24 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#case-host-21s">第 07 章 ↗</a></span></header>
     <h2>21 秒目标应以哪个系统的完成事件验收</h2><p class="fact">宿主启动图中 multi-user 约 37.33 秒，统计总长约 41.60 秒。图中缺少完整的上电起点和 Android 就绪事件。</p>
     <ol class="flow" aria-label="阅读顺序"><li>上电</li><li>宿主启动</li><li>客体启动</li><li>业务可操作</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>运行域与虚拟化边界</b>systemd 目标属于哪个运行域？</li><li><b>冷启动、STR 与 VM 重建</b>21 秒需求的起点与终点分别在哪里测？</li></ul></section>
     <section><h3>结论边界</h3><p>图上两个宿主数字只能描述各自范围。Android 与宿主可并行执行。</p><h3>怎样验证</h3><p>用外部上电锚点、客体生存期和首个业务响应在同一时间轴上验收。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>21 秒启动目标复核 <code>B7263876C71DB3D89DE0D0B0EE3F1822F3BDEE34E3D5921444DAFB40E0F45D1B</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#host-21s">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="guest-heartbeat">
-    <header><a href="#guest-heartbeat">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/02.html#field-cases">第 02 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#field-cases">第 11 章 ↗</a></span></header>
+    <header><a href="#guest-heartbeat">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/02.html#case-guest-heartbeat">第 02 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-guest-heartbeat">第 11 章 ↗</a></span></header>
     <h2>客体有心跳，启动画面怎样交接</h2><p class="fact">串口可见验签、客体内核、init 和持续心跳。宿主启动视频服务两次启动失败，另有屏参及接口异常线索。</p>
     <ol class="flow" aria-label="阅读顺序"><li>镜像校验</li><li>客体内核</li><li>心跳</li><li>显示交接</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>运行域与虚拟化边界</b>客体已运行到哪一步，宿主承担哪段显示职责？</li><li><b>显示输出链</b>上一帧与首个业务帧之间在哪一侧中断？</li></ul></section>
     <section><h3>结论边界</h3><p>客体存活已获支持。启动视频服务与最终黑屏之间缺少逐帧关联。</p><h3>怎样验证</h3><p>同轮核实启动视频握手、客体首次提交、宿主接收、扫描输出及实屏。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>串口启动排查 <code>9FD36B3BE1C1E0C6CDA119E636ACD11F9B7C9E79AE90AEE66028F49B4425404A</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#guest-heartbeat">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="recovery-loop">
-    <header><a href="#recovery-loop">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#field-cases">第 14 章 ↗</a></span></header>
+    <header><a href="#recovery-loop">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-recovery-loop">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#case-recovery-loop">第 14 章 ↗</a></span></header>
     <h2>Android 用户初始化标记与恢复循环</h2><p class="fact">串口里已有 init_user0_failed，后续见 4 次恢复相关 VM 重启请求和 5 个运行实例。</p>
     <ol class="flow" aria-label="阅读顺序"><li>持久化标记</li><li>恢复决策</li><li>VM 重建</li><li>再次读取</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>冷启动、STR 与 VM 重建</b>标记何时写入、何时应被清除？</li><li><b>崩溃、复位与恢复层级</b>请求次数、客体运行实例与宿主重启怎样对应？</li></ul></section>
     <section><h3>结论边界</h3><p>观察起点已有标记，首次写入原因及系统首次失败现场仍缺证据。</p><h3>怎样验证</h3><p>在前一轮采集用户初始化、存储解锁、标记写入和清除结果，重建后核对是否仍读取旧状态。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>恢复循环 <code>0FD32927BA9E6996529E1E87422EDCA17EA8B54B9AA89A27131821245861988F</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#recovery-loop">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="cpu-budget">
-    <header><a href="#cpu-budget">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/02.html#field-cases">第 02 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#field-cases">第 23 章 ↗</a></span></header>
+    <header><a href="#cpu-budget">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/02.html#case-cpu-budget">第 02 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#case-cpu-budget">第 23 章 ↗</a></span></header>
     <h2>MT8668 双域共享核的负载怎样核算</h2><p class="fact">该配置两域分别看到 3 和 6 个核，其中一颗物理核共享。高负载批次 1523 组里 307 组达到 90%，峰值 148.049 / 150.32 ≈ 98.49%。</p>
     <ol class="flow" aria-label="阅读顺序"><li>虚拟核</li><li>物理核映射</li><li>加权算力</li><li>窗口统计</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>资源预算与共享资源竞争</b>为什么两个域的可见核数之和大于物理核数？</li><li><b>性能与卡顿观测</b>如何避免重复累计同一份虚拟机汇总？</li></ul></section>
     <section><h3>结论边界</h3><p>汇总在两端重复出现。高使用率属于样本描述，尚缺业务场景及同窗卡顿证据。</p><h3>怎样验证</h3><p>汇总只计一次，按核权重复算并关联调度延迟、帧时间和负载来源。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>双域资源采样 <code>7CCE136E9854B6AC31DF3AAFF549880833D6805D7D00A0847BF23AAA4A33C941</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#cpu-budget">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="rss-window">
-    <header><a href="#rss-window">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#field-cases">第 23 章 ↗</a></span></header>
+    <header><a href="#rss-window">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-rss-window">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#case-rss-window">第 23 章 ↗</a></span></header>
     <h2>分清进程 RSS 增长和系统内存压力</h2><p class="fact">样本中进程事件的 PSS 字段为 0，RSS 有效。按同一进程世代比较驻留量，CPU 快照按窗口结束时刻纳入。</p>
     <ol class="flow" aria-label="阅读顺序"><li>采样时窗</li><li>进程世代</li><li>RSS 变化</li><li>系统回收</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>资源预算与共享资源竞争</b>哪些内存指标允许相加？</li><li><b>性能与卡顿观测</b>进程重建或采样间隔突变时，趋势线应在哪里断开？</li></ul></section>
     <section><h3>结论边界</h3><p>快照、事件和可用内存口径各异。RSS 包含共享页，单窗上升不足以确认泄漏。</p><h3>怎样验证</h3><p>补采 PSS、私有页和回收事件，重复进入退出同一业务并比较回落量。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>CPU 与内存采样 <code>1B0A16F71A8ABDDB13487576AE4849F2696D2B4FDE75F8A28DA12597E9D45438</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#rss-window">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="pressure">
-    <header><a href="#pressure">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#field-cases">第 23 章 ↗</a></span></header>
+    <header><a href="#pressure">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-pressure">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#case-pressure">第 23 章 ↗</a></span></header>
     <h2>Android 16 内存压力触发到进程回收</h2><p class="fact">一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。</p>
     <ol class="flow" aria-label="阅读顺序"><li>PSI 停顿</li><li>唤醒检查</li><li>选择进程</li><li>回收后复测</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>应用到 Framework 调用链</b>哪一步决定后台进程的保护优先级？</li><li><b>资源预算与共享资源竞争</b>怎样测出提前唤醒检查的收益和代价？</li></ul></section>
     <section><h3>结论边界</h3><p>通知门槛只影响检查时机，实际回收还受压力、候选优先级及版本实现影响。</p><h3>怎样验证</h3><p>单独改变门槛，对齐 PSI、回收对象和交互时延，复核导航和媒体连续性。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>后台进程与内存门槛 <code>1DC34ED32F683854AF536D89EDD767B1B5E018A2B28F1BC27DF0E006A9D06CE1</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#pressure">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="mtk-flash-boot-a-transport-collapse">
-    <header><a href="#mtk-flash-boot-a-transport-collapse">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#field-cases">第 05 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#field-cases">第 15 章 ↗</a></span></header>
+    <header><a href="#mtk-flash-boot-a-transport-collapse">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#case-mtk-flash-boot-a-transport-collapse">第 05 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-mtk-flash-boot-a-transport-collapse">第 15 章 ↗</a></span></header>
     <h2>刷写 boot_a 时会话失去响应</h2><p class="fact">进度到第 21 项（共 47 项），收发两端在同一毫秒返回错误且传输为零字节，随后 MUX 线程退出。</p>
     <ol class="flow" aria-label="阅读顺序"><li>主机收发</li><li>USB 串口</li><li>传输会话</li><li>分区写入</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>USB 与存储链</b>收发同时中断时，如何判断设备是否仍在枚举？</li><li><b>设备抽象与外设生命周期</b>传输错误如何传播为会话退出？</li></ul></section>
     <section><h3>结论边界</h3><p>日志已定位传输失效。端口、线材、驱动或设备复位的首发条件待查。</p><h3>怎样验证</h3><p>并采主机 USB 事件、设备串口和供电，单独更换端口或线材复测。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>刷写中断 <code>5C8C70317B1F97D5E3E1A797927EC4199620CCB7140B1653662389E9FC42B062</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#mtk-flash-boot-a-transport-collapse">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="t12t-soc-mcu-upgrade-breakpoints">
-    <header><a href="#t12t-soc-mcu-upgrade-breakpoints">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#field-cases">第 08 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#field-cases">第 14 章 ↗</a></span></header>
+    <header><a href="#t12t-soc-mcu-upgrade-breakpoints">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#case-t12t-soc-mcu-upgrade-breakpoints">第 08 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#case-t12t-soc-mcu-upgrade-breakpoints">第 14 章 ↗</a></span></header>
     <h2>组合升级中断和单独升级进不去</h2><p class="fact">组合升级在 MCU 擦除成功后未见写入推进。另一轮单独升级在引导程序等待后返回正常启动。</p>
     <ol class="flow" aria-label="阅读顺序"><li>应用发起</li><li>MCU 擦写</li><li>重启</li><li>引导程序进入升级</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>OTA、激活与回滚</b>上次升级停在哪个里程碑？</li><li><b>MCU—SoC 控制交接</b>哪个域创建了复位和下轮升级请求？</li></ul></section>
     <section><h3>结论边界</h3><p>两轮失败位置不同。复位的原始请求方和进入升级标志的传递仍需确认。</p><h3>怎样验证</h3><p>固定同一请求和启动轮次，查擦除后首个数据块、复位来源与下轮引导标志。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>组合升级与单独升级 <code>0C186908551386087EAF2E32999ED9AD916B316E9810030ED9540FFE23D5FEC7</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#t12t-soc-mcu-upgrade-breakpoints">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="slot-success">
-    <header><a href="#slot-success">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#field-cases">第 14 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#field-cases">第 07 章 ↗</a></span></header>
+    <header><a href="#slot-success">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#case-slot-success">第 14 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#case-slot-success">第 07 章 ↗</a></span></header>
     <h2>目标槽启动后为何又回到旧槽</h2><p class="fact">安装和切槽完成后，上一轮启动约 16.7 秒在 update_verifier 上下文进入重启，随后恢复 A 槽。</p>
     <ol class="flow" aria-label="阅读顺序"><li>安装</li><li>切槽</li><li>新槽运行</li><li>成功标记</li><li>保持目标槽</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>OTA、激活与回滚</b>写入完成和槽被持久确认各需要什么证据？</li><li><b>冷启动、STR 与 VM 重建</b>哪轮重启消耗了剩余尝试次数？</li></ul></section>
     <section><h3>结论边界</h3><p>研发反馈分区导向影响宿主成功标记。最早错误访问和标记实际落盘仍缺直接证据。</p><h3>怎样验证</h3><p>逐轮绑定分区身份、槽状态、验证结果和标记写入，反复冷启动读回版本。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>升级切槽与回退 <code>A751651D598D826A8D2C47B2A05CC7F5E5D8343CB727A3C37A9ABE4872E1958D</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#slot-success">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="remount-data">
-    <header><a href="#remount-data">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#field-cases">第 14 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a></span></header>
+    <header><a href="#remount-data">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#case-remount-data">第 14 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-remount-data">第 06 章 ↗</a></span></header>
     <h2>不支持的源版本进入 U 盘升级</h2><p class="fact">项目确认 remount 源版本不支持此升级路径。入口仍选入 SoC，B 槽启动时密钥解封失败，Keystore2 返回 −33，随后回到 A 槽。</p>
     <ol class="flow" aria-label="阅读顺序"><li>入口资格</li><li>写入 B 槽</li><li>密钥解封</li><li>数据挂载</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>OTA、激活与回滚</b>选择安装对象时漏掉了哪项源版本检查？</li><li><b>TEE、安全存储与可信服务</b>如何把解封错误对齐到挂载失败？</li></ul></section>
     <section><h3>结论边界</h3><p>DSP 与 MCU 达到目标，SoC 单独回退。密钥失败的具体底层原因仍需核实。</p><h3>怎样验证</h3><p>组合验证允许和禁止的源版本，检查入口拦截、解封、挂载与各目标版本。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>SoC 升级回退 <code>B907BA15DB7BC86F9218C7D485D5B6EFF27C3CCD562568AF0B907C04EF463EBA</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#remount-data">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="zip-map">
-    <header><a href="#zip-map">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#field-cases">第 05 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a></span></header>
+    <header><a href="#zip-map">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#case-zip-map">第 05 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-zip-map">第 06 章 ↗</a></span></header>
     <h2>OTA 验签成功后目录映射失败</h2><p class="fact">打开归档中央目录时 FileChannel.map0 报设备不可用，服务随后回调 −4。故障发生在准备解包阶段。</p>
     <ol class="flow" aria-label="阅读顺序"><li>验签</li><li>打开 ZIP</li><li>映射中央目录</li><li>异步回调</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>HAL—驱动—硬件边界</b>可读文件能否支持所用的映射方式？</li><li><b>OTA、激活与回滚</b>验签后还有哪些准备步骤需要单独验收？</li></ul></section>
     <section><h3>结论边界</h3><p>共享文件系统对映射操作的支持是候选因素。错误本身无法证明包损坏。</p><h3>怎样验证</h3><p>对同一文件比对本地与共享目录上的顺序读取、映射和解压，记录失败的系统调用。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>OTA 解包失败 <code>43AD2A97C9745620F2BF4808A25B6F053CD2F1D7C36E5EDC771DCD9D09A97A13</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#zip-map">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="image-empty">
-    <header><a href="#image-empty">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#field-cases">第 05 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#field-cases">第 15 章 ↗</a></span></header>
+    <header><a href="#image-empty">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#case-image-empty">第 05 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-image-empty">第 15 章 ↗</a></span></header>
     <h2>ICC 已准备，镜像列表却为空</h2><p class="fact">两次立即升级均经过校验和准备，随后 dataDetails 为空，updateImageInfos 为空，主流程返回失败并停止。</p>
     <ol class="flow" aria-label="阅读顺序"><li>升级策略</li><li>包段解析</li><li>SDK 输入</li><li>发起安装</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>SOA 服务边界与接口合同</b>输入列表在哪个边界由非空变为空？</li><li><b>OTA、激活与回滚</b>准备返回成功后，什么动作才表示写入开始？</li></ul></section>
     <section><h3>结论边界</h3><p>空列表来自哪一层转换尚待核对。现场没有足够证据认定目标已开始写入。</p><h3>怎样验证</h3><p>在同一请求上比对原始描述、解析后列表和 SDK 实参，与同版本成功样本逐字段对照。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>ICC 两次立即升级失败 <code>6C6A0C7FB4387ACDA58655E6445C95A6864042C6C26287BE02FAE7535CE3D5E2</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#image-empty">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="zip-index">
-    <header><a href="#zip-index">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#field-cases">第 05 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#field-cases">第 15 章 ↗</a></span></header>
+    <header><a href="#zip-index">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#case-zip-index">第 05 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-zip-index">第 15 章 ↗</a></span></header>
     <h2>其他 ECU 返回成功，ICC 仍在包准备阶段失败</h2><p class="fact">两轮同步均返回 0，随后索引异常，约 98.678 和 108.676 毫秒后服务回调 −4。应用均收到失败结果。</p>
     <ol class="flow" aria-label="阅读顺序"><li>应用调用</li><li>同步受理</li><li>ZIP 索引</li><li>回调消费</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>SOA 服务边界与接口合同</b>同步受理和异步完成属于哪两份接口承诺？</li><li><b>OTA、激活与回滚</b>如何逐个验收同一策略中的多台控制器？</li></ul></section>
     <section><h3>结论边界</h3><p>其他 ECU 有各自的任务终态，部分目标版本校验关闭。相同返回码也不能证明与另一映射异常同源。</p><h3>怎样验证</h3><p>保存实际交给读取器的文件和索引，按目标与进程世代关联回调，再逐个核对激活版本。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>ICC 与其他 ECU 结果复核 <code>640318B9AA137C2622A5355480E490491E949D78523056D9A6A9A71C39B7C199</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#zip-index">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="soc-candidate">
-    <header><a href="#soc-candidate">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#field-cases">第 15 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#field-cases">第 05 章 ↗</a></span></header>
+    <header><a href="#soc-candidate">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-soc-candidate">第 15 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#case-soc-candidate">第 05 章 ↗</a></span></header>
     <h2>ICC 预约触发后找不到 SoC 子包</h2><p class="fact">预约已触发，接收的 ZIP 为 527780 字节。服务要求识别 SoC 和 MCU，结果为空，报缺少 SoC 包并回调 −2。</p>
     <ol class="flow" aria-label="阅读顺序"><li>预约触发</li><li>下载验签</li><li>扫描子包</li><li>候选匹配</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>OTA、激活与回滚</b>容器可打开后，匹配器怎样选择子包？</li><li><b>SOA 服务边界与接口合同</b>云端包描述和消费端要求是否一致？</li></ul></section>
     <section><h3>结论边界</h3><p>候选为空只能确认当前规则未识别。包内实际条目和版本适配还需检查。</p><h3>怎样验证</h3><p>对比归档目录、命名和识别规则，分别替换输入包与解析版本复测。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>ICC 预约升级失败 <code>26E82494CCCD471212657C6C34131DB54046378AF9858416B392CC2652A41A02</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#soc-candidate">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="cwc-block">
-    <header><a href="#cwc-block">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/09.html#field-cases">第 09 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/13.html#field-cases">第 13 章 ↗</a></span></header>
+    <header><a href="#cwc-block">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/09.html#case-cwc-block">第 09 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/13.html#case-cwc-block">第 13 章 ↗</a></span></header>
     <h2>预约升级在第 40 块中止</h2><p class="fact">TBox 软件到点检查已触发，前置条件通过。第 39 块成功，第 40 块在 SoC 侧提交反复失败，前台重试耗尽。</p>
     <ol class="flow" aria-label="阅读顺序"><li>到点事件</li><li>升级条件</li><li>分块提交</li><li>目标确认</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>TBox 与远程唤醒</b>到点事件有没有被消费？</li><li><b>CAN/CANFD/LIN 车辆总线</b>同次分块提交在接口与线侧各推进到哪里？</li><li><b>OTA、激活与回滚</b>失败收尾是否有版本读回和恢复验收？</li></ul></section>
     <section><h3>结论边界</h3><p>失败尝试只见内部首段到达通信服务。尚缺目标侧收件和响应证据。</p><h3>怎样验证</h3><p>对照恢复过的第 25、37 块，串联 SDK、服务收件、线侧发送、目标响应和重试时限。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>预约升级分块传输 <code>AAFE8F96587F16D6DA7C6875AA0C0C155CB72803FF34D02404DD30F078512BF5</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#cwc-block">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="routine-result">
-    <header><a href="#routine-result">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/10.html#field-cases">第 10 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#field-cases">第 08 章 ↗</a></span></header>
+    <header><a href="#routine-result">升级、诊断与恢复</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/10.html#case-routine-result">第 10 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#case-routine-result">第 08 章 ↗</a></span></header>
     <h2>DoIP 例程启动和最终结果的交接</h2><p class="fact">同一 Host 时钟下，从启动例程请求到返回约 5.116 秒。服务将结果解释为 MCU 拒绝。</p>
     <ol class="flow" aria-label="阅读顺序"><li>诊断请求</li><li>Host 转发</li><li>MCU 处理</li><li>结果解释</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>MCU—SoC 控制交接</b>转发后由谁返回启动确认？</li><li><b>SOA 服务边界与接口合同</b>哪项返回表示受理，哪项表示最终完成？</li></ul></section>
     <section><h3>结论边界</h3><p>启动确认和最终结果是否混用仍是待查假设，线侧和内部状态记录不足。</p><h3>怎样验证</h3><p>对照协议时序核实启动应答、结果查询、超时与最终持久化，逐跳确认谁等待谁。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>诊断例程结果复核 <code>B218A64C282B6F2CAFD2EC08F4FA2107EF4EEE9858AEAAFDF2D4011EAAFE0590</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#routine-result">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="view-init">
-    <header><a href="#view-init">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a></span></header>
+    <header><a href="#view-init">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-view-init">第 06 章 ↗</a></span></header>
     <h2>个人中心页面创建时访问未初始化控件</h2><p class="fact">账号控件在构造阶段读取尚未赋值的属性，未捕获异常沿主线程传播，外层出现布局加载异常。重新拉起后页面重建再次触发。</p>
     <ol class="flow" aria-label="阅读顺序"><li>登录状态通知</li><li>展开布局</li><li>构造控件</li><li>读取属性</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>应用到 Framework 调用链</b>从外层加载异常怎样追到最深层未初始化属性？</li><li><b>崩溃、复位与恢复层级</b>重新拉起进程为何仍会触发相同缺陷？</li></ul></section>
     <section><h3>结论边界</h3><p>不同进程世代的页面入口有差异，首次登录回调只解释其中一轮。</p><h3>怎样验证</h3><p>在构造、赋值、注册回调和首次刷新点打点，覆盖首次进入、状态回放及进程重建。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>页面构造异常 <code>AC3A9C94D6005D7F45118C1769E57D51BBAE3DCF3E7205D3C8CFDAB0EAF63E69</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#view-init">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="login-mml">
-    <header><a href="#login-mml">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/02.html#field-cases">第 02 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#field-cases">第 11 章 ↗</a></span></header>
+    <header><a href="#login-mml">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-login-mml">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/02.html#case-login-mml">第 02 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-login-mml">第 11 章 ↗</a></span></header>
     <h2>登录页面切换后 Android 虚拟机重启</h2><p class="fact">验证码页面显示后出现图像处理任务。命令等待超时，错误回调非法读取，随后宿主在 45 秒心跳超时后重启客体。</p>
     <ol class="flow" aria-label="阅读顺序"><li>页面切换</li><li>显示任务</li><li>CMDQ 超时</li><li>MML 非法访问</li><li>心跳超时</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>显示输出链</b>超时前最后完成的是哪一个图像任务？</li><li><b>运行域与虚拟化边界</b>由宿主重启客体时，如何辨认恢复范围？</li></ul></section>
     <section><h3>结论边界</h3><p>页面与任务时间相邻。初始硬件等待原因和特定页面触发关系仍待证。</p><h3>怎样验证</h3><p>串起页面、缓冲区、命令和回调对象身份，对照其他页面切换并复核恢复范围。</p></section></div>
     <details><summary>来源与 SHA-256 · 2 份材料</summary><ul><li>登录重启复核 <code>2A025319E8AA0888789BA8E48567D13EC31993CD526F9908D2FE0B834E9340EA</code></li><li>页面切换与重启 <code>9772640D1C0A57D8CAC89657E044B3D16862360F1F5626BF9E53B1EA8125697F</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#login-mml">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="carplay-mml">
-    <header><a href="#carplay-mml">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#field-cases">第 11 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a></span></header>
+    <header><a href="#carplay-mml">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-carplay-mml">第 11 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-carplay-mml">第 06 章 ↗</a></span></header>
     <h2>CarPlay 接入后图像任务异常与内核重启</h2><p class="fact">视频解码出现错误，显示处理任务等待超时，MML 收尾阶段遇到无效回调目标，异常处理反复失败。宿主收到客体 panic 并尝试重启。</p>
     <ol class="flow" aria-label="阅读顺序"><li>视频解码</li><li>图像任务超时</li><li>资源回收</li><li>内核异常</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>HAL—驱动—硬件边界</b>超时后的资源释放由谁负责？</li><li><b>DB / KE 异常取证</b>怎样区分最初的非法回调与后续异常栈耗尽？</li></ul></section>
     <section><h3>结论边界</h3><p>解码报错在前。需要同一个任务的生命周期证据才能追溯首次破坏点。</p><h3>怎样验证</h3><p>采集任务创建、取消、回调和释放顺序，检查超时路径的对象所有权与重复回收。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>互联接入与内核异常 <code>107870EFC9C3CF8FFC0DC8893BB9583425C1E9E08E73179801622055D903B1F2</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#carplay-mml">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="host-timer">
-    <header><a href="#host-timer">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#field-cases">第 07 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#field-cases">第 15 章 ↗</a></span></header>
+    <header><a href="#host-timer">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#case-host-timer">第 07 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-host-timer">第 15 章 ↗</a></span></header>
     <h2>MT8668 宿主连续内核异常</h2><p class="fact">五轮宿主运行中三轮可直接确认相同故障位置。到期处理沿无效链表指针回写。两轮先出现显示监控入队告警，另一轮同处崩溃却未见该告警。</p>
     <ol class="flow" aria-label="阅读顺序"><li>监控任务</li><li>定时器队列</li><li>到期回写</li><li>宿主异常</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>DB / KE 异常取证</b>哪些轮次有直接故障指令，哪些仅有转储或复位标记？</li><li><b>设备抽象与外设生命周期</b>监控对象跨恢复阶段的寿命怎样验证？</li></ul></section>
     <section><h3>结论边界</h3><p>监控交接是待查方向。缺少匹配对象布局、首次错误操作与完整转储。</p><h3>怎样验证</h3><p>记录同一对象的创建、入队、续排、取消与销毁代次，验证旧任务是否在新任务启用前退出。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>宿主连续内核异常 <code>D07F6E406B602CE30D3010C8D5CCC886F0E31B3382797B95F7FC6B3E83C628F1</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#host-timer">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="watchdog">
-    <header><a href="#watchdog">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#field-cases">第 07 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#field-cases">第 14 章 ↗</a></span></header>
+    <header><a href="#watchdog">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#case-watchdog">第 07 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#case-watchdog">第 14 章 ↗</a></span></header>
     <h2>CPU0 约三十秒未喂狗</h2><p class="fact">最后一次 CPU0 喂狗为 905.702 秒，检测时刻 935.864 秒，相差 30.162 秒。实际喂狗掩码缺第 0 位，复位来源彼此吻合。</p>
     <ol class="flow" aria-label="阅读顺序"><li>休眠窗口</li><li>喂狗线程</li><li>掩码核对</li><li>硬件复位</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>整车上下电与休眠生命周期</b>休眠交接时哪些发送路径仍在等恢复？</li><li><b>崩溃、复位与恢复层级</b>怎样从缺失的掩码位定位未喂狗的核？</li></ul></section>
     <section><h3>结论边界</h3><p>休眠窗口内反复等待恢复是候选阻塞源，仍需完整调度证据。</p><h3>怎样验证</h3><p>在相同休眠阶段记录喂狗线程调度、不可抢占区间和数据发送等待，做负载对照。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>硬件看门狗异常 <code>0B1DE15FEA812F79E58B1A2BCF3290409E1080011EA6BD04EB72192215C369A0</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#watchdog">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="modem-ee">
-    <header><a href="#modem-ee">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#field-cases">第 15 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#field-cases">第 23 章 ↗</a></span></header>
+    <header><a href="#modem-ee">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-modem-ee">第 15 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#case-modem-ee">第 23 章 ↗</a></span></header>
     <h2>19 轮 Modem 异常怎样判重</h2><p class="fact">19 份完整清单各异，未发现字节级重复。按构建、异常类型、执行上下文、断言位置与参数匹配为一个签名组，可辨识 19 轮启动失败。</p>
     <ol class="flow" aria-label="阅读顺序"><li>解码目录</li><li>严格签名</li><li>启动代次</li><li>问题计数</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>DB / KE 异常取证</b>签名相同与文件相同需要分别比对什么？</li><li><b>材料盘点、时间线与证据账本</b>怎样从轮次计数回到可证实的独立触发？</li></ul></section>
     <section><h3>结论边界</h3><p>一次持续故障可能跨越多个启动轮次，用户独立触发次数未知。</p><h3>怎样验证</h3><p>逐轮对齐复位和启动，保留首次断言上下文，核实同一不变量是否由相同输入破坏。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>Modem EE 判重 <code>BBCB60B19BDB0486B591669D0154BEDB327FA3323E8EFC21A739E1F1148C0CBF</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#modem-ee">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="reset-request">
-    <header><a href="#reset-request">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#field-cases">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#field-cases">第 14 章 ↗</a></span></header>
-    <h2>页面提示重启，系统为何收到擦除请求</h2><p class="fact">晚间有四次独立输入。前三次在已覆盖窗口内未见系统清除记录。第四次出现 MasterClear、rebootWipeUserData 和 --wipe_data，随后记录启动控制块写入成功并请求重启至 Recovery。</p>
+    <header><a href="#reset-request">应用、内核与复位</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-reset-request">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#case-reset-request">第 14 章 ↗</a></span></header>
+    <h2>页面提示重启，系统为何收到擦除请求</h2><p class="fact">晚间有四次独立输入。前三次在已覆盖窗口内未见系统清除记录。第四次出现 MasterClear、rebootWipeUserData 和 --wipe_data，随后记录启动控制块写入成功并请求重启至 Recovery。</p><p><a href="reset-request.html">阅读脱敏分析报告 ↗</a></p>
     <ol class="flow" aria-label="阅读顺序"><li>页面提示与点击</li><li>服务动作分发</li><li>系统接收恢复出厂设置请求</li><li>写入启动控制块</li><li>请求重启至 Recovery</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>应用到 Framework 调用链</b>页面承诺的动作与系统收到的动作，从哪一层开始有证据表明不同？</li><li><b>Android 域内 IPC</b>哪个身份来自 Binder 入口，哪个只代表切换线程后的执行者？</li><li><b>崩溃、复位与恢复层级</b>重启请求、写入成功和清除完成能否归到同一轮？</li></ul></section>
     <section><h3>结论边界</h3><p>本轮证据止于重启请求。Data wipe complete 属于上午另一轮。页面到服务的动作映射、产品约定与晚间实际清除结果均待核对。</p><h3>怎样验证</h3><p>用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>页面重启与系统清除请求复核 <code>E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#reset-request">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="journal-limit">
-    <header><a href="#journal-limit">时间、采集与证据</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#field-cases">第 07 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#field-cases">第 15 章 ↗</a></span></header>
+    <header><a href="#journal-limit">时间、采集与证据</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#case-journal-limit">第 07 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-journal-limit">第 15 章 ↗</a></span></header>
     <h2>日志量越线为何生成 System API Dump</h2><p class="fact">检测窗一秒内计数 4022，越过 4000 门槛。另一个保存集合共 4090 条，其中 3328 条来自相机服务。</p>
     <ol class="flow" aria-label="阅读顺序"><li>日志生产</li><li>速率检测</li><li>主动告警</li><li>AEE 保存</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>日志产生、留存与风暴</b>检测窗与留存条数为何不同？</li><li><b>崩溃、复位与恢复层级</b>怎样从调用入口识别主动告警？</li></ul></section>
     <section><h3>结论边界</h3><p>检测计数与保存集合的边界不同。触发告警的服务和主要日志生产方各有职责。</p><h3>怎样验证</h3><p>同窗核对生产速率、重复调用源和限频后的关键日志完整性。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>系统告警转储 <code>CB520DB01F47CE02C22D43E18968D566782864EE026A0E13105335D36F3A0802</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#journal-limit">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="rtc-correction">
-    <header><a href="#rtc-correction">时间、采集与证据</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#field-cases">第 20 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#field-cases">第 07 章 ↗</a></span></header>
+    <header><a href="#rtc-correction">时间、采集与证据</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#case-rtc-correction">第 20 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#case-rtc-correction">第 07 章 ↗</a></span></header>
     <h2>RTC 校时之后如何复原事件顺序</h2><p class="fact">首次读取时 RTC 和系统仍为初始日期。第二次可见从初始日期切换到有效日期，随后仪表打印对应时间。</p>
     <ol class="flow" aria-label="阅读顺序"><li>旧墙钟</li><li>RTC 读值</li><li>设置时间</li><li>显示同步</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>RTC、GNSS 与网络时间源</b>第一次设置成功为何仍是初始日期？</li><li><b>跨域时间与日志对齐</b>跨越墙钟跳变的事件如何重新排序？</li></ul></section>
     <section><h3>结论边界</h3><p>设置成功只说明调用结果。跨域排序需要同一事件锚点、时区与本轮单调时钟。</p><h3>怎样验证</h3><p>以校时点分段，核对旧值、目标值和显示侧结果，分别估计各段偏移。</p></section></div>
     <details><summary>来源与 SHA-256 · 2 份材料</summary><ul><li>日志目录与时钟笔记 <code>08EAF4E827796589BC42F28E8AF7180FD8502522F845F8FEFEB21885F526DCB9</code></li><li>校时关键词复查 <code>AF9BBF5EF3EC11254222EDE6BB4BE10AFC06968D5F453C75BAFEBA0E276430AF</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#rtc-correction">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="log-capacity">
-    <header><a href="#log-capacity">时间、采集与证据</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#field-cases">第 20 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#field-cases">第 15 章 ↗</a></span></header>
+    <header><a href="#log-capacity">时间、采集与证据</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#case-log-capacity">第 20 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-log-capacity">第 15 章 ↗</a></span></header>
     <h2>日志留存如何按最短有效窗口验收</h2><p class="fact">两次分析的可解析行数不同。在相同 3 GiB 容量口径下，最短估算为 Debug 16 小时 25 分、Info 1 天 4 小时 49 分，低于各自 3 天和 7 天目标。</p>
     <ol class="flow" aria-label="阅读顺序"><li>时基修正</li><li>去重采集段</li><li>增长率</li><li>留存时长</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>日志产生、留存与风暴</b>容量固定时哪段增长率最先耗尽空间？</li><li><b>跨域时间与日志对齐</b>如何排除校时跳变形成的假时长？</li></ul></section>
     <section><h3>结论边界</h3><p>数值受该样本增长率、有效段和压缩条件影响。跨校时跳变直接相减会扭曲速率。</p><h3>怎样验证</h3><p>按启动轮次重建有效段，实测轮转覆盖，并用高峰段和常态段分别复核空间余量。</p></section></div>
     <details><summary>来源与 SHA-256 · 2 份材料</summary><ul><li>宿主校时与新增日志 <code>AC0BAD138C854CF51E3CE79B3FCC4FF8A1E2A5DCD07A62112AD72F25D2D4A222</code></li><li>运行时间校准复核 <code>A4C2C8E2960F9BCC7C8D858B2A9E6A050438FC36BA59E28EC790292C8A3853AD</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#log-capacity">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="log-pack">
-    <header><a href="#log-pack">时间、采集与证据</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#field-cases">第 15 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#field-cases">第 20 章 ↗</a></span></header>
+    <header><a href="#log-pack">时间、采集与证据</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-log-pack">第 15 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#case-log-pack">第 20 章 ↗</a></span></header>
     <h2>跨域日志包如何保留上下文</h2><p class="fact">目录评审建议保留统一问题入口，以原路径映射追查文件去向，以采集段表记录各域时间和对齐依据。手册按场景定位模块。</p>
     <ol class="flow" aria-label="阅读顺序"><li>场景入口</li><li>运行域</li><li>来源映射</li><li>采集分段</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>材料盘点、时间线与证据账本</b>每条结论能否反查到原件和采集段？</li><li><b>日志产生、留存与风暴</b>合并目录后如何辨别重复转发和真实轮转？</li></ul></section>
     <section><h3>结论边界</h3><p>这是导出方案。相同文件名可能来自不同启动轮次或不同转发路径。</p><h3>怎样验证</h3><p>从问题入口抽查原件反查、跨域同事件与轮转缺口，验证整理后可复现原定位。</p></section></div>
     <details><summary>来源与 SHA-256 · 2 份材料</summary><ul><li>模块诊断手册 <code>B4BD0BDDCBF59FAE2E933D5499180431F6D9D02DA5F27274062B46988E5B3446</code></li><li>导出目录评审 <code>146FDD22B7ADB8D0EF83D02F149CBCB374071D3B1A4C04C5DEB24C42574EEF76</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#log-pack">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>
 <article id="mcu-decode">
-    <header><a href="#mcu-decode">时间、采集与证据</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#field-cases">第 08 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#field-cases">第 15 章 ↗</a></span></header>
+    <header><a href="#mcu-decode">时间、采集与证据</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#case-mcu-decode">第 08 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-mcu-decode">第 15 章 ↗</a></span></header>
     <h2>MCU 离线记录怎样还原为可读时间与事件</h2><p class="fact">首帧高低半字节分别给出时间长度和参数数量。四字节大端值为 42872867 毫秒，对应相对时间 11:54:32.867，随后按编号查表。</p>
     <ol class="flow" aria-label="阅读顺序"><li>长度字段</li><li>时间字节</li><li>事件编号</li><li>字典释义</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>MCU 与 SoC 责任边界</b>固件编码与离线工具各决定哪些字段？</li><li><b>跨域时间与日志对齐</b>相对毫秒值怎样对齐到另一个系统？</li></ul></section>
     <section><h3>结论边界</h3><p>字典提供事件文字，相对时间还需与整车时间建立锚点。</p><h3>怎样验证</h3><p>用匹配版本的字典逐帧核对边界、参数个数和未知编号，保留无法解码项。</p></section></div>
     <details><summary>来源与 SHA-256 · 1 份材料</summary><ul><li>MCU 工具与字典核验 <code>57AA5C9B589BC2B46148CC62EF40E29CC5277F366556E19B9A0AAE02C3FB3AB1</code></li></ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#mcu-decode">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article></main>
 <script>
 const menu=document.getElementById('toc'), query=document.getElementById('query'), count=document.getElementById('count');

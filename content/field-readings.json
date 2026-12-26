@@ -1105,6 +1105,7 @@
   },
   {
     "id": "reset-request",
+    "publicReport": "reset-request.html",
     "group": "应用、内核与复位",
     "title": "页面提示重启，系统为何收到擦除请求",
     "chapters": [

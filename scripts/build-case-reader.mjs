@@ -22,7 +22,7 @@ function article(item) {
   const prompts = questions.map(({node,question})=>`<li><b>${esc(nodes.get(node))}</b>${esc(question)}</li>`).join('');
   const courses = chapters.map(n=>{
     if(!/^\d\d$/.test(n))throw Error('Chapter '+n);
-    return `<a href="${course}${n}.html#field-cases">第 ${n} 章 ↗</a>`;
+    return `<a href="${course}${n}.html#case-${id}">第 ${n} 章 ↗</a>`;
   }).join(' ');
   const report = item.publicReport;
   if (report && !/^[a-z0-9-]+[.]html$/.test(report)) throw Error('Invalid report filename');
@@ -35,7 +35,7 @@ function article(item) {
     <div class="pair"><section><h3>沿架构查证</h3><ul>${prompts}</ul></section>
     <section><h3>结论边界</h3><p>${esc(limit)}</p><h3>怎样验证</h3><p>${esc(check)}</p></section></div>
     <details><summary>来源与 SHA-256 · ${sources.length} 份材料</summary><ul>${refs}</ul></details>
-    <footer><a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
+    <footer><a href="index.html#${id}">报告分类</a> · <a href="#top">回到检索</a> · <a href="../">知识银河</a></footer>
   </article>`;
 }
 const body = readings.map(article).join('\n');
@@ -70,7 +70,7 @@ summary{cursor:pointer}code{display:block;font:13px/1.5 Consolas,monospace}foote
 @media print{@page{size:A4;margin:14mm}body{font-size:10pt;background:white}nav,.intro label,input,output,footer{display:none}main{margin:0;padding:0}article{break-inside:avoid;padding:12pt;margin:0 0 12pt}.flow li,.fact{font-size:11pt}.pair{grid-template-columns:1fr 1fr}h2{font-size:16pt}article[hidden]{display:block!important}}
 </style></head>
 <body id="top"><nav aria-label="案例目录"><details open id="toc"><summary>架构案例目录</summary>${menu}</details></nav>
-<main><div class="intro"><a href="../">知识银河</a>　/　<a href="${course}index.html">架构学习</a><h1>座舱架构案例</h1>
+<main><div class="intro"><a href="../">知识银河</a>　/　<a href="index.html">问题分析报告库</a>　/　<a href="${course}index.html">架构学习</a><h1>座舱架构案例</h1>
 <p>从屏上现象回到信号、服务和硬件。箭头标识查证顺序，因果判断见各条证据。以下为本地报告和时序图的脱敏摘述。</p>
 <label for="query">查找现象、模块或关键词</label><input id="query" type="search" placeholder="解锁、背光、MML、ZIP、Keyguard…" autocomplete="off"><output id="count" aria-live="polite"></output></div>
 ${body}</main>

@@ -9,7 +9,7 @@
   "withinWeekEngineering": 3,
   "priorCutoffEngineering": 0,
   "confirmedClosed": 0,
-  "changedSkills": 8,
+  "changedSkills": 10,
   "skillsTotal": 21,
   "weeklyHtml": false,
   "latestRecord": "updates/latest.md",
@@ -21,7 +21,9 @@
     "black-flower-freeze-diagnosis",
     "cockpit-boot-hmi-startup-diagnosis",
     "cockpit-performance-jank-diagnosis",
-    "cockpit-virtualization-tee-diagnosis"
+    "cockpit-virtualization-tee-diagnosis",
+    "cockpit-stability-crash-reset-diagnosis",
+    "tpm-report-5y-8d"
   ],
   "cases": [
     {
@@ -170,7 +172,8 @@
       "metrics": {
         "eveningInputs": 4,
         "eveningRequestsWithSystemWipeEvidence": 1
-      }
+      },
+      "publicReport": "https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/reset-request.html"
     },
     {
       "id": "W6",
@@ -197,14 +200,17 @@
     "12 月 25 日完成一次本地技能同步。本轮 GitHub 更新以该版本为基线。"
   ],
   "skillChanges": {
-    "smart-cockpit-log-diagnosis": "日志关键词释义与恢复动作分轮核对",
+    "smart-cockpit-log-diagnosis": "日志关键词、恢复动作分轮与脱敏报告复核",
     "touch-input-chain-diagnosis": "控件置灰与点击提示",
     "cross-domain-message-state-diagnosis": "状态值到控件刷新",
     "android-yocto-power-sleep-analysis": "解锁时的电源裁决",
-    "black-flower-freeze-diagnosis": "背光状态与实际出光",
+    "black-flower-freeze-diagnosis": "背光状态、出光与双屏行时序",
     "cockpit-boot-hmi-startup-diagnosis": "桌面与锁屏并行启动",
     "cockpit-performance-jank-diagnosis": "启动分段与采集完整性",
-    "cockpit-virtualization-tee-diagnosis": "跨域启动时间校准"
+    "cockpit-virtualization-tee-diagnosis": "跨域启动时间校准",
+    "cockpit-stability-crash-reset-diagnosis": "重启与擦除结果的运行轮次",
+    "tpm-report-5y-8d": "报告覆盖与修复状态"
   },
-  "crossCheck": "按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。 11:17 版后单独增补 W6。四章带宽专题不计为故障。"
+  "crossCheck": "按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。 11:17 版后单独增补 W6。四章带宽专题不计为故障。",
+  "reportCatalog": "https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/index.html"
 }

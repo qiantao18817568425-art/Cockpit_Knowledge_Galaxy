@@ -2,7 +2,7 @@
 
 截至北京时间 12 月 26 日 13:05:04。本次在 11:17 版基础上单独补入 W6。上次发布截至 12 月 20 日 21:02:10。
 
-**6 项新增调查，3 项工程进展，0 项完成修复回归。原 21 项技能中更新 8 项。** 按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。
+**6 项新增调查，3 项工程进展，0 项完成修复回归。公开套件的 21 项技能中，本周累计更新 10 项。** 按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。
 
 | 调查 | 主要发现 | 待确认 |
 |---|---|---|
@@ -71,7 +71,7 @@ PMS 就绪到 WM 动画完成共 4,854 ms。依次为到 AMS 就绪 1,182 ms、�
 
 ## W5　页面提示重启，系统为何收到擦除请求
 
-**确认请求，未确认本轮清除完成。** 12 月 23 日报告在本次复查时补入。[案例导读](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html#reset-request)沿用案例编号 `case:reset-request`。本次依据报告内嵌摘录核对，未取得原包。
+**确认请求，未确认本轮清除完成。** 12 月 23 日报告在本次复查时补入。[阅读脱敏报告](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/reset-request.html) · [案例导读](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html#reset-request)沿用案例编号 `case:reset-request`。本次依据报告内嵌摘录核对，未取得原包。
 
 晚间有四次独立输入。前三次在已覆盖窗口内未见系统清除记录。第四次出现 MasterClear、rebootWipeUserData 和 --wipe_data，随后记录启动控制块写入成功并请求重启至 Recovery。
 
@@ -112,13 +112,20 @@ PMS 就绪到 WM 动画完成共 4,854 ms。依次为到 AMS 就绪 1,182 ms、�
 - BootPerfetto 工具验收记录中有 33 项模拟检查通过，打包解压后 10 个文件哈希一致。原日志分段沿用 W2，实机采集覆盖和收益待测。
 - 日志分析增加关键词登记与来源核对，纳入通用日志技能和两份公开提示词。
 - 12 月 25 日完成一次本地技能同步。本轮 GitHub 更新以该版本为基线。
+## 报告检索与归档
+
+[问题分析报告库](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/index.html)可以按主题、运行域、正文类型和证据状态查找。W5 已补独立脱敏正文，保留 22 组证据的编号和选行。W6 的仪表行时序与 W4 的中控背光分开检索。报告上线不改变调查结论或回归状态。
+
 ## 本周更新的技能
 
-- [日志关键词释义与恢复动作分轮核对](../cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md) · smart-cockpit-log-diagnosis
+- [重启与擦除结果的运行轮次](../cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md) · cockpit-stability-crash-reset-diagnosis
+- [报告覆盖与修复状态](../cockpit-skill-suite/skills/tpm-report-5y-8d/SKILL.md) · tpm-report-5y-8d
+
+- [日志关键词、恢复动作分轮与脱敏报告复核](../cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md) · smart-cockpit-log-diagnosis
 - [控件置灰与点击提示](../cockpit-skill-suite/skills/touch-input-chain-diagnosis/SKILL.md) · touch-input-chain-diagnosis
 - [状态值到控件刷新](../cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md) · cross-domain-message-state-diagnosis
 - [解锁时的电源裁决](../cockpit-skill-suite/skills/android-yocto-power-sleep-analysis/SKILL.md) · android-yocto-power-sleep-analysis
-- [背光状态与实际出光](../cockpit-skill-suite/skills/black-flower-freeze-diagnosis/SKILL.md) · black-flower-freeze-diagnosis
+- [背光状态、出光与双屏行时序](../cockpit-skill-suite/skills/black-flower-freeze-diagnosis/SKILL.md) · black-flower-freeze-diagnosis
 - [桌面与锁屏并行启动](../cockpit-skill-suite/skills/cockpit-boot-hmi-startup-diagnosis/SKILL.md) · cockpit-boot-hmi-startup-diagnosis
 - [启动分段与采集完整性](../cockpit-skill-suite/skills/cockpit-performance-jank-diagnosis/SKILL.md) · cockpit-performance-jank-diagnosis
 - [跨域启动时间校准](../cockpit-skill-suite/skills/cockpit-virtualization-tee-diagnosis/SKILL.md) · cockpit-virtualization-tee-diagnosis

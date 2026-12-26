@@ -3,10 +3,11 @@
   "privacy": "公开案例页面保留脱敏技术事实、证据定位和责任域。sourceSha256 指向本地源报告的版本指纹。分析报告与原始日志分别登记。",
   "summary": {
     "indexedTopLevelDirectories": 287,
-    "canonicalCaseCount": 46,
-    "reviewedReportCount": 43,
-    "architectureReadings": 40,
-    "mappedLocalMaterials": 52
+    "canonicalCaseCount": 47,
+    "reviewedReportCount": 44,
+    "architectureReadings": 41,
+    "mappedLocalMaterials": 53,
+    "uniqueMaterialHashes": 51
   },
   "cases": [
     {
@@ -3625,6 +3626,91 @@
       ],
       "tpm": {
         "closure": "用匹配版本的字典逐帧核对边界、参数个数和未知编号，保留无法解码项。"
+      }
+    },
+    {
+      "id": "case:reset-request",
+      "title": "页面提示重启，系统为何收到擦除请求",
+      "symptom": "配置变更页面提示重启，系统侧出现数据清除请求。",
+      "knowledgeIds": [
+        "chain:android-app-framework",
+        "chain:android-internal-ipc",
+        "chain:stability"
+      ],
+      "skillIds": [
+        "t12t-log-analysis",
+        "t12t-stability-crash-reset",
+        "t12t-touch-input"
+      ],
+      "evidenceState": "verified",
+      "caseStatus": "direct_failure_confirmed_trigger_open",
+      "publicSummary": "晚间有四次独立输入。前三次在已覆盖窗口内未见系统清除记录。第四次出现 MasterClear、rebootWipeUserData 和 --wipe_data，随后记录启动控制块写入成功并请求重启至 Recovery。",
+      "confidence": "本轮证据止于重启请求。Data wipe complete 属于上午另一轮。页面到服务的动作映射、产品约定与晚间实际清除结果均待核对。",
+      "scope": {
+        "materialCount": 1
+      },
+      "technicalChain": [
+        {
+          "pathClass": "control",
+          "text": "页面提示与点击 → 服务动作分发 → 系统接收恢复出厂设置请求 → 写入启动控制块 → 请求重启至 Recovery",
+          "failurePropagation": "页面仅提示重启，系统已请求包含擦除参数的恢复流程。请求来源与执行结果需分开核对。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E-reset-request",
+          "type": "report",
+          "source": "页面重启与系统清除请求复核",
+          "location": "E02–04、E09–16、E17–22，按两轮记录分开核对",
+          "supports": "晚间有四次独立输入。前三次在已覆盖窗口内未见系统清除记录。第四次出现 MasterClear、rebootWipeUserData 和 --wipe_data，随后记录启动控制块写入成功并请求重启至 Recovery。",
+          "boundary": "本轮证据止于重启请求。Data wipe complete 属于上午另一轮。页面到服务的动作映射、产品约定与晚间实际清除结果均待核对。"
+        }
+      ],
+      "reportVersions": [
+        {
+          "id": "report:reset-request",
+          "title": "页面提示重启，系统为何收到擦除请求",
+          "status": "current",
+          "statusLabel": "架构案例导读",
+          "url": "case-reports/architecture-cases.html#reset-request",
+          "sourceSha256": "E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B",
+          "summary": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
+        }
+      ],
+      "projections": [
+        {
+          "knowledgeId": "chain:android-app-framework",
+          "role": "investigation",
+          "summary": "页面承诺的动作与系统收到的动作，从哪一层开始有证据表明不同？ 晚间有四次独立输入。前三次在已覆盖窗口内未见系统清除记录。第四次出现 MasterClear、rebootWipeUserData 和 --wipe_data，随后记录启动控制块写入成功并请求重启至 Recovery。",
+          "relationReason": "页面提示与点击 → 服务动作分发 → 系统接收恢复出厂设置请求 → 写入启动控制块 → 请求重启至 Recovery",
+          "tpmFocus": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。",
+          "evidenceIds": [
+            "E-reset-request"
+          ]
+        },
+        {
+          "knowledgeId": "chain:android-internal-ipc",
+          "role": "cross_check",
+          "summary": "哪个身份来自 Binder 入口，哪个只代表切换线程后的执行者？ 本轮证据止于重启请求。Data wipe complete 属于上午另一轮。页面到服务的动作映射、产品约定与晚间实际清除结果均待核对。",
+          "relationReason": "页面提示与点击 → 服务动作分发 → 系统接收恢复出厂设置请求 → 写入启动控制块 → 请求重启至 Recovery",
+          "tpmFocus": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。",
+          "evidenceIds": [
+            "E-reset-request"
+          ]
+        },
+        {
+          "knowledgeId": "chain:stability",
+          "role": "cross_check",
+          "summary": "重启请求、写入成功和清除完成能否归到同一轮？ 本轮证据止于重启请求。Data wipe complete 属于上午另一轮。页面到服务的动作映射、产品约定与晚间实际清除结果均待核对。",
+          "relationReason": "页面提示与点击 → 服务动作分发 → 系统接收恢复出厂设置请求 → 写入启动控制块 → 请求重启至 Recovery",
+          "tpmFocus": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。",
+          "evidenceIds": [
+            "E-reset-request"
+          ]
+        }
+      ],
+      "tpm": {
+        "closure": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
       }
     }
   ]

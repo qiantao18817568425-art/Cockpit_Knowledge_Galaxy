@@ -1064,6 +1064,39 @@
     ]
   },
   {
+    "id": "reset-request",
+    "group": "应用、内核与复位",
+    "title": "页面提示重启，系统为何收到擦除请求",
+    "chapters": [
+      "06",
+      "14"
+    ],
+    "flow": "页面提示与点击 → 服务动作分发 → 系统接收恢复出厂设置请求 → 写入启动控制块 → 请求重启至 Recovery",
+    "finding": "晚间有四次独立输入。前三次在已覆盖窗口内未见系统清除记录。第四次出现 MasterClear、rebootWipeUserData 和 --wipe_data，随后记录启动控制块写入成功并请求重启至 Recovery。",
+    "limit": "本轮证据止于重启请求。Data wipe complete 属于上午另一轮。页面到服务的动作映射、产品约定与晚间实际清除结果均待核对。",
+    "check": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。",
+    "sources": [
+      {
+        "title": "页面重启与系统清除请求复核",
+        "sourceSha256": "E2E7E39AD92ED1C8DC985F91595742E3D3C3AA8A4C9B4DA3F916DA298B632D3B"
+      }
+    ],
+    "questions": [
+      {
+        "node": "chain:android-app-framework",
+        "question": "页面承诺的动作与系统收到的动作，从哪一层开始有证据表明不同？"
+      },
+      {
+        "node": "chain:android-internal-ipc",
+        "question": "哪个身份来自 Binder 入口，哪个只代表切换线程后的执行者？"
+      },
+      {
+        "node": "chain:stability",
+        "question": "重启请求、写入成功和清除完成能否归到同一轮？"
+      }
+    ]
+  },
+  {
     "id": "journal-limit",
     "group": "时间、采集与证据",
     "title": "日志量越线为何生成 System API Dump",

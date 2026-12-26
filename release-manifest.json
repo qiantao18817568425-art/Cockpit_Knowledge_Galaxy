@@ -32,7 +32,7 @@
     },
     {
       "path": "cockpit-skill-suite/SHA256SUMS.txt",
-      "sha256": "60f84f74c09d8668864c26c30c7a9d532a6e238da78f8e246eb2cd20ae036e71",
+      "sha256": "32f42cef6307367b202ff5850fc943f3f3ff4cef4f2d9bb47d7da7f9b89c996b",
       "bytes": 14068
     },
     {
@@ -442,8 +442,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md",
-      "sha256": "29b60b98c877a966d3f0eb5c96f4fdd6f112ed70fad135542d041d8d1819ef1d",
-      "bytes": 6250
+      "sha256": "0477af6cbfa8dfd35bbcc421ee56b665113153ed01cae6c4d99db8ea91ee5bf0",
+      "bytes": 6821
     },
     {
       "path": "cockpit-skill-suite/skills/touch-input-chain-diagnosis/agents/openai.yaml",
@@ -582,8 +582,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "5e31a4842ec4a0f4c6132e567410190da16db02d15aaf5d6ecbf0e5e3a084c55",
-      "bytes": 11176
+      "sha256": "7bbff8aa0e0c622004400c779ed20334e41598e898cfde6b722a005729b8e820",
+      "bytes": 11234
     },
     {
       "path": "tools/sync_skills.py",
@@ -592,13 +592,13 @@
     },
     {
       "path": "updates/latest.json",
-      "sha256": "8fd6019282ab384533508d1ce58d305f464eb69a12b5520fc8614278316bfe9c",
-      "bytes": 8147
+      "sha256": "fa787bfc3145e41f214894d5d5f8a392963f92b557991618e45cdeacd1bf71cb",
+      "bytes": 9420
     },
     {
       "path": "updates/latest.md",
-      "sha256": "1c6609d7583baf0bd3ae426c4767dca2fc02df499489f8a447fe69db0b0d0aed",
-      "bytes": 6884
+      "sha256": "c3ab7854666b1ce6edcadc1f2da7b6394964d7c70b012b07bf5cd6e4eb498fb8",
+      "bytes": 10461
     }
   ]
 }

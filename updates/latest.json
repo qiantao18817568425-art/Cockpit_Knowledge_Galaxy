@@ -1,9 +1,9 @@
 {
   "start": "2026-12-21 00:00:00 +08:00",
-  "cutoff": "2026-12-26 10:09:09 +08:00",
+  "cutoff": "2026-12-26 11:17:11 +08:00",
   "previousCutoff": "2026-12-20 21:02:10 +08:00",
-  "technicalWorkItems": 4,
-  "newTechnicalWorkItems": 4,
+  "technicalWorkItems": 5,
+  "newTechnicalWorkItems": 5,
   "carriedOver": 0,
   "engineeringWorkItems": 3,
   "withinWeekEngineering": 3,
@@ -157,6 +157,20 @@
         "modeToEnableMs": 5,
         "modeToReadbackMs": 21
       }
+    },
+    {
+      "id": "W5",
+      "title": "页面提示重启，系统为何收到擦除请求",
+      "status": "确认重置请求，缺本轮完成与回归证据",
+      "baseline": "12 月 23 日报告内嵌摘录，本周第二次核对时补收。",
+      "finding": "晚间有四次独立输入。前三次在已覆盖窗口内未见系统清除记录。第四次出现 MasterClear、rebootWipeUserData 和 --wipe_data，随后记录启动控制块写入成功并请求重启至 Recovery。",
+      "boundary": "本轮证据止于重启请求。Data wipe complete 属于上午另一轮。页面到服务的动作映射、产品约定与晚间实际清除结果均待核对。",
+      "next": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。",
+      "source": "重启与系统清除报告 E02–04、E09–22，案例 case:reset-request",
+      "metrics": {
+        "eveningInputs": 4,
+        "eveningRequestsWithSystemWipeEvidence": 1
+      }
     }
   ],
   "engineering": [
@@ -165,7 +179,7 @@
     "12 月 25 日完成一次本地技能同步。本轮 GitHub 更新以该版本为基线。"
   ],
   "skillChanges": {
-    "smart-cockpit-log-diagnosis": "日志关键词释义",
+    "smart-cockpit-log-diagnosis": "日志关键词释义与恢复动作分轮核对",
     "touch-input-chain-diagnosis": "控件置灰与点击提示",
     "cross-domain-message-state-diagnosis": "状态值到控件刷新",
     "android-yocto-power-sleep-analysis": "解锁时的电源裁决",
@@ -174,5 +188,5 @@
     "cockpit-performance-jank-diagnosis": "启动分段与采集完整性",
     "cockpit-virtualization-tee-diagnosis": "跨域启动时间校准"
   },
-  "crossCheck": "按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。"
+  "crossCheck": "按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。 以 10:09 版为基线，补收一份独立报告。四章带宽专题与既有 40 篇导读不计为新故障。"
 }

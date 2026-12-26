@@ -78,7 +78,7 @@ const compact=matchMedia('(max-width:780px)');
 const layout=()=>menu.open=!compact.matches;
 layout();compact.addEventListener('change',layout);
 function filter(){
- const keys=query.value.trim().toLowerCase().split(/\s+/);
+ const keys=query.value.trim().toLowerCase().split(/\\s+/);
  for(const r of rows)r.el.hidden=r.link.hidden=!keys.every(k=>r.text.includes(k));
  menu.querySelectorAll('section').forEach(s=>s.hidden=!s.querySelector('a:not([hidden])'));
  const n=rows.filter(r=>!r.el.hidden).length;

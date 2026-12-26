@@ -1,8 +1,8 @@
 # T12T 每周问题复盘 · 2026 年 12 月 21–26 日
 
-截至北京时间 12 月 26 日 10:09:09。上次发布截至 12 月 20 日 21:02:10。
+截至北京时间 12 月 26 日 11:17:11。上次发布截至 12 月 20 日 21:02:10。
 
-**4 项新增调查，3 项工程进展，0 项完成修复回归。原 21 项技能中更新 8 项。** 按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。
+**5 项新增调查，3 项工程进展，0 项完成修复回归。原 21 项技能中更新 8 项。** 按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。
 
 | 调查 | 主要发现 | 待确认 |
 |---|---|---|
@@ -10,6 +10,7 @@
 | Android 单次启动 | PMS 就绪至 WM 动画完成 4.854 秒 | 首个有效输入 |
 | 两批启动时序 | 后批三轮桌面记录后约 1.96–2 秒停动画 | 最后满足的退出条件 |
 | 解锁黑屏 | 项目确认 MCU 电源误判，背光未开启 | 仲裁分支与实屏回归 |
+| 页面提示重启 | 系统收到含擦除参数的请求 | 动作映射、本轮执行结果与回归 |
 
 
 [复盘数据](latest.json) · [架构案例](../docs/case-reports/architecture-cases.html) · [21 项技能](../cockpit-skill-suite/skills/) · [完整提示词](../prompts/t12t-analysis-full.txt)
@@ -67,6 +68,31 @@ PMS 就绪到 WM 动画完成共 4,854 ms。依次为到 AMS 就绪 1,182 ms、�
 
 **证据位置**　解锁后中控黑屏报告 E02、E06、E08、E09、E14–17、E24、E32。通信接收末段 L12011–64917。
 
+## W5　页面提示重启，系统为何收到擦除请求
+
+**确认请求，未确认本轮清除完成。** 12 月 23 日报告在本次复查时补入。[案例导读](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html#reset-request)沿用案例编号 `case:reset-request`。本次依据报告内嵌摘录核对，未取得原包。
+
+晚间有四次独立输入。前三次在已覆盖窗口内未见系统清除记录。第四次出现 MasterClear、rebootWipeUserData 和 --wipe_data，随后记录启动控制块写入成功并请求重启至 Recovery。
+
+本轮证据止于重启请求。Data wipe complete 属于上午另一轮。页面到服务的动作映射、产品约定与晚间实际清除结果均待核对。
+
+**验证办法**　用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。
+
+**证据位置**　报告 E02–04 为早间对照，E09–22 覆盖晚间输入、分发、请求和范围限制。接口侧要在 Binder 入站时核对调用身份，避免将后续处理者误认成发起者。参考 [Binder 接口说明](https://developer.android.com/reference/android/os/Binder#getCallingUid())、[Android 恢复请求](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/java/android/os/RecoverySystem.java)及 [Recovery 执行分支](https://android.googlesource.com/platform/bootable/recovery/+/refs/heads/main/recovery.cpp)。平台资料仅用于界定通用阶段，项目实现以对应版本为准。
+
+## 本周知识地图与验证重点
+
+| 入口 | 本周容易混淆的两件事 | 下一步先取哪份证据 |
+|---|---|---|
+| W1、W5 · 应用与服务 | 新页面恢复和原控件恢复，服务收到请求和业务执行完成 | 同一实例的状态写入、事务入口及对应结果 |
+| W2、W3 · 启动与交互 | 动画结束和首个有效输入，局部等待和并行路径的整机收益 | 同轮帧时间线与输入响应，逐项对照改动 |
+| W4 · 电源与显示 | 已请求点亮和屏幕实际出光 | 对齐电源输入、仲裁结果、背光回读和实屏记录 |
+| DDR · 资源与性能 | 理论峰值和可持续读写，预测节省和实测收益 | 核对缓冲访问次数，同窗记录 DDR、帧时延与频点 |
+
+带宽专题独立于普通课程。计算依次看 [单帧与步长](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/25.html)、[多摄与多屏](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/26.html)、[整机预算](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/27.html)，优化单独看 [变量对照与实测](https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/28.html)。先用同一组参数复算一条读写路径，再改一个变量，记录预测差额和实测差额。教学参数不作为实际车型指标。
+
+本次沿用上午四项调查，新增 W5。按 53 条导读来源的 SHA-256 统计，51 个指纹不同。两对启动图引用各自共用相同内容，保留各自的阅读用途。共 41 篇案例与方法，覆盖 16 章、83 处双向导读。在案例导读页可用“重启 擦除”组合检索，在银河首页可搜“恢复出厂设置”。
+
 ## 工程进展
 
 - BootPerfetto 工具验收记录中有 33 项模拟检查通过，打包解压后 10 个文件哈希一致。原日志分段沿用 W2，实机采集覆盖和收益待测。
@@ -74,7 +100,7 @@ PMS 就绪到 WM 动画完成共 4,854 ms。依次为到 AMS 就绪 1,182 ms、�
 - 12 月 25 日完成一次本地技能同步。本轮 GitHub 更新以该版本为基线。
 ## 本周更新的技能
 
-- [日志关键词释义](../cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md) · smart-cockpit-log-diagnosis
+- [日志关键词释义与恢复动作分轮核对](../cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md) · smart-cockpit-log-diagnosis
 - [控件置灰与点击提示](../cockpit-skill-suite/skills/touch-input-chain-diagnosis/SKILL.md) · touch-input-chain-diagnosis
 - [状态值到控件刷新](../cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md) · cross-domain-message-state-diagnosis
 - [解锁时的电源裁决](../cockpit-skill-suite/skills/android-yocto-power-sleep-analysis/SKILL.md) · android-yocto-power-sleep-analysis

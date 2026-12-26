@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四起客体内核异常的共同等待点与 SCP 合入复盘 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#scp-integration">← 报告分类</a><p>06 日志与稳定性</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#scp-integration">架构导读</a><a href="carplay-mml.html">无线 CarPlay 接入后，显示任务异常如何演变为客体重启</a><a href="login-mml.html">登录切页后，图像处理错误回调发生非法读取</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　scp-integration</div>
+<h1>四起客体内核异常的共同等待点与 SCP 合入复盘</h1><p class="lead">项目确认该版本 SCP 相关代码合入不完整。五份异常包去重后为四起客体内核异常，均在首发异常前出现同一命令等待超时，最先出错的代码路径却有差异。</p>
+<div class="limit"><strong>判断边界</strong>版本结论来自项目确认。日志可证明共同等待点、各自首发异常和部分恢复过程，尚未证明具体漏项如何影响事件产生端及对象生命周期。缺补齐版本的实测回归。</div>
+<p class="scope">多起客体内核异常 · 项目定位与样本对照</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>版本和镜像核对</li><li><b>02</b>协处理器接口</li><li><b>03</b>图像任务提交</li><li><b>04</b>命令等待</li><li><b>05</b>分支首发异常</li><li><b>06</b>宿主恢复</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>先核对样本身份与异常时间窗，再比较共同等待和不同首发栈。项目确认的版本问题与每条局部因果分别记录。</p><div class="chips"><a href="../index.html#chain:db-ke-forensics">DB / KE 异常取证</a><a href="../index.html#chain:display-output">显示输出链</a><a href="../index.html#chain:runtime-boundaries">运行域与虚拟化边界</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>7 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 批次核对</a><a href="#E02">E02 共同前兆</a><a href="#E03">E03 样本 A</a><a href="#E04">E04 样本 B</a><a href="#E05">E05 样本 C</a><a href="#E06">E06 样本 D</a><a href="#E07">E07 恢复路径</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 批次核对</h3>
+<div class="term">原稿定位　原稿跨包时间线的设备分组与去重核查段，综合<br>查找　<code>解包成员、构建和匿名设备分组</code></div><p>两份包的 57 个文件路径集合和内容指纹全部相同，只计一次。余下四起来自三组芯片身份，其中两起同一设备不同事件。</p><p class="edge">包数、设备数和故障数分列，不能据此计算发生率。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 共同前兆</h3>
+<div class="term">原稿定位　原稿共同等待点图解与宿主后端对照，综合<br>查找　<code>virtio-cmdq、WAIT EVENT、超时返回</code></div><p>四份客体记录的执行线程、等待事件、指令位置和超时结果一致，三份宿主记录有同型等待。</p><p class="edge">须再确认两端是否为同一事务，不能将此事件直接等同于 SCP 消息。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 样本 A</h3>
+<div class="term">原稿定位　原稿跨包时间线 A 行与原始证据 A 段<br>查找　<code>close、dma_buf_unaccount_task</code></div><p>所列超时后约 5.929 毫秒，关闭描述符时访问异常的共享缓冲区使用记录。</p><p class="edge">异常引用如何形成仍待追踪。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 样本 B</h3>
+<div class="term">原稿定位　原稿跨包时间线 B 行与原始证据 B 段<br>查找　<code>queued_spin_lock_slowpath、UBSAN</code></div><p>所列超时后约 419.082 毫秒，文件权限检查取锁时发生数组越界。另一核约 17 毫秒后报未定义指令。</p><p class="edge">后一条为次生异常，不作为独立事件。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 样本 C</h3>
+<div class="term">原稿定位　原稿跨包时间线 C 行与原始证据 C 段，另对照无线接入案 E08、E13<br>查找　<code>mml_core_dvfs_end、mml_comp_qos_calc</code></div><p>所列超时后约 0.185 毫秒，完成收尾出现读故障，异常处理重入后栈溢出。</p><p class="edge">与无线 CarPlay 报告的内核时刻、首发函数和宿主响应吻合，不额外累加。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E06"><h3><a href="#E06">E06</a> 样本 D</h3>
+<div class="term">原稿定位　原稿跨包时间线 D 行与原始证据 D 段<br>查找　<code>mml_taskdone、页故障方向、RCU stall</code></div><p>所列超时后约 0.471 毫秒，先发生写故障，随后有读故障、停滞、硬锁死和栈溢出。</p><p class="edge">缺首次指令和返回位置，不沿用 C 的首发函数。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E07"><h3><a href="#E07">E07</a> 恢复路径</h3>
+<div class="term">原稿定位　原稿宿主后端与客体恢复段，四起样本综合<br>查找　<code>宿主 panic 通知和 VM 看门狗</code></div><p>前三起由宿主收到 panic 后启动恢复，D 由心跳超时触发，新实例随后又超时。</p><p class="edge">创建实例不等于恢复成功，D 还需核对共享资源是否重置。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">正常机制和缺失连接</h3><p>协处理器固件、侧端驱动、配置、消息接口和共享内存布局需要相互兼容。图像任务经虚拟命令接口执行，等待事件完成后才应推进同步栅栏和缓冲区释放。两条路径是否共享本次异常所需的控制或数据依赖，要由本版源码与任务跟踪证明。</p><h3 id="part-02">为什么早期判断只能到驱动现场</h3><p>单个异常包容易把调查局限在 DMA-BUF、锁操作或 MML。跨包保留首个错误并向前比较相同等待字段，才看到共同前兆。引导阶段注册成功和相同系统构建标记都不足以证明协处理器固件、配置和驱动已成套交付。</p><h3 id="part-03">版本复盘与防再发</h3><p>将项目确认的漏合提交列成依赖清单，逐项核对分支、编译配置、镜像打包和实装版本。补齐后仍要验证超时保护及异常回收。若等待恢复而某一类首发异常仍在，该分支需独立追踪，不能被共同版本结论覆盖。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　版本集成与协处理器</h3><p>对照缺项版和补齐版，核对驱动、固件、消息端点、配置和实际装载记录。</p><p class="accept"><b>判据</b>　每个依赖都能从提交追溯到实装版本，明确漏合如何逃逸及发布检查。</p></article><article><h3>02　图形与虚拟化</h3><p>同一工作负载下追踪命令的生产、等待、完成、取消和释放，保留每一类首发签名。</p><p class="accept"><b>判据</b>　原等待异常与各类首发故障分别验收，错误路径可收尾，无旧代资源复用。</p></article><article><h3>03　测试与 TPM</h3><p>复测多媒体并发、待机唤醒、异常恢复和连续重建，记录设备与有效轮次。</p><p class="accept"><b>判据</b>　新实例稳定保活且业务可用，邻近功能无回退，版本证据和回归结果齐全后再关闭。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">SCP IPI CMDQ GCE WAIT EVENT MML DMA-BUF UBSAN RCU stall WDT panic 合入</p>
+<div class="chips"><a href="architecture-cases.html#scp-integration">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-scp-integration">第 06 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-scp-integration">第 11 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#case-scp-integration">第 23 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="carplay-mml.html">无线 CarPlay 接入后，显示任务异常如何演变为客体重启</a><a href="login-mml.html">登录切页后，图像处理错误回调发生非法读取</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md">相似主诉的分流 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-db-ke-forensics/SKILL.md">区分故障簇与首发位置 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md">从服务崩溃追到系统等待 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/tpm-report-5y-8d/SKILL.md">项目结论与分支验证 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。群案中的一段客体计时、首发位置与投屏单案高度吻合，统计时不将这两个窗口直接相加。</p>
+<footer><a href="index.html#scp-integration">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

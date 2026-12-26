@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两次设时成功，哪一次真正改变了日期 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#rtc-correction">← 报告分类</a><p>06 日志与稳定性</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#data">05　数据与对照</a><a href="#verify">06　验证与协查</a><a href="#links">07　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#rtc-correction">架构导读</a><a href="rtc-correction.html">从 25 类日志建立可追溯的分域时间轴</a></nav></aside>
+<main><header id="brief"><div class="kicker">补充　/　脱敏公开版　/　rtc-correction</div>
+<h1>两次设时成功，哪一次真正改变了日期</h1><p class="lead">同一份主日志中有两组完整设时记录。第一次实时时钟与系统时间仍处在相同初始日期。第二次 RTC 已有有效日期，系统从初始日期跳转，随后可见显示侧时间同步记录。</p>
+<div class="limit"><strong>判断边界</strong>这是目录与校时笔记的同包检索附件。调用成功、日期发生变化、绝对时间准确、物理屏最终呈现是四个不同判断。上游可信时源和实屏结果未取得独立验证。</div>
+<p class="scope">校时关键词 · 同批日志的检索对照</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>系统属性回调</li><li><b>02</b>读取 RTC 与原系统时间</li><li><b>03</b>设置系统时钟</li><li><b>04</b>通知显示侧</li><li><b>05</b>检查仪表记录</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>以同一次时间更新为单位，区分属性事件、读取、写入返回与显示刷新。不同条件可命中同一行，不能直接相加。</p><div class="chips"><a href="../index.html#chain:clock-sources">RTC、GNSS 与网络时间源</a><a href="../index.html#chain:cross-domain-time">跨域时间与日志对齐</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>7 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 检索总体</a><a href="#E02">E02 主日志解压后 141–149 行</a><a href="#E03">E03 同一卷 51410–51425 行</a><a href="#E04">E04 内核读写</a><a href="#E05">E05 显示传递</a><a href="#E06">E06 仪表侧</a><a href="#E07">E07 旁路信号</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 检索总体</h3>
+<div class="term">原稿定位　原稿实际命中表第 1–3 条和表后计数说明<br>查找　<code>按解压内容去重，大小写不敏感字面匹配</code></div><p>校时进程词命中 43 行，系统时间属性 13 行，对应回调 2 行。</p><p class="edge">同一行可能匹配多个词，不能把命中数相加作为校时次数。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 主日志解压后 141–149 行</h3>
+<div class="term">原稿定位　原稿校时记录表第 1 条及第一组解压选行<br>查找　<code>RTC time、Current system time、settimeofday</code></div><p>读出的 RTC 与旧系统时间仍是相同初始日期，随后报告设时成功。</p><p class="edge">只能证明流程成功返回，日期尚未取得有效基准。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 同一卷 51410–51425 行</h3>
+<div class="term">原稿定位　原稿校时记录表第 2 条及第二组解压选行<br>查找　<code>callback_systime、RTC Timestamp、System time updated successfully</code></div><p>第二次读出有效日期，原系统仍显示初始日期，完成记录已切到有效日期。</p><p class="edge">按行序定位跳变，不用跳变前后墙钟作差。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 内核读写</h3>
+<div class="term">原稿定位　原稿实际命中表第 17、18 条及内核读写解读<br>查找　<code>read tc time、set tc time</code></div><p>分别命中 14 和 1 行。引导段可见一次写入初始时间，运行段另有 RTC 读取。</p><p class="edge">早期写入不能说明后续有效值来自哪个上游。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 显示传递</h3>
+<div class="term">原稿定位　原稿实际命中表第 9 条与内核及显示侧关联段，综合<br>查找　<code>Triggered display time sync、display_mb_send_timestamp</code></div><p>两组同步过程中触发记录共 4 行，内核有两个显示端口的发送返回成功。</p><p class="edge">发送结果不是显示硬件确认。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E06"><h3><a href="#E06">E06</a> 仪表侧</h3>
+<div class="term">原稿定位　原稿实际命中表第 15、16 条与第二组校时选行，综合<br>查找　<code>updateTimeFromString、time display</code></div><p>两词分别命中 405 与 391 行，第二次切换后能找到对应时间。</p><p class="edge">日常走时也会打印，不能按数量推断重复设时或消息丢失。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E07"><h3><a href="#E07">E07</a> 旁路信号</h3>
+<div class="term">原稿定位　原稿实际命中表第 10、12、14 条与子系统对时说明，综合<br>查找　<code>callback_timezone、Clock change detected、Network Time Synchronization</code></div><p>分别命中 1、3、4 行。另两组协处理器时基相关文本分别命中 2,275 和 2,276 行。</p><p class="edge">时区变动、服务启动和子系统时基对齐不能替代有效授时证据。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">复查应从哪个词开始</h3><p>先按 mb_timesync 找进程，再用 callback_systime 提取两段上下文。逐段抄录 RTC、原系统时间、设时结果与显示通知，最后与内核和仪表记录配对。缺上下文时先保留不确定性。</p><h3 id="part-02">如何处理未命中</h3><p>在本批可读文本中，clock_settime、NITZ、SntpClient、NtpTrustedTime、time_detector 和 GnssTimeUpdateService 未命中。未解码的二进制和缺失窗口不在分母内，不能据此排除网络或定位授时。</p><h3 id="part-03">复现时怎样判断</h3><p>保留可信外部时间、RTC 读值、系统时间和显示录像，按同一运行周期核对冷启动、迟到的有效日期以及再次重启。时区变化单独验证，避免与系统时钟跳变混在一起。</p></section>
+<section id="data"><h2>数据与对照</h2><nav class="chips"><a href="#set-01">校时词的实际命中</a><a href="#set-02">25 类来源与覆盖边界</a></nav><section id="set-01"><h3>校时词的实际命中</h3><p>同一行可命中多个词。显示刷新、属性回调、系统写入及网络同步属于不同观察点。</p>
+  <div class="scroll" role="region" aria-label="校时词的实际命中" tabindex="0"><table><thead><tr><th scope="col">检索词</th><th scope="col">用途</th><th scope="col">行数</th></tr></thead>
+  <tbody><tr><td>mb_timesync</td><td>校时进程</td><td>43</td></tr><tr><td>callback_systime</td><td>收到系统时间属性回调</td><td>2</td></tr><tr><td>persist.sys.systemtime</td><td>触发系统时间同步的属性</td><td>13</td></tr><tr><td>RTC Timestamp</td><td>RTC 秒级时间戳</td><td>2</td></tr><tr><td>RTC time:</td><td>本次读取的 RTC 时间</td><td>2</td></tr><tr><td>Current system time:</td><td>本次校时前记录的系统时间</td><td>2</td></tr><tr><td>settimeofday sync successful</td><td>设置系统时间成功</td><td>2</td></tr><tr><td>System time updated successfully</td><td>系统时间更新流程完成</td><td>2</td></tr><tr><td>Triggered display time sync</td><td>触发显示侧时间同步</td><td>4</td></tr><tr><td>callback_timezone</td><td>收到时区属性回调</td><td>1</td></tr><tr><td>persist.sys.timezone</td><td>时区属性</td><td>11</td></tr><tr><td>Clock change detected</td><td>其他服务检测到时钟变化</td><td>3</td></tr><tr><td>systemd-timesyn</td><td>网络时间同步服务相关记录</td><td>1</td></tr><tr><td>Network Time Synchronization</td><td>网络时间同步服务启动</td><td>4</td></tr><tr><td>updateTimeFromString</td><td>仪表收到时间字符串</td><td>405</td></tr><tr><td>time display:</td><td>仪表显示时间</td><td>391</td></tr><tr><td>read tc time =</td><td>内核读取 RTC 当前时间</td><td>14</td></tr><tr><td>set tc time =</td><td>内核设置 RTC 当前时间</td><td>1</td></tr></tbody></table></div></section><section id="set-02"><h3>25 类来源与覆盖边界</h3><p>原记录中的通用含义用于定位。仅时区头或二进制负载不能作为文本日志未发生事件的证据。</p>
+  <div class="scroll" role="region" aria-label="25 类来源与覆盖边界" tabindex="0"><table><thead><tr><th scope="col">类别</th><th scope="col">观测范围</th><th scope="col">材料状态</th></tr></thead>
+  <tbody><tr><td>main_log</td><td>Yocto 主域用户态日志</td><td>8 份，8 份有正文</td></tr><tr><td>kernel_log</td><td>本采集域 Linux 内核与驱动日志</td><td>3 份，3 份有正文</td></tr><tr><td>sys_log</td><td>系统框架日志通道</td><td>2 份，均只有时区头</td></tr><tr><td>events_log</td><td>系统事件日志通道</td><td>2 份，均只有时区头</td></tr><tr><td>radio_log</td><td>通信与电话栈日志通道</td><td>2 份，均只有时区头</td></tr><tr><td>crash_log</td><td>应用或进程崩溃日志通道</td><td>2 份，均只有时区头</td></tr><tr><td>stats_log</td><td>统计事件日志通道</td><td>2 份，均只有时区头</td></tr><tr><td>security_log</td><td>安全事件日志通道</td><td>2 份，均只有时区头</td></tr><tr><td>bsp_log</td><td>平台内核跟踪与进程调用日志</td><td>2 份，1 份有正文，1 份只有时区头</td></tr><tr><td>vm_alps_klog</td><td>Android / ALPS 虚拟机内核日志</td><td>2 份，2 份有正文</td></tr><tr><td>vm_tbox_klog</td><td>TBOX 虚拟机内核与控制台日志</td><td>2 份，2 份有正文</td></tr><tr><td>nebula_hypervisor_log</td><td>Nebula 虚拟化层及虚拟机早期输出</td><td>2 份，2 份有正文</td></tr><tr><td>atf_log</td><td>Arm 可信固件日志</td><td>29 份，29 份有正文</td></tr><tr><td>adsp_0_log</td><td>音频 DSP 0 日志</td><td>2 份，1 份有正文，1 份只有时区头</td></tr><tr><td>adsp_1_log</td><td>音频 DSP 1 日志</td><td>2 份，1 份有正文，1 份只有时区头</td></tr><tr><td>scp_log</td><td>SCP 系统协处理器日志</td><td>2 份，2 份有正文</td></tr><tr><td>vcp_log</td><td>视频协处理器日志</td><td>2 份，2 份有正文</td></tr><tr><td>sspm_log</td><td>安全系统电源管理协处理器日志</td><td>2 份，均只有时区头</td></tr><tr><td>mcupm_log</td><td>CPU 子系统电源/性能管理固件日志</td><td>2 份，均只有时区头</td></tr><tr><td>apusys_log</td><td>AI/APU 子系统二进制日志</td><td>2 份，均为二进制负载</td></tr><tr><td>mblog_history</td><td>日志采集器自身的运行记录</td><td>2 份，2 份有正文</td></tr><tr><td>bootprof</td><td>启动性能节点快照</td><td>1 份，1 份有正文</td></tr><tr><td>pl_lk</td><td>Preloader / LK 启动加载器日志</td><td>1 份，1 份有正文</td></tr><tr><td>properties</td><td>属性与采集配置快照</td><td>1 份，1 份有正文</td></tr><tr><td>reboot-reason</td><td>重启原因与 RAM console 状态转储</td><td>1 份，1 份有正文</td></tr></tbody></table></div></section></section>
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　时间服务与平台</h3><p>按匿名窗口核对属性来源、RTC、返回值和有效时间偏差，复核异常时源恢复。</p><p class="accept"><b>判据</b>　能说明哪一次改变日期，可信基准和误差符合该版本验收要求。</p></article><article><h3>02　仪表与验证</h3><p>把两个端口的发送和接收时刻与仪表更新、实屏录像对齐。</p><p class="accept"><b>判据</b>　各端最终呈现一致，旧消息不覆盖新时间，重复回调不引发异常回退。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">mb_timesync callback_systime RTC Timestamp Current system time settimeofday updateTimeFromString display_mb_send_timestamp</p>
+<div class="chips"><a href="architecture-cases.html#rtc-correction">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#case-rtc-correction">第 20 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#case-rtc-correction">第 07 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="rtc-correction.html">从 25 类日志建立可追溯的分域时间轴</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md">复扫、修订与证据定位 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。本页与同组主文交叉阅读，重叠材料不再计作独立事件。</p>
+<footer><a href="index.html#rtc-correction">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

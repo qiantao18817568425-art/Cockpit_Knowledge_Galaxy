@@ -66,3 +66,9 @@ description: Use when cockpit audio has no sound, wrong or intermittent sound, p
 - 在 internal amp 配置下继续追外置功放握手。
 - 把 MCU 转报 DTC、I2C NACK、probe 顺序或恢复后正常直接写成根因。
 - 固化其他项目的 EAMP 数值、DTC 码、GPIO 极性、超时、采样率或拓扑。
+
+## 区分授权、采集与通话回路
+
+对比口令、按键与触屏入口，按用户代次核对授权检查、唤醒回调和首次有效音频。通话双向无声时把蓝牙和投屏分成两轮，分别测麦克风上行、远端收音、下行渲染与实听。媒体正常只覆盖部分播放链，接线调整后的通话恢复也应补做长通话和重连验证。
+
+对照阅读　[语音口令无法唤醒，如何区分隐私门控与采集异常](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/voice-consent.html) · [蓝牙和 CarPlay 电话双向无声，媒体播放正常](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/call-mic.html)

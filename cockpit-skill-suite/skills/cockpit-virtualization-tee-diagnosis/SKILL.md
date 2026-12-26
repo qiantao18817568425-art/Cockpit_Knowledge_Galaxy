@@ -68,3 +68,9 @@ description: Use when cockpit Android guests or VMs hang, restart, or are destro
 ## 跨域启动时间校准
 
 先把历史分片归入原始批次与宿主、客体各自的启动代次，保留客户图轮次映射。使用多对同事件锚点复算 Host、Guest 和偏移量，检查漂移或重建断点。用原精度求差后再舍入，跨重启重新校准。宿主服务就绪时间与客体首个有效输入各自验收。
+
+## 虚拟块设备与恢复循环
+
+对照宿主物理存储所有权、后端映射、客体块设备可达性和挂载结果。按切槽前后及每次 VM 实例分别核对启动成功标记、密钥服务状态和用户初始化标志。已有失败标志不能定位第一次写入原因，复测保留原有数据保护。
+
+对照阅读　[切换到目标槽后为何又回到原槽](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/slot-success.html) · [升级包校验通过，打开 ZIP 中央目录时映射失败](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/zip-map.html) · [不受支持的工程源版本进入 U 盘升级后，SoC 单独回退](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/remount-data.html) · [Android 无法进入桌面，恢复标记与四次客体重启](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/recovery-loop.html)

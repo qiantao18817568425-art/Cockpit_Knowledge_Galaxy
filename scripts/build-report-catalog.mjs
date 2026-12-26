@@ -9,12 +9,13 @@ const {topics,entries}=json('report-catalog');
 const cases=json('case-register').cases.filter(c=>c.reportVersions?.length);
 const guides=new Map(json('field-readings').map(x=>[x.id,x]));
 const mechanisms=json('domain-packs/report-mechanisms').entities.filter(x=>x.url?.startsWith('case-reports/'));
+const editions=new Map(json('report-editions').map(e=>[e.file,e]));
 const nodes=new Map(JSON.parse(read('docs/graph.json')).nodes.map(n=>[n.id,n.title]));
 const site='https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/';
 const folder='docs/case-reports/';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const labels={method:'分析方法',field_confirmed:'现场确认',evidence_reviewed:'证据已复核',root_cause_confirmed:'根因已确认',direct_failure_confirmed_trigger_open:'直接失效已确认，触发待查'};
-const typeText={report:'独立报告',guide:'仅有导读',method:'机制专题'};
+const typeText={report:'独立报告',guide:'仅有导读',method:'机制专题',analysis:'方法与方案'};
 const versions={current:'报告正文',superseded:'历史版本',supplement:'补充报告',method:'专题正文'};
 const order={current:0,supplement:1,superseded:2};
 const rows=cases.map(c=>({
@@ -35,9 +36,9 @@ function card(row){
   const guide=guides.get(id);
   const chapters=guide?.chapters||entries[id].chapters;
   assert.ok(/^0[1-8]$/.test(topic)&&domains.length&&keywords.trim()&&chapters?.length&&paths.length,id);
-  const type=!reports.length?'guide':reports[0].status==='method'?'method':'report';
+  const type=!reports.length?'guide':reports[0].status==='method'?'method':entries[id].format||'report';
   assert.ok(type!=='guide'||guide,'缺少导读 '+id);
-  assert.ok(type!=='report'||reports.filter(x=>x.status==='current').length===1,'缺少唯一当前正文 '+id);
+  assert.ok(!['report','analysis'].includes(type)||reports.filter(x=>x.status==='current').length===1,'缺少唯一当前正文 '+id);
   if(guide?.publicReport)assert.equal('case-reports/'+guide.publicReport,reports[0]?.url);
   const reading=guide?`<a href="architecture-cases.html#${id}">架构导读</a>`:'';
   const learn=chapters.map(ch=>{
@@ -60,9 +61,13 @@ function card(row){
     const navigation=refs.length ? `<!-- report-navigation --><p style="border-top:1px solid #bcccdc;padding:16px 0;line-height:2">${links(refs)}</p><!-- end-report-navigation -->\n`:'';
     const linked=base.replace('</main>',()=>navigation+'</main>');
     files.set(name,{original,linked});
-    return `<a class="${v.status}" title="${esc(v.title)}" href="${name}">${versions[v.status]} ↗</a>`;
+    return `<a class="${v.status}" title="${esc(v.title)}" href="${name}">${v.status==='supplement'?'补充 · '+esc(v.title):versions[v.status]} ↗</a>`;
   });
-  const search=[id,'case:'+id,keywords,guide?.flow,guide?.finding,guide?.limit,guide?.check,...reports.map(v=>v.title),...paths].filter(Boolean).join(' ');
+  const terms=reports.flatMap(v=>{
+    const e=editions.get(v.url.split('/')[1]);
+    return e?[e.title,e.flow,e.limit,...e.evidence.flatMap(x=>x.slice(0,2)),...e.sections.map(x=>x[0])]:[];
+  });
+  const search=[id,...terms,'case:'+id,keywords,guide?.flow,guide?.finding,guide?.limit,guide?.check,...reports.map(v=>v.title),...paths].filter(Boolean).join(' ');
   return `<article id="${id}" data-topic="${topic}" data-type="${type}" data-status="${esc(status)}" data-domains="${esc(domains.join('|'))}" data-terms="${esc(search)}">
 <div class="meta"><strong>${esc(topicName(topic))}</strong> · ${esc(domains.join(' / '))}<span>${typeText[type]}</span></div>
 <h2><a href="#${id}">${esc(title)}</a></h2>
@@ -76,14 +81,14 @@ for(const key of guides.keys())assert.ok(seen.has(key),'未登记导读 '+key);
 const actual=readdirSync(new URL(folder,root)).filter(n=>n.endsWith('.html')&&!['index.html','architecture-cases.html'].includes(n));
 assert.deepEqual([...files.keys()].sort(),actual.sort(),'目录有未登记或缺少的报告');
 const options=values=>[...new Set(values)].map(item=>`<option>${esc(item)}</option>`).join('');
-const stats=rows.reduce((sum,x)=>{if(!x.reports.length)sum.guide++;else if(x.reports[0].status==='method')sum.method++;else sum.report++;return sum},{guide:0,report:0,method:0});
+const stats=rows.reduce((sum,x)=>{if(!x.reports.length)sum.guide++;else if(x.reports[0].status==='method')sum.method++;else if(entries[x.id].format==='analysis')sum.analysis++;else sum.report++;return sum},{guide:0,report:0,method:0,analysis:0});
 const catalog=`<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>问题分析报告库 · 座舱知识银河</title><link rel="stylesheet" href="catalog.css"></head>
 <body><main><header><nav><a href="../">知识银河</a><a href="architecture-cases.html">架构导读</a><a href="${site}index.html">座舱架构实践 ↗</a></nav>
 <h1>问题分析报告库</h1>
-<p>${stats.report} 个案例有独立报告 · ${stats.method} 个机制专题 · ${stats.guide} 项仅有导读</p>
-<p>同案历史版本和补充材料放在一起。下方按主主题归类，可组合检索日志标签、故障现象、案例编号和架构章节。</p></header>
+<p>${files.size} 份独立页面 · ${stats.report} 组案例 · ${stats.analysis} 组方法与方案 · ${stats.method} 个机制专题 · ${stats.guide} 项仅有导读</p>
+<p>同组主文、历史版本和补充材料放在一起。页面数包含这些版本，不代表故障次数。下方按主主题归类，可组合检索日志标签、故障现象、案例编号和架构章节。</p></header>
 <form id="filters" role="search">
 <label class="search">搜索报告与导读<input type="search" id="q" placeholder="例如　仪表 黑屏、MasterClear、Keyguard" autocomplete="off"></label>
 <label>主主题<select id="topic"><option value="">全部主题</option>${topics.map((t,i)=>{const code=String(i+1).padStart(2,'0'),count=rows.filter(x=>entries[x.id].topic===code).length;return `<option value="${code}">${esc(topicName(code))}（${count}）</option>`}).join('')}</select></label>

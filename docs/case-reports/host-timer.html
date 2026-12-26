@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MT8668 宿主反复内核异常，三轮指向到期定时器 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#host-timer">← 报告分类</a><p>06 日志与稳定性</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#host-timer">架构导读</a><a href="watchdog.html">MT8668 看门狗复位，CPU0 的喂狗缺口从何而来</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　host-timer</div>
+<h1>MT8668 宿主反复内核异常，三轮指向到期定时器</h1><p class="lead">五轮宿主运行中三轮在同一条更新链表的写指令上失效。显示监控任务的生命周期是优先排查方向，尚缺首次破坏链表的操作记录。</p>
+<div class="limit"><strong>判断边界</strong>复位后引导信息归回上一轮。未取得匹配内核的对象布局和首个错误写入现场。两轮出现入队告警，另有同位点故障未见该告警。</div>
+<p class="scope">宿主反复异常 · 多轮内核取证</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>显示监控与恢复</li><li><b>02</b>延时任务入队</li><li><b>03</b>定时器到期</li><li><b>04</b>链表摘除</li><li><b>05</b>内核异常与转储</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>分开本轮内核时间、后续转储时间和上一轮缓存。按异常位置及上下文聚类，以缺少前置告警的同类轮次作为反例。</p><div class="chips"><a href="../index.html#chain:db-ke-forensics">DB / KE 异常取证</a><a href="../index.html#chain:device-abstraction">设备抽象与外设生命周期</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>6 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 引导与运行期</a><a href="#E02">E02 A、D、E 轮</a><a href="#E03">E03 B、C 轮</a><a href="#E04">E04 故障现场</a><a href="#E05">E05 A、E 轮前兆</a><a href="#E06">E06 E 轮末段</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 引导与运行期</h3>
+<div class="term">原稿定位　原稿五轮宿主运行表及 E02、E05、E11、E15，综合<br>查找　<code>按早期引导和内核计时归零切分</code></div><p>五轮宿主运行中有四组后续转储。A、D 轮故障与下一轮 panic 原因吻合，E 轮因串口中断缺后续。</p><p class="edge">转储、冷复位和引导回显不可各计一次故障。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> A、D、E 轮</h3>
+<div class="term">原稿定位　原稿 E04、E10、E13 和三轮写操作对照，综合<br>查找　<code>Oops、PC、相邻指令</code></div><p>启动后 66.968、63.342、54.710 秒出现同位置异常。分别去掉加载偏移后，相邻八条指令一致。</p><p class="edge">允许不同 CPU 命中同一签名。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> B、C 轮</h3>
+<div class="term">原稿定位　原稿五轮宿主运行表 B、C 行及 E06–E08<br>查找　<code>最后有效运行记录和下轮复位原因</code></div><p>80.045 秒与 191.263 秒仅是末次可见运行时刻。B 有 panic 回显，C 只有状态值。</p><p class="edge">均不纳入上述三份同签名现场。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 故障现场</h3>
+<div class="term">原稿定位　原稿 E10、E13、E14 及失效地址复核，综合<br>查找　<code>run_timer_softirq、写方向、LIST_POISON2</code></div><p>取下一节点后通过非空检查，但回填地址与失效标记加成员偏移吻合。</p><p class="edge">可定位错误写动作，无法据此区分重复摘链、重新初始化或其他内存破坏。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> A、E 轮前兆</h3>
+<div class="term">原稿定位　原稿候选对象对照表及 E03、E10、E12、E14，综合<br>查找　<code>显示监控入队告警与 Oops</code></div><p>告警分别提前 554.430 和 527.323 毫秒，均跨 CPU。候选工作项与定时器对象相距 32 字节。</p><p class="edge">布局须按本构建符号确认。D 轮没有相同告警记录。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E06"><h3><a href="#E06">E06</a> E 轮末段</h3>
+<div class="term">原稿定位　原稿 E16 与末段周期对照图<br>查找　<code>DSI0 计数、工作线程与时刻</code></div><p>交替计数的两组记录组内间隔约为 1.024 与 1.055 秒。</p><p class="edge">符合错开的周期检查，也可能来自线程池切换。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">正常生命周期</h3><p>监控项等待定时器到期，由内核摘下节点，修复前后链接，再交工作线程执行。摘除后残留的失效标记即使非空，也不能继续当作有效节点。对象间 32 字节关系与回填指令使用的成员偏移是两组证据。</p><h3 id="part-02">三处入口需要合并看</h3><p>首次加载会安排监控，显示恢复路径也出现周期调度，监控回调自身还可能续排。恢复返回成功没有说明旧项已经退出。优先验证并发续排、重复初始化及释放前未排空，保留其他模块越界写的竞争解释。</p><h3 id="part-03">恢复记录的含义</h3><p>部分轮次转储后才出现冷复位。维护排查时保留每次引导前最后的串口输出，不能把收尾复位当成最初电源故障。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　显示驱动与内核</h3><p>用匹配符号核查工作项布局，记录探测、恢复、入队、回调、取消和释放的对象代次与返回值。</p><p class="accept"><b>判据</b>　可以逐对象解释每次排队，退出后无旧回调继续执行。</p></article><article><h3>02　平台验证</h3><p>分别覆盖冷启、重复息亮屏、休眠恢复和显示异常恢复，保留全程串口与转储。</p><p class="accept"><b>判据</b>　无同位点异常、重复入队或监控失效，显示输出和后续恢复均符合要求。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">Oops run_timer_softirq delayed_work LIST_POISON2 DSI0 kernel_panic 显示串行器 定时器</p>
+<div class="chips"><a href="architecture-cases.html#host-timer">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#case-host-timer">第 07 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-host-timer">第 15 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="watchdog.html">MT8668 看门狗复位，CPU0 的喂狗缺口从何而来</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-db-ke-forensics/SKILL.md">区分故障簇与首发位置 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#host-timer">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

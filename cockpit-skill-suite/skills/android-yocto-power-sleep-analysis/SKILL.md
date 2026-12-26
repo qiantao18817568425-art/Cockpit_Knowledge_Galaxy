@@ -62,3 +62,9 @@ description: Use when Android, Yocto/Linux, or MCU shows STR/suspend entry failu
 ## 解锁时的电源裁决
 
 分轮记录唤醒源、点火、特殊模式、MCU 模式仲裁、Host 接收和屏幕使能。标出同包值、后续增量和缓存读值各自时效。若重新握手仍保留原模式，检查业务退出后哪项输入先变、仲裁多久切换。用同条件下单独改变该输入的实验核验优先级和退出延时。
+
+## 供电窗口与恢复竞争
+
+将唤醒原因、通信开始、背光使能、恢复耗时和掉电仲裁画到同一轮时序。采集边界短于报文周期时，首帧和末帧不能当作真实起停。用受控台架覆盖冷起、再次唤醒、恢复中断与稳定就绪，核实 MCU 监控窗口。
+
+对照阅读　[NVdata 挂载失败时的两级恢复和 MCU 超时约束](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/mount-recovery-flow.html) · [组合键重启后仪表恢复，中控亮度到了却没有下发](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/reboot-backlight.html) · [CAN 唤醒候选帧一直出现，能确定起发和停发吗](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/can-wake-window.html)

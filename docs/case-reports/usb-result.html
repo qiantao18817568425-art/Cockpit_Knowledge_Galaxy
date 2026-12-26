@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U 盘升级提示失败，SoC 已运行目标版本 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#usb-result">← 报告分类</a><p>02 升级与恢复</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#usb-result">架构导读</a><a href="remount-data.html">不受支持的工程源版本进入 U 盘升级后，SoC 单独回退</a><a href="slot-success.html">切换到目标槽后为何又回到原槽</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　usb-result</div>
+<h1>U 盘升级提示失败，SoC 已运行目标版本</h1><p class="lead">MT8668 本轮从 B 向 A 写入，宿主 40 个分区结果均为 0，随后 A 槽实际启动并读回目标版本。现场仍见升级失败，首个导致整包判败的条件尚未捕获。</p>
+<div class="limit"><strong>判断边界</strong>缺整包清单、组件必检关系、故障界面时刻和错误码、完整 MCU 过程及任务汇总记录。不能宣告整包成功或认定 MCU 已失败。</div>
+<p class="scope">U 盘分支升级 · 报错与版本回读</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>U 盘升级入口</li><li><b>02</b>宿主安装与切槽</li><li><b>03</b>新槽启动及版本读回</li><li><b>04</b>合并 MCU 支路结果</li><li><b>05</b>整包验收与界面提示</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>同一次安装单独维护 SoC 和 MCU 的结果。用目标版本、启动槽和结果汇总的业务对象关联提示，不能把提示反推为写入失败。</p><div class="chips"><a href="../index.html#chain:ota-lifecycle">OTA、激活与回滚</a><a href="../index.html#chain:mcu-soc-control">MCU—SoC 控制交接</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>5 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 操作窗口</a><a href="#E02">E02 切槽与重启</a><a href="#E03">E03 新周期运行态</a><a href="#E04">E04 MCU 并行任务</a><a href="#E05">E05 日志可见性</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 操作窗口</h3>
+<div class="term">原稿定位　原稿 SoC 发起专项复核与安装器第 198、631、2225、2356 行选摘<br>查找　<code>update_pthread_create、安装器分区结果</code></div><p>现场开始时间与宿主发起安装在同一秒附近。运行槽为 B，目标为 A，40 条分区回执均成功。</p><p class="edge">本轮至少已实际发起 SoC 分区安装，不能将应用层标志缺失等同未执行。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 切槽与重启</h3>
+<div class="term">原稿定位　原稿跨域时间线中的安装器第 2563–2568 行与新槽启动主日志第 2259、2270 行<br>查找　<code>install success、update finished、BootCtrl</code></div><p>约 226 秒后安装器和更新服务给出成功返回，设置下次从 A 启动。新周期有 A 槽启动和宿主成功标记。</p><p class="edge">安装完成和启动成功可分段定位，不能代表所有组件完成。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 新周期运行态</h3>
+<div class="term">原稿定位　原稿结论计数及运行版本日志第 16925 行综合<br>查找　<code>os_version、slot</code></div><p>系统版本字符串与目标版本一致。材料共有 17 次启动，较早的 A 槽启动已经出现相同目标字符串。</p><p class="edge">不能仅凭版本证明本次每个字节正确，不能把 17 次启动都计作本次自动重试。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> MCU 并行任务</h3>
+<div class="term">原稿定位　原稿跨域时间线中旧轮服务第 15781–15792 行及新轮第 1、51 行<br>查找　<code>CanService、镜像长度、首帧、握手</code></div><p>打开 1,409,024 字节 MCU 镜像，有擦除交互和一帧数据及回应；旧周期结束至下轮记录相隔约 26 秒。重启后正常模式握手。</p><p class="edge">缺后续完整传输、校验、分区切换与版本验收。握手成功不能补齐这些阶段。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 日志可见性</h3>
+<div class="term">原稿定位　原稿材料边界、安装器尾部说明及车联网服务第 11523–11547 行综合<br>查找　<code>尾部完整性、持久化状态</code></div><p>另外两份安装器文件尾部出现空字节。TBox 有服务启动记录，却未关联到本轮完整事务。</p><p class="edge">空洞不是安装失败，TBox 是否参与整包裁决需先确认。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">三条链路的不同终点</h3><p>数据链可追到宿主本地文件、分区结果与新槽，USB 到本地拷贝的全过程未获完整证据。控制链可追到服务完成与切槽。电源与复位链需补重启请求来源、断电窗口及 MCU 操作是否允许跨启动续传。</p><h3 id="part-02">回读和应用状态的分歧</h3><p>若发布规则只要求 SoC A/B 安装，本轮有连续成功证据。是否还有独立工序、单项进度持久化或其他必检组件，须以本包规则验证。引导器常驻的刷写等待提示不能单独证明进入过另一刷写流程。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　升级应用与发布</h3><p>从界面失败码反查整包事务，展开每个必选组件、超时、持久化和跨轮恢复。</p><p class="accept"><b>判据</b>　首个判败条件和结果来源可指认，缺记录时不误报子项失败。</p></article><article><h3>02　宿主与 MCU</h3><p>保留正常、异常两轮的镜像身份、每段结果、切换和重启后版本及业务读回。</p><p class="accept"><b>判据</b>　整包结论与必选项逐一相符，允许项与可恢复项按策略呈现。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">U盘升级 整包失败 目标版本 MCU 结果汇总 os_version BootCtrl install success</p>
+<div class="chips"><a href="architecture-cases.html#usb-result">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#case-usb-result">第 14 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#case-usb-result">第 08 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="remount-data.html">不受支持的工程源版本进入 U 盘升级后，SoC 单独回退</a><a href="slot-success.html">切换到目标槽后为何又回到原槽</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md">确认、分段与迟到回调 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/usb-typec-storage-diagnosis/SKILL.md">从可读文件到整包验收 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/tpm-issue-triage/SKILL.md">按最后交付物分责 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#usb-result">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

@@ -55,3 +55,9 @@ description: Use when automotive cold boot, STR resume, VM recreation, process/s
 ## 桌面与锁屏并行启动
 
 逐轮对齐 Launcher 首次绘制、WM 启屏、Keyguard 绑定与绘制回调、动画停播、屏上首帧及首次有效输入。区分服务等待所在进程与线程。先找最后满足的退出条件，对照提前启屏但仍迟停播的轮次。保持安全门槛，分别测基线、仅改桌面、仅改 SystemUI 和两者合并。
+
+## 用业务终点验收启动
+
+在同一启动轮次分别采整机触发、Host 内核、VM 创建、两个界面组件可用和首次交互。要求双组件就绪时取较晚者。宿主服务图先核对标签时长与图形跨度，重叠启动单元不相加。心跳或动画停止后仍需检查真实占屏与输入。
+
+对照阅读　[上电 21 秒内 Android 能否就绪？宿主启动图的证据边界](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/host-21s.html) · [串口看见客体心跳，启动画面为何仍待查](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/guest-heartbeat.html) · [MT8678 开机里程碑与双域计时基准](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/mt8678-boot.html)

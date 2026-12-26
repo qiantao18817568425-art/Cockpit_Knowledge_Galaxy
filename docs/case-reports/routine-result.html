@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoIP 诊断例程收到请求后，业务结果为何仍然失败 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#routine-result">← 报告分类</a><p>02 升级与恢复</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#routine-result">架构导读</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　routine-result</div>
+<h1>DoIP 诊断例程收到请求后，业务结果为何仍然失败</h1><p class="lead">车端服务记录了目标例程的受理与转发，随后按失败解释内部返回。最先需要区分的是启动已受理、处理中与最终业务完成三种状态是否被混用。</p>
+<div class="limit"><strong>判断边界</strong>现场材料仅支持从服务入口到内部失败解释这段路径。缺网络双端回执、控制器实际接收及相关业务端状态，不能仅据日志缺口指认某一方。公开版省略安全参数、原始报文和操作流程。</div>
+<p class="scope">DoIP 诊断 · 例程状态与结果</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>外部诊断请求</li><li><b>02</b>车端服务受理</li><li><b>03</b>内部转发</li><li><b>04</b>控制器处理</li><li><b>05</b>状态解释</li><li><b>06</b>结果交付</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>只核对受理、控制器返回、状态解释与结果交付。安全载荷、内部地址和授权材料不公开。时长按同一宿主时钟计算。</p><div class="chips"><a href="../index.html#chain:mcu-soc-control">MCU—SoC 控制交接</a><a href="../index.html#chain:soa-service-contract">SOA 服务边界与接口合同</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>5 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 请求入口</a><a href="#E02">E02 内部调用</a><a href="#E03">E03 等待期间</a><a href="#E04">E04 返回与结果分发</a><a href="#E05">E05 旁路总线记录</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 请求入口</h3>
+<div class="term">原稿定位　原稿 E-H01 与事务时间线第 5 条<br>查找　<code>按匿名事务标识追踪</code></div><p>请求已进入车端处理路径。</p><p class="edge">排除本次请求完全未到达服务入口的解释。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 内部调用</h3>
+<div class="term">原稿定位　原稿 E-H04、E-H07 及事务时间线第 6–8 条，综合<br>查找　<code>服务转发记录</code></div><p>有向控制器侧移交的日志。</p><p class="edge">发送里程碑不能代替对端收取记录。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 等待期间</h3>
+<div class="term">原稿定位　原稿 E-H01 与事务时间线第 9 条<br>查找　<code>response pending</code></div><p>可见处理中状态，未取得端到端的启动确认记录。</p><p class="edge">没有记录与实际没有发送需要分开。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 返回与结果分发</h3>
+<div class="term">原稿定位　原稿 E-H02、E-H07、E-H08、E-A01，多组事务综合<br>查找　<code>按同一操作语义比对内部返回和服务解释</code></div><p>多组样本重复出现相近等待后返回失败的现象。</p><p class="edge">内部结果并非完整网络应答，应用展示也不能定位失败来源。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 旁路总线记录</h3>
+<div class="term">原稿定位　原稿 E-B01 与总线覆盖限制说明<br>查找　<code>采集覆盖和时间基准</code></div><p>现有通道未提供目标业务成功到达的佐证。</p><p class="edge">未核实通道覆盖、网关映射和过滤配置前，缺帧不能证明未发送。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">按合同分解等待</h3><p>正常的异步例程在入口、处理和完成阶段有不同的状态含义。若上下游对哪一种状态可以推进下一阶段理解不同，可能出现互等。这个解释可以说明重复延迟，但还需双方状态转换证据。</p><h3 id="part-02">怎样避免错定责任</h3><p>用现有受控记录分别标记请求已达、被受理、状态已发、对端已见、结果已交付。将第一个两端不一致的位置交给接口双方复核。若状态全部吻合，再检查控制器业务侧拒绝原因。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　诊断服务与测试</h3><p>在授权测试记录中对齐服务视角和外部可见结果，只保留匿名事务、状态类别和相对顺序。</p><p class="accept"><b>判据</b>　各阶段含义一致，等待和超时均可解释，不误报成功。</p></article><article><h3>02　控制器与集成</h3><p>复核失败、取消、超时和重复通知的处理记录。</p><p class="accept"><b>判据</b>　最终状态唯一可追溯，迟到结果不会改变新事务，失败可按规范恢复。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">DoIP response pending 诊断例程 启动确认 业务结果 超时 日志对时</p>
+<div class="chips"><a href="architecture-cases.html#routine-result">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/10.html#case-routine-result">第 10 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#case-routine-result">第 08 章 ↗</a></div>
+
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md">确认、分段与迟到回调 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/tpm-issue-triage/SKILL.md">按最后交付物分责 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#routine-result">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

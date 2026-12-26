@@ -60,3 +60,9 @@ Use this skill when the user needs a management-facing technical report, 5Y, 8D,
 ## 报告覆盖与修复状态
 
 周度按案例标识区分新案、同案补证、历史版本和方法专题。为每件报告核对正文、架构关联、相关技能、验证结果和未决项。发布成功、项目确认、修复落地、回归通过分别计数。缺原始证据时列取证动作，不把摘要或其他轮次结果当作本轮闭环。
+
+## 项目结论与分支验证
+
+项目确认的接线或版本问题写入发生原因，单独列出仍未打通的机制与逃逸原因。以同一批样本和相同触发条件比较修复前后，逐分支保留首发栈、恢复后业务与相邻场景回归。共用异常窗口的专题和单案不累加。
+
+对照阅读　[蓝牙和 CarPlay 电话双向无声，媒体播放正常](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/call-mic.html) · [切换到目标槽后为何又回到原槽](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/slot-success.html) · [四起客体内核异常的共同等待点与 SCP 合入复盘](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/scp-integration.html)

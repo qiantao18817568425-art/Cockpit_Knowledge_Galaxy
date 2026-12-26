@@ -86,3 +86,9 @@ Never force a root cause when integrity, build matching, or causal continuity is
 ## AEE 批量判重
 
 多份异常包、Modem ASSERT、串口反复 Oops 或连续复位时，在上述取证顺序基础上按[样本、签名与生命周期](references/aee-recurrence.md)分别计数。只有串口片段时，标出缺失的异常包、符号和上下文，逐轮比较可核实的故障位置。
+
+## 区分故障簇与首发位置
+
+先对清单去重，再按构建、运行代次、内核相对时间和首发栈建立事件表。共同等待超时与各分支的首次非法访问分别编码。将异常处理期间的重复 Oops、上轮缓冲和新实例超时列入后续链。跨报告共用一条首发时只计一次。
+
+对照阅读　[19 份基带异常包如何区分重复与复发](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/modem-ee.html) · [MT8668 宿主反复内核异常，三轮指向到期定时器](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/host-timer.html) · [MT8668 看门狗复位，CPU0 的喂狗缺口从何而来](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/watchdog.html) · [无线 CarPlay 接入后，显示任务异常如何演变为客体重启](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/carplay-mml.html) · [登录切页后，图像处理错误回调发生非法读取](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/login-mml.html) · [个人中心退出现场的两轮内核对照与重建证据](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/login-mml-review.html) · [四起客体内核异常的共同等待点与 SCP 合入复盘](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/scp-integration.html)

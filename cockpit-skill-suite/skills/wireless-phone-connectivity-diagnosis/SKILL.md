@@ -44,3 +44,9 @@ description: Use when automotive Wi-Fi STA, SoftAP/hotspot, HiCar, CarLink, DMSD
 ## 输出契约
 
 依次输出：结论与置信度、角色/接口映射、连接与断链时间线、L2/L3判断、信号和失败计数、reason/调用链、手机互联状态机、证据与排除项、初步责任域、补充日志、最小实验。证据不足时写“待验证假设”。
+
+## 接入场景与下游故障
+
+将连接角色及会话、媒体解码、图像任务、通话音频和客体运行状态分别取证。连接之后出现的超时不等于无线掉线。比较仅连接、开始视频、切入通话和退出重连，分别记录协议断开原因、任务完成及可用画面或声音。
+
+对照阅读　[蓝牙和 CarPlay 电话双向无声，媒体播放正常](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/call-mic.html) · [19 份基带异常包如何区分重复与复发](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/modem-ee.html) · [无线 CarPlay 接入后，显示任务异常如何演变为客体重启](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/carplay-mml.html)

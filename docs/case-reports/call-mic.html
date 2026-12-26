@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蓝牙和 CarPlay 电话双向无声，媒体播放正常 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#call-mic">← 报告分类</a><p>01 音频与语音</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#call-mic">架构导读</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　call-mic</div>
+<h1>蓝牙和 CarPlay 电话双向无声，媒体播放正常</h1><p class="lead">现场确认 MIC 接错，纠正后蓝牙及 CarPlay 的双方听声均恢复。修复前已建立通话和录放对象，缺少有效语音波形。无线断连单独记录。</p>
+<div class="limit"><strong>判断边界</strong>现场对照支持接线修复有效，具体错接线序、下行同步无声的内部机制和长通话回归仍未提供。</div>
+<p class="scope">两条电话路径 · 媒体播放作旁证</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>车内 MIC</li><li><b>02</b>采集与通话处理</li><li><b>03</b>SCO 或 CarPlay 上行</li><li><b>04</b>手机</li><li><b>05</b>通话下行</li><li><b>06</b>播放路由与功放</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>蓝牙通话和投屏通话按两次独立操作对照。各自检查路由、采集端、对端收音及车内放音，保留接线修正前后的差异。</p><div class="chips"><a href="../index.html#chain:wireless-phone-link">无线与手机互联</a><a href="../index.html#chain:audio-paths">音频播放与采集链</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>6 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 蓝牙三次试拨</a><a href="#E02">E02 建立与接通窗口对照</a><a href="#E03">E03 投屏电话启动</a><a href="#E04">E04 下行结束统计</a><a href="#E05">E05 并行录音链</a><a href="#E06">E06 会话末端</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 蓝牙三次试拨</h3>
+<div class="term">原稿定位　原稿蓝牙试拨时间线及 A 卷三通静音记录综合<br>查找　<code>HFP、ACTIVE、SCO RX/TX</code></div><p>三次接通各持续约 10–13 秒，收发线程均启动。前两次未请求麦克风静音，第三次短暂静音约 1.10 秒。</p><p class="edge">短暂静音覆盖不了前两次和全段无声。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 建立与接通窗口对照</h3>
+<div class="term">原稿定位　原稿坏包分布表及 A 卷第 81149–81152、159679–159685、183819–183979 行选摘<br>查找　<code>mSBC、包头无效、丢包</code></div><p>共见 268 条告警，按三次建链分组为 124、84、60 条。按报告划分的 ACTIVE 持续窗口内同类命中为 0。</p><p class="edge">可解释建链阶段短时杂音或失声，不足以定性持续双向无声。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 投屏电话启动</h3>
+<div class="term">原稿定位　原稿 B 卷第 75699–75738、75858–76415 行选摘及上行说明<br>查找　<code>InputOutput、AudioRecord、AudioTrack</code></div><p>主通话获焦点，播放和录音对象启动，录音启动返回成功，输入 HAL 有读记录。初始化中曾告警找不到录音设备。</p><p class="edge">一次读回和成功启动都不能表示用户实际声音已送到对端。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 下行结束统计</h3>
+<div class="term">原稿定位　原稿 B 卷第 84585–84588、85395–85396 行及主下行统计<br>查找　<code>Underruns、Overruns、Gaps</code></div><p>主音频抖动缓冲三项均为 0。播放轨道提交 1,157,759 帧，按 48 kHz 换算约 24.12 秒。</p><p class="edge">送帧时长接近会话时长，样本振幅、路由及扬声器出声未证。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 并行录音链</h3>
+<div class="term">原稿定位　原稿持续欠载统计及 B 卷第 51168–51177、75706、76137、84567 行对照<br>查找　<code>ring buffer underrun、AuxInAudio</code></div><p>约 24 秒出现 2,395 次欠载。此线程在先前语音识别辅助流已出现，辅助录音停止后对应流直至断链才拆除。</p><p class="edge">疑似辅助输入遗留，缺缓冲标识，不可直接归到电话主流。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E06"><h3><a href="#E06">E06</a> 会话末端</h3>
+<div class="term">原稿定位　原稿 B 卷第 84165–84192、84342、84499、85393–85396、91450、92465 行选摘<br>查找　<code>ap0、kConnectionErr、MainAudio</code></div><p>先见手机脱离热点，随后会话报连接错误并拆流；约 0.7 秒后 HFP 短暂接续，约 0.14 秒后结束。</p><p class="edge">断线能解释后续停流。连接中断前是否有声需要独立证据。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">两条方向与共同节点</h3><p>对端听不见车内首先查采集，从 MIC 接点、偏置到采集电平和上行编码。车内听不见对方则沿接收、解码、通话专用路由、混音、功放和实际出声检查。媒体有声只能作为部分播放链的旁证。</p><h3 id="part-02">如何吸收最终定位</h3><p>早期日志把排查收敛到建链以后，但没有验证模拟输入，容易被坏包和欠载计数误导。现场改线的前后对照补上共同硬件入口。下行是否受回声参考、门控或其他逻辑影响仍须波形和状态记录，不能反向编造。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　硬件与音频</h3><p>核对原理图、接点和线束版本，分别记录麦克风输入、电话上行、下行及功放前电平。</p><p class="accept"><b>判据</b>　两种通话均双向可懂，受控静音只作用预期方向，挂机后媒体恢复。</p></article><article><h3>02　互联与蓝牙</h3><p>独立跟踪热点、主流与辅助流标识，做长通话、重拨、断连重连和 HFP 接续。</p><p class="accept"><b>判据</b>　无异常拆流，主动断开后的会话和音频资源按预期退出并能重建。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">蓝牙 CarPlay 通话 双向无声 MIC HFP SCO mSBC AudioRecord AudioTrack 断链</p>
+<div class="chips"><a href="architecture-cases.html#call-mic">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/12.html#case-call-mic">第 12 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/13.html#case-call-mic">第 13 章 ↗</a></div>
+
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-audio-path-diagnosis/SKILL.md">区分授权、采集与通话回路 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/wireless-phone-connectivity-diagnosis/SKILL.md">接入场景与下游故障 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/tpm-report-5y-8d/SKILL.md">项目结论与分支验证 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#call-mic">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

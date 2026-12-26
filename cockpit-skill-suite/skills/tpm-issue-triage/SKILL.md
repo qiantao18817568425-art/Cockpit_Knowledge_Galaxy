@@ -40,3 +40,9 @@ TPM should not replace architect/module owner/root-cause owner. TPM must make th
 - Distinguish first-analysis owner from final root-cause owner.
 - Use clear action verbs: check, reproduce, provide log, confirm, patch, verify, close.
 - Make every next step have an owner and expected output.
+
+## 按最后交付物分责
+
+将升级异常先分为候选缺失、镜像对象为空、索引异常、分段未确认和结果汇总不符。每一段指定输入提供方、输出消费方、应交证据和推翻条件。优先协调能补齐首个缺失接口的团队，不根据最终提示指定根因责任人。
+
+对照阅读　[预约升级已触发，为什么提示缺少 SoC 子包](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/soc-candidate.html) · [两轮立即升级通过校验，却未构造出本机镜像列表](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/image-empty.html) · [同一任务其他 ECU 报成功，座舱却在 ZIP 索引阶段终止](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/zip-index.html) · [预约升级在第 40 块中止，如何解释 MCU 的成功回复](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/cwc-block.html) · [U 盘升级提示失败，SoC 已运行目标版本](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/usb-result.html) · [DoIP 诊断例程收到请求后，业务结果为何仍然失败](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/routine-result.html)

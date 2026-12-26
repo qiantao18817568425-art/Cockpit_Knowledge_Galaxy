@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>预约升级已触发，为什么提示缺少 SoC 子包 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#soc-candidate">← 报告分类</a><p>02 升级与恢复</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#soc-candidate">架构导读</a><a href="image-empty.html">两轮立即升级通过校验，却未构造出本机镜像列表</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　soc-candidate</div>
+<h1>预约升级已触发，为什么提示缺少 SoC 子包</h1><p class="lead">MT8668 预约任务已启动，服务收到 527,780 字节 ZIP，按 SoC 和 MCU 两类要求扫描却得到空集合，先报缺少 SoC，回调 −2。失败在刷写前。</p>
+<div class="limit"><strong>判断边界</strong>只确认本次规则未识别候选项。未取得实际 ZIP、内部条目、构建清单和匹配版本源码，无法判定物理缺包、类型要求错误或识别兼容性。</div>
+<p class="scope">预约任务 · 单次任务的包匹配</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>预约到点</li><li><b>02</b>下载及签名校验</li><li><b>03</b>外层分段</li><li><b>04</b>服务接单</li><li><b>05</b>ZIP 扫描</li><li><b>06</b>候选组件匹配</li><li><b>07</b>失败回调</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>沿外层分段、收到的子包、扫描候选和所需组件集合对照。校验一个层级的包不能替另一个层级作证。</p><div class="chips"><a href="../index.html#chain:ota-lifecycle">OTA、激活与回滚</a><a href="../index.html#chain:soa-service-contract">SOA 服务边界与接口合同</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>5 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 预约与采集边界</a><a href="#E02">E02 外包与分段核算</a><a href="#E03">E03 适配至服务</a><a href="#E04">E04 识别器</a><a href="#E05">E05 调用终态</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 预约与采集边界</h3>
+<div class="term">原稿定位　原稿日志范围与去重段及 E04 至 E06 综合<br>查找　<code>RTC、请求与回调关联</code></div><p>到点通知已消费。两个采集包的同一代理日志一份为另一份的完整前缀，尾部多 4 行采集记录。</p><p class="edge">属于一轮调查。跨域同一事件墙钟差约 0.4 秒，不据此作毫秒排序。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 外包与分段核算</h3>
+<div class="term">原稿定位　原稿 E02、E10 及外层分段表综合<br>查找　<code>下载完成、签名校验</code></div><p>ZIP 527,780 字节，加签名段 3,070 和配置段 373 合计 531,223，加外层 684 为下载总量 531,907 字节。</p><p class="edge">下载量闭合，不能用总量和 ZIP 的差额认定少传。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 适配至服务</h3>
+<div class="term">原稿定位　原稿 E03 与 E10 对照<br>查找　<code>imageType、packageConfig</code></div><p>ZIP 和签名描述进入服务，配置段未列入本次镜像列表。ZIP 长度与对应发布分段声明一致。</p><p class="edge">需要本版接口约定判断配置是否必须传入。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 识别器</h3>
+<div class="term">原稿定位　原稿 E01 及局部耗时表<br>查找　<code>requiredTypes、candidates、MissingPackageException</code></div><p>扫描开始到空集合相隔 4.845 毫秒，服务要求 SoC 和 MCU，首个报错为缺 SoC。</p><p class="edge">程序先行报错，不代表已单独核实 MCU 缺失。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 调用终态</h3>
+<div class="term">原稿定位　原稿 E01、E07、E08 及局部耗时综合<br>查找　<code>同步返回、异步回调</code></div><p>入口受理返回 0，约 19.755 毫秒后回调 −2。服务收件至回调约 22.881 毫秒；上层约 5 秒后消费。</p><p class="edge">不是等待超时，也不表示底层刷写已开始。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">沿发布链找来源</h3><p>从发布声明、分段交付、适配对象与实际被打开的文件逐一对照。外层签名通过仅说明当前校验里程碑完成，不能替代对内层组件契约的检查。</p><h3 id="part-02">三条分支怎样分责</h3><p>若发布清单要求 SoC 而归档实缺，应追制包与策略。若组件存在但目录、命名或版本不被接受，查识别器。若本次允许单组件更新，查必选集合如何产生。不能按包体较小直接定性为 MCU 单包。</p><h3 id="part-03">显示成功与执行结果的差异</h3><p>失败被上层消费后没有前向重试，策略跳过回退。界面却出现回滚成功提示。应分别检查任务收尾、组件回退队列和实际运行版本。其他控制器在本轮只有版本查询线索，不能计为已刷写。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　制包与发布</h3><p>取同一发布对象的受控副本，比对清单、逐条目录与目标组合。</p><p class="accept"><b>判据</b>　归档内容和强制组件集合完全吻合，异常包在发布前被明确阻断。</p></article><article><h3>02　适配与升级服务</h3><p>分别固定文件和解析版本，交叉比较已知可用输入及本次输入，记录每项被接受或拒绝的理由。</p><p class="accept"><b>判据</b>　合法包得到完整候选并完成版本验收；缺失和不支持场景原因可区分。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">预约升级 ICC SoC MCU ZIP candidates requiredTypes MissingPackageException 缺包</p>
+<div class="chips"><a href="architecture-cases.html#soc-candidate">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-soc-candidate">第 15 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#case-soc-candidate">第 05 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="image-empty.html">两轮立即升级通过校验，却未构造出本机镜像列表</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md">确认、分段与迟到回调 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/tpm-issue-triage/SKILL.md">按最后交付物分责 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#soc-candidate">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

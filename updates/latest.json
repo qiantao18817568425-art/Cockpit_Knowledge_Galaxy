@@ -9,7 +9,7 @@
   "withinWeekEngineering": 3,
   "priorCutoffEngineering": 0,
   "confirmedClosed": 0,
-  "changedSkills": 10,
+  "changedSkills": 18,
   "skillsTotal": 21,
   "weeklyHtml": false,
   "latestRecord": "updates/latest.md",
@@ -23,7 +23,15 @@
     "cockpit-performance-jank-diagnosis",
     "cockpit-virtualization-tee-diagnosis",
     "cockpit-stability-crash-reset-diagnosis",
-    "tpm-report-5y-8d"
+    "tpm-report-5y-8d",
+    "cockpit-audio-path-diagnosis",
+    "avm-video-stream-diagnosis",
+    "cockpit-db-ke-forensics",
+    "automotive-ethernet-sgmii-diagnosis",
+    "log-storm-retention-diagnosis",
+    "usb-typec-storage-diagnosis",
+    "wireless-phone-connectivity-diagnosis",
+    "tpm-issue-triage"
   ],
   "cases": [
     {
@@ -200,17 +208,33 @@
     "12 月 25 日完成一次本地技能同步。本轮 GitHub 更新以该版本为基线。"
   ],
   "skillChanges": {
-    "smart-cockpit-log-diagnosis": "日志关键词、恢复动作分轮与脱敏报告复核",
-    "touch-input-chain-diagnosis": "控件置灰与点击提示",
-    "cross-domain-message-state-diagnosis": "状态值到控件刷新",
-    "android-yocto-power-sleep-analysis": "解锁时的电源裁决",
-    "black-flower-freeze-diagnosis": "背光状态、出光与双屏行时序",
-    "cockpit-boot-hmi-startup-diagnosis": "桌面与锁屏并行启动",
-    "cockpit-performance-jank-diagnosis": "启动分段与采集完整性",
-    "cockpit-virtualization-tee-diagnosis": "跨域启动时间校准",
-    "cockpit-stability-crash-reset-diagnosis": "重启与擦除结果的运行轮次",
-    "tpm-report-5y-8d": "报告覆盖与修复状态"
+    "smart-cockpit-log-diagnosis": "日志关键词、恢复动作分轮与脱敏报告复核、相似主诉的分流、复扫、修订与证据定位、从多域材料恢复业务拓扑",
+    "touch-input-chain-diagnosis": "控件置灰与点击提示、选窗、拒投和被冻结的可见窗口",
+    "cross-domain-message-state-diagnosis": "状态值到控件刷新、确认、分段与迟到回调、离线解码与总线边界",
+    "android-yocto-power-sleep-analysis": "解锁时的电源裁决、供电窗口与恢复竞争",
+    "black-flower-freeze-diagnosis": "背光状态、出光与双屏行时序、局部闪烁与画面交接",
+    "cockpit-boot-hmi-startup-diagnosis": "桌面与锁屏并行启动、用业务终点验收启动",
+    "cockpit-performance-jank-diagnosis": "启动分段与采集完整性、共享核和稀疏内存观测",
+    "cockpit-virtualization-tee-diagnosis": "跨域启动时间校准、虚拟块设备与恢复循环",
+    "cockpit-stability-crash-reset-diagnosis": "重启与擦除结果的运行轮次、从服务崩溃追到系统等待",
+    "tpm-report-5y-8d": "报告覆盖与修复状态、项目结论与分支验证",
+    "cockpit-audio-path-diagnosis": "区分授权、采集与通话回路",
+    "avm-video-stream-diagnosis": "首帧计时与有效吞吐",
+    "cockpit-db-ke-forensics": "区分故障簇与首发位置",
+    "automotive-ethernet-sgmii-diagnosis": "分离建链慢与物理断链",
+    "log-storm-retention-diagnosis": "检测窗、留存窗与分母",
+    "usb-typec-storage-diagnosis": "从可读文件到整包验收",
+    "wireless-phone-connectivity-diagnosis": "接入场景与下游故障",
+    "tpm-issue-triage": "按最后交付物分责"
   },
   "crossCheck": "按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。 11:17 版后单独增补 W6。四章带宽专题不计为故障。",
-  "reportCatalog": "https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/index.html"
+  "reportCatalog": "https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/index.html",
+  "historicalReportReview": {
+    "guideFiles": 36,
+    "unmatchedFiles": 9,
+    "publishedPages": 45,
+    "groups": 41,
+    "evidenceItems": 262,
+    "newIncidents": 0
+  }
 }

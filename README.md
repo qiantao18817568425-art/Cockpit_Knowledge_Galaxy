@@ -10,7 +10,7 @@
 
 [仪表有背光为何仍黑屏](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/mt8668-cluster-video.html) · [对照四个架构环节](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html#cluster-video)
 
-[按链路查阅 42 个案例与方法](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html)。54 条来源记录对应 52 个不同的内容指纹，同一内容的多种用途保留各自引用。可搜索“仪表上电黑屏”“解锁黑屏”“ICC升级”“Keyguard”等词进入对应链路，再从案例回到架构章节。案例保留来源指纹和验证边界，原始内部稿与日志留在本地，脱敏正文以报告库登记为准。
+[按链路查阅 51 个案例与方法](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/architecture-cases.html)。73 条来源记录对应 71 个不同的内容指纹，同一内容的多种用途保留各自引用。可搜索“仪表上电黑屏”“解锁黑屏”“ICC升级”“Keyguard”等词进入对应链路，再从案例回到架构章节。案例保留来源指纹和验证边界，原始内部稿与日志留在本地，脱敏正文以报告库登记为准。
 
 ## 在线阅读入口
 
@@ -102,4 +102,3 @@ node scripts/serve.mjs
 - [完整分析与HTML交付提示词](prompts/t12t-analysis-full.txt) · [可复制简版](prompts/t12t-analysis-quick.txt)。
 - [安全同步脚本](tools/sync_skills.py)：固定提交、清单/引用核验、备份及本地修改冲突保护；默认只核验，显式 --apply 才写本地。
 - [最新分发清单](release-manifest.json)。公开报告不含原始日志包、车辆或账号身份信息。
-

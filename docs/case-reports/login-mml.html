@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录切页后，图像处理错误回调发生非法读取 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#login-mml">← 报告分类</a><p>06 日志与稳定性</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#login-mml">架构导读</a><a href="login-mml-review.html">个人中心退出现场的两轮内核对照与重建证据</a><a href="view-init.html">个人中心反复闪退，如何追到控件构造阶段</a><a href="scp-integration.html">四起客体内核异常的共同等待点与 SCP 合入复盘</a><a href="carplay-mml.html">无线 CarPlay 接入后，显示任务异常如何演变为客体重启</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　login-mml</div>
+<h1>登录切页后，图像处理错误回调发生非法读取</h1><p class="lead">对应运行轮次中，显示任务等待超时，MML 完成检查读取了无效上下文。宿主在最后一次心跳后等待 45 秒，执行 Android 客体重建。页面切换与故障同窗，但缺少证明页面参数违规的证据。</p>
+<div class="limit"><strong>判断边界</strong>转储能确认失效时的对象内容，不能恢复该对象被写入或复用的完整历史。异常到心跳停顿缺心跳线程栈。尚无证据指向整车复位、物理 DDR 故障或某个特定写入者。</div>
+<p class="scope">个人中心登录 · 客体异常包</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>验证码页显示</li><li><b>02</b>图层缩放</li><li><b>03</b>CMDQ 等待超时</li><li><b>04</b>MML 错误回调</li><li><b>05</b>客体内核异常</li><li><b>06</b>宿主重建虚拟机</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>页面时间、Guest 内核时间和 Host 心跳监控分别排列。用同一任务与新 VM 代次对齐，避免以界面退出直接归责应用。</p><div class="chips"><a href="../index.html#chain:display-output">显示输出链</a><a href="../index.html#chain:runtime-boundaries">运行域与虚拟化边界</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>6 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 用户态与内核锚点</a><a href="#E02">E02 客体显示事务</a><a href="#E03">E03 首次致命现场</a><a href="#E04">E04 转储交叉检查</a><a href="#E05">E05 对象内容</a><a href="#E06">E06 宿主恢复</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 用户态与内核锚点</h3>
+<div class="term">原稿定位　原稿 E02–E04，用户态与内核锚点综合换算<br>查找　<code>Displayed、MML job</code></div><p>页面启动至显示记录为 257 毫秒。按本轮锚点换算，约 24 毫秒后出现缩放任务。</p><p class="edge">是局部时间关联，缺逐图层缓冲区归属。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 客体显示事务</h3>
+<div class="term">原稿定位　原稿 E04–E06 及显示任务时间线<br>查找　<code>CMDQ、任务与命令包标识</code></div><p>351.688491 秒提交任务，352.140654 秒首次等待超时，352.568026 秒相同等待点再次超时。</p><p class="edge">两个包标识不同，不能按一次打印重复去除。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 首次致命现场</h3>
+<div class="term">原稿定位　原稿 E06–E08，间隔由同一客体时钟相减<br>查找　<code>cmdq_pkt_user_err_cb、core_taskdone_check</code></div><p>352.568111 秒发生非法读，距第二次超时约 85 微秒。异常栈与上一轮内核记录吻合。</p><p class="edge">直接故障在错误回调中，仍要解释为何等待失败。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 转储交叉检查</h3>
+<div class="term">原稿定位　原稿 E07、E17 及指令与寄存器核算表，综合<br>查找　<code>SYS_MINI_RDUMP、读方向与对象字段</code></div><p>转储中的指令、对象保存的上下文字段、寄存器和读取目标计算结果一致。</p><p class="edge">支持坏指针读取，字段名须用同版符号确认。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 对象内容</h3>
+<div class="term">原稿定位　原稿 E17 与对象内容分组示意图<br>查找　<code>连续 256 字节按 32 位字分组</code></div><p>64 个字的高字节均相同，余下字节随位置变化，呈像素状规律。</p><p class="edge">只能描述分布，不能判定像素格式、来源窗口或覆盖机制。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E06"><h3><a href="#E06">E06</a> 宿主恢复</h3>
+<div class="term">原稿定位　原稿 E11、E12 及宿主恢复时间线，综合<br>查找　<code>VM WDT、RestartVm、StartVm</code></div><p>记录心跳超时及重建成功，之后出现低 uptime 的新客体。宿主其他服务仍有记录。</p><p class="edge">超时从最后一次保活算起，不能从第一次 Oops 起算。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">如何区分对象误用与缓冲区越界</h3><p>完整链路应把窗口、合成任务、命令包、缓冲区和映射代次关联起来。优先查超时取消与完成回调是否共享旧对象，同时核对缓冲区长度、步长、映射范围与同步栅栏。若对象在释放前已改变，转查写入路径。若释放后仍进入旧回调，继续查生命周期保护。</p><h3 id="part-02">为何要分开修复两条链</h3><p>即使补强了错误回调，硬件等待仍可能超时。分别验证事件是否产生且被正确接收，以及错误返回能否让资源有序退出。最后还要确认界面可操作和心跳持续，单次重建成功只覆盖恢复动作。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　显示与命令队列</h3><p>对照正常和故障切页，采集命令两端、等待事件、缓冲区映射及释放日志。</p><p class="accept"><b>判据</b>　每个提交都能定位完成或取消结果，失效对象不会进入回调。</p></article><article><h3>02　虚拟化与应用</h3><p>固定版本比较有无缩放、相同尺寸非登录页和重复进退页面。</p><p class="accept"><b>判据</b>　预期切页连续可交互，心跳不中断，故障恢复不留旧事务。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">VerifyCodeActivity Displayed MML CMDQ core_taskdone_check minidump WDT RestartVm</p>
+<div class="chips"><a href="architecture-cases.html#login-mml">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-login-mml">第 06 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/02.html#case-login-mml">第 02 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-login-mml">第 11 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="login-mml-review.html">个人中心退出现场的两轮内核对照与重建证据</a><a href="view-init.html">个人中心反复闪退，如何追到控件构造阶段</a><a href="scp-integration.html">四起客体内核异常的共同等待点与 SCP 合入复盘</a><a href="carplay-mml.html">无线 CarPlay 接入后，显示任务异常如何演变为客体重启</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md">相似主诉的分流 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-db-ke-forensics/SKILL.md">区分故障簇与首发位置 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。入口同为个人中心。应用主线程异常和客体内核异常按运行层级分开查阅。</p>
+<footer><a href="index.html#login-mml">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

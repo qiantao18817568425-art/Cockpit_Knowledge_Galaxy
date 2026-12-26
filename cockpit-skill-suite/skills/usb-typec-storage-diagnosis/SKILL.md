@@ -49,3 +49,9 @@ description: Use when automotive USB, Type-C, flash-drive, xHCI, enumeration, SC
 ## 本周补充判据
 
 涉及共享文件映射能力或升级后加密卷失败时，按需读取 [具体检查表](references/weekly-methods-2026-12-06.md)；案例参数不作为通用常量。
+
+## 从可读文件到整包验收
+
+U 盘枚举和文件可读只覆盖入口。逐层比较源版本准入、文件对象、共享目录映射、组件清单、安装返回、活动槽与重启后的目标版本。用同一材料在受控存储路径上交叉复测，保持包和版本组合一致。主系统已启动不能替代整包状态。
+
+对照阅读　[升级包校验通过，打开 ZIP 中央目录时映射失败](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/zip-map.html) · [不受支持的工程源版本进入 U 盘升级后，SoC 单独回退](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/remount-data.html) · [U 盘升级提示失败，SoC 已运行目标版本](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/usb-result.html)

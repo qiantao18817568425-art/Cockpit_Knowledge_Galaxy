@@ -42,3 +42,9 @@ description: Use when automotive logs flood, repeat, rotate too quickly, lose th
 ## 输出契约
 
 依次输出：结论与置信度、量化概览、fingerprint Top分布与代表样本、正常/异常首个分歧、producer/callee调用链、cause/aggravator/consequence、性能传播、留存审计、排除项、初步责任域、补充日志和最小实验。证据不足时写“待验证假设”。
+
+## 检测窗、留存窗与分母
+
+将触发器的滑窗计数与导出集合分开，生产者占比只在自己的集合内计算。扣除重复卷、校时跳变与采集中断后再算有效写入速度。按各独立配额计算可留时长，选择最短业务必需流进行滚动覆盖验证。
+
+对照阅读　[System API Dump 的两组计数，怎样查到 Camera 日志超量](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/journal-limit.html) · [3 GiB 日志预算能保存多久，按七个采集段复算](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/log-capacity-first.html) · [日志运行时长复核，如何把宿主覆盖与 Android 客体分开](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/log-capacity.html)

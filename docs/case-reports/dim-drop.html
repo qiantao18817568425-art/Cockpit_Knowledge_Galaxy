@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>车设被命中后，触摸为何仍被拒绝 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#dim-drop">← 报告分类</a><p>03 启动显示与输入</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#dim-drop">架构导读</a><a href="clean-freeze.html">屏幕清洁遮罩仍可见，长按为何无法退出</a><a href="model-entry.html">返回车设时背景暗闪与 3D 车模跳变</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　dim-drop</div>
+<h1>车设被命中后，触摸为何仍被拒绝</h1><p class="lead">车设窗口被选中后，显示级变暗层触发不可信遮挡策略，系统在投递前丢弃触摸。系统手势观察通道同期仍能接收事件。</p>
+<div class="limit"><strong>判断边界</strong>直接断点有连续日志支持。弹窗是前序线索，仍需查证谁申请、复用或未释放该图层。现场描述的负一屏响应缺少同步录像。</div>
+<p class="scope">车设触摸 · 输入与窗口策略</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>触屏输入</li><li><b>02</b>InputReader</li><li><b>03</b>InputDispatcher 选窗与遮挡判断</li><li><b>04</b>应用通道</li><li><b>05</b>页面回调</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>用同一按下事件串联目标窗、遮罩、发送通道和消费结果。另查系统手势观察通道，避免用某一通道的活跃推断另一通道已收到。</p><div class="chips"><a href="../index.html#chain:touch-input">触摸输入链</a><a href="../index.html#chain:hmi-runtime">HMI 窗口、焦点与多屏</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>6 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 故障前对照</a><a href="#E02">E02 提示出现至关闭</a><a href="#E03">E03 首个明确拒绝</a><a href="#E04">E04 两分钟复核</a><a href="#E05">E05 并行手势</a><a href="#E06">E06 检索反例</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 故障前对照</h3>
+<div class="term">原稿定位　原稿 E08，故障前通道对照<br>查找　<code>目标通道 publishMotionEvent</code></div><p>变暗层出现前有 13 条发送，含 1 次按下、11 次移动和 1 次抬起。</p><p class="edge">可划出正常投递片段，不能把完整两分钟均判为无输入。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 提示出现至关闭</h3>
+<div class="term">原稿定位　综合原稿 E03、E04、E09、E10、E16，提示与变暗层生命周期<br>查找　<code>车辆模式提示、弹窗通道和 Surface 销毁</code></div><p>模式提示出现时建立显示级变暗层。约 5 秒后弹窗通道及绘制面销毁，变暗层仍进入后续遮挡判断。</p><p class="edge">弹窗退场和共享图层的实际移除需分开核对。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 首个明确拒绝</h3>
+<div class="term">原稿定位　原稿 E01，首个拒绝及窗口属性<br>查找　<code>InputReader、TOUCHED、BLOCK_UNTRUSTED</code></div><p>同一按下事件进入主屏，目标命中车设。遮挡诊断列出 alpha 为 0.00、无输入通道的变暗层，随后明确记录丢弃。</p><p class="edge">被动影响遮挡判断的图层无需自己接收触摸。不能由透明度字段推翻实际拒绝结果。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 两分钟复核</h3>
+<div class="term">原稿定位　综合原稿事件时间线末段统计、E01 与 E06<br>查找　<code>按目标筛选后逐条检查随后 7 行</code></div><p>506,434 行主日志中，185 条车设命中记录均有相邻丢弃记录。首末拒绝相隔约 64 秒。</p><p class="edge">这是持续异常的判定记录数，不能换算成 185 起故障或 185 次点击。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 并行手势</h3>
+<div class="term">原稿定位　综合原稿 E02 与 E05，观察通道发送及接管<br>查找　<code>手势检测通道及 pilferPointers</code></div><p>首次拒绝时手势通道仍发送按下事件，后段出现系统消费者批量处理和接管。</p><p class="edge">可解释普通应用失效与系统手势活跃并存，不能据此锁定负一屏的启动方。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E06"><h3><a href="#E06">E06</a> 检索反例</h3>
+<div class="term">原稿定位　原稿 E14，投递函数检索范围与反例<br>查找　<code>deliverInputEvent</code></div><p>10 份主日志分卷检索均无该字符串，正常对照片段也没有。</p><p class="edge">应按事件时间、序号和通道核对发送、消费与完成，不能把缺少函数名当作全局未分发。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">如何区分失效层级</h3><p>先按同一手势确认输入设备、屏幕和目标窗，再查遮挡理由、目标发送及应用消费。若拒绝记录匹配，首轮从窗口和输入策略入手。只有看到应用确实收到事件，才进一步核查控件响应。</p><h3 id="part-02">变暗层可能被复用</h3><p>补取弹窗创建前至关闭后的图层与输入窗口轨迹，关联窗口令牌、图层父子关系、当前请求者和最后一次事务。核对关闭、超时、快速重入和第二个弹窗接管四条路径。不能通过全局放开遮挡防护来掩盖异常。</p><h3 id="part-03">区分长期在场的悬浮窗与新增的遮挡</h3><p>在提示出现前，手机互联悬浮窗已存在，车设通道仍有正常投递。提示与控制中心退出后，输入窗仍按悬浮窗、变暗层、车设排列。原稿 E08、E12 与 E15 至 E17 支持优先核对共享层的请求者和退出事务。最后一次看到该顺序，只能说明相关窗口仍在，不能延长已证实的拒绝时段或认定悬浮窗单独致因。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　窗口与输入框架</h3><p>同坐标对照正常退出、超时退出和共享遮罩仍在三组轨迹</p><p class="accept"><b>判据</b>　合法可交互窗口收到按下到抬起的完整序列，真实不可信遮挡仍按策略拒绝。</p></article><article><h3>02　提示业务与车设</h3><p>对齐提示状态、请求释放和目标应用回调并录屏</p><p class="accept"><b>判据</b>　退出后无残留错误遮挡，车设操作与系统手势均符合预期。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">TOUCHED Dim Layer BLOCK_UNTRUSTED Dropping untrusted touch publishMotionEvent Gesture Monitor pilferPointers</p>
+<div class="chips"><a href="architecture-cases.html#dim-drop">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-dim-drop">第 06 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-dim-drop">第 11 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="clean-freeze.html">屏幕清洁遮罩仍可见，长按为何无法退出</a><a href="model-entry.html">返回车设时背景暗闪与 3D 车模跳变</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/touch-input-chain-diagnosis/SKILL.md">选窗、拒投和被冻结的可见窗口 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#dim-drop">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

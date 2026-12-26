@@ -73,3 +73,9 @@ description: Use when cockpit software crashes, hangs, restarts, rebuilds an And
 ## 重启请求与数据清除分轮
 
 用 MasterClear、rebootWipeUserData 和 --wipe_data 定位清除请求与参数，分开记录 setup-bcb、请求进入 Recovery、恢复环境实际执行及重启后数据状态。历史 Data wipe complete 必须核对对应启动轮次。用同版动作定义、调用身份与隔离模拟接收端核验普通重启不会请求清除，不在真实用户数据上试擦。
+
+## 从服务崩溃追到系统等待
+
+应用创建阶段沿最内层异常核对首次赋值与读取。服务反复崩溃时另查系统在同步回调中持有哪些锁，按事务定位 Watchdog 前最后一次进展。用接口匹配版本、关闭外部观察者的对照和恢复后重新订阅分别验证，不能把崩溃次数换算为复位次数。
+
+对照阅读　[Android 无法进入桌面，恢复标记与四次客体重启](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/recovery-loop.html) · [个人中心反复闪退，如何追到控件构造阶段](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/view-init.html) · [SOA 服务连续崩溃为何扩大到两次 Framework 重建](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/service-watchdog.html) · [四起客体内核异常的共同等待点与 SCP 合入复盘](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/scp-integration.html)

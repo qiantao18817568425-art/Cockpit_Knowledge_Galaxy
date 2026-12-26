@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日志运行时长复核，如何把宿主覆盖与 Android 客体分开 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#log-capacity">← 报告分类</a><p>06 日志与稳定性</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#data">05　数据与对照</a><a href="#verify">06　验证与协查</a><a href="#links">07　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#log-capacity">架构导读</a><a href="log-capacity-first.html">3 GiB 日志预算能保存多久，按七个采集段复算</a><a href="log-interop.html">MT8668 与 MT8678 日志归档对照，哪些材料可以合并</a><a href="rtc-correction.html">从 25 类日志建立可追溯的分域时间轴</a></nav></aside>
+<main><header id="brief"><div class="kicker">方法　/　脱敏公开版　/　log-capacity</div>
+<h1>日志运行时长复核，如何把宿主覆盖与 Android 客体分开</h1><p class="lead">同一素材复扫得到 12,186,872 行 Android 可解析记录。关键修正是分开旧轮转的观测跨度、宿主启动后累计运行时间和客体实际生命周期。复扫后两档最短留存判断仍未改变。</p>
+<div class="limit"><strong>判断边界</strong>与先前容量报告共用一批素材，不是一次新故障或独立负载测试。部分 TBox 归档格式不受支持，二进制和忽略附件未全部解释。校准后的墙钟为估值，不能把采集目录切换直接解释为设备复位。</div>
+<p class="scope">日志留存估算 · 运行时间校准复核</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>来源状态复核</li><li><b>02</b>识别宿主运行段</li><li><b>03</b>校时前后分别锚定</li><li><b>04</b>客体生命周期配对</li><li><b>05</b>核对留存估算</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>先分离墙钟跳变、运行时长和采集空窗，再按有效时长重算写入速率与覆盖期。需实测滚动淘汰验证。</p><div class="chips"><a href="../index.html#chain:log-retention">日志产生、留存与风暴</a><a href="../index.html#chain:cross-domain-time">跨域时间与日志对齐</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>7 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 两版扫描对照</a><a href="#E02">E02 行数核对</a><a href="#E03">E03 有效内容窗</a><a href="#E04">E04 分级结果</a><a href="#E05">E05 宿主旧轮转</a><a href="#E06">E06 宿主新轮与客体</a><a href="#E07">E07 容量复核</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 两版扫描对照</h3>
+<div class="term">原稿定位　原稿扫描覆盖、来源异常索引及早期版覆盖表，综合<br>查找　<code>物理文件、扫描状态、AEE 附件</code></div><p>仍为 665 个文件、约 1.32 GiB。本次已扫描 545 项，按规则忽略异常附件 72 项，异常索引列 43 项。</p><p class="edge">忽略和分类口径变化，应先逐来源对照再解释总量。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 行数核对</h3>
+<div class="term">原稿定位　两版原稿扫描概况与等级统计对照，差值由两版相减<br>查找　<code>Android 可解析行数</code></div><p>早期 12,362,544 行，本轮 12,186,872 行，差 175,672 行。进程标识解析率分别为 14.2% 和 13.8%。</p><p class="edge">不能把分析口径差值当作采集丢失。未归属的进程保留未知。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 有效内容窗</h3>
+<div class="term">原稿定位　原稿日志等级与打印速度段，全部记录行及分母说明<br>查找　<code>按会话首末跨度求和，排除开机占位时间</code></div><p>本轮分母 144,488.505 秒，约 40.1 小时。共 2,585,973,962 字符，平均约 84.3 行和 17,897 字符每秒。</p><p class="edge">分母用于该口径的平均输出，不代表整车连续运行 40.1 小时。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 分级结果</h3>
+<div class="term">原稿定位　原稿各档位打印速度表第 2、3 条<br>查找　<code>D/V 与 I/W/E/F/A</code></div><p>两组分别有 10,222,620 和 1,964,252 行，约 70.8 和 13.6 行每秒。</p><p class="edge">分组显示值经四舍五入，总速率用原始分子重新计算。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 宿主旧轮转</h3>
+<div class="term">原稿定位　原稿样本时间复核表第 1 条<br>查找　<code>同轮 uptime 首末差</code></div><p>从 12,640.549256 秒到 16,213.854324 秒，实际观察约 59 分 33.305 秒。末条 uptime 已达 4 小时 30 分 13.854 秒。</p><p class="edge">末条累计运行时间不可作为文件覆盖时长，实际启动墙钟待核。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E06"><h3><a href="#E06">E06</a> 宿主新轮与客体</h3>
+<div class="term">原稿定位　原稿样本时间复核表第 2–4 条，综合<br>查找　<code>早期启动锚点、内核校时、同一虚拟机生命周期</code></div><p>新宿主段可证实连续运行至少 59 分 36.050 秒。其中一轮客体在宿主记录中的生命周期约 4 分 7.736 秒。</p><p class="edge">两者状态变化分开判断，同一数字标识仍需按创建和结束事件分代。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E07"><h3><a href="#E07">E07</a> 容量复核</h3>
+<div class="term">原稿定位　原稿最短留存表及压缩历史说明，跨版复核<br>查找　<code>相同配额与压缩历史</code></div><p>采用 3 GiB 及 265 条压缩记录，Debug 最短约 16 小时 25 分，Info 最短约 28 小时 49 分。</p><p class="edge">与早期报告的瓶颈段一致，仍是外推。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">如何跨越校时点</h3><p>保留原始打印顺序，在每次改时前后分别选取墙钟和单调时间配对。估计目标墙钟时，在该段锚点墙钟上加目标 uptime 与锚点 uptime 的差。跨段比较持续时长优先使用同一运行周期的单调时间。</p><h3 id="part-02">四组启动怎样复核</h3><p>把客体原生启动、RTC 校准与宿主创建记录逐轮配对，保留来源原时钟和转换值。创建新采集目录、出现高打印量或文件名时间回跳都只是复核入口。判定客体单独重启还需宿主连续、旧实例结束和新实例启动。</p><h3 id="part-03">复核的保留项</h3><p>扫描器对异常目录的过滤、进程归属和缺时间片处理会影响统计。用同一来源清单重跑，另列跳时、缺端点和轮转重叠，避免拿不一致的分母比较优化效果。</p></section>
+<section id="data"><h2>数据与对照</h2><nav class="chips"><a href="#set-01">解析器处理结果</a><a href="#set-02">标注记录分布</a></nav><section id="set-01"><h3>解析器处理结果</h3><p>以本版清单的条目为分母，失败及二进制项不能用零行代替。数据来自同批材料的不同口径，跨版不累加。</p>
+  <div class="scroll" role="region" aria-label="解析器处理结果" tabindex="0"><table><thead><tr><th scope="col">内容类别</th><th scope="col">已扫描</th><th scope="col">未解析</th><th scope="col">二进制</th><th scope="col">空</th></tr></thead>
+  <tbody><tr><td>AeeHistory</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Anr</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Binary</td><td>0</td><td>0</td><td>19</td><td>0</td></tr><tr><td>DropBox</td><td>211</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Empty</td><td>0</td><td>0</td><td>0</td><td>5</td></tr><tr><td>GenericText</td><td>211</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Kernel</td><td>21</td><td>0</td><td>0</td><td>0</td></tr><tr><td>ThreadtimeEvents</td><td>11</td><td>0</td><td>0</td><td>0</td></tr><tr><td>ThreadtimeMain</td><td>69</td><td>0</td><td>0</td><td>0</td></tr><tr><td>ThreadtimeOther</td><td>8</td><td>0</td><td>0</td><td>0</td></tr><tr><td>ThreadtimeRadio</td><td>10</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Unknown</td><td>0</td><td>24</td><td>0</td><td>0</td></tr></tbody></table></div></section><section id="set-02"><h3>标注记录分布</h3><p>分表记录可重叠。以下是原稿分类行的统计，不是复位次数。</p>
+  <div class="scroll" role="region" aria-label="标注记录分布" tabindex="0"><table><thead><tr><th scope="col">运行域</th><th scope="col">原判断级别</th><th scope="col">记录行</th></tr></thead>
+  <tbody><tr><td>Android</td><td>时间/证据待验证</td><td>55</td></tr><tr><td>虚拟机监控（实例甲）</td><td>时间/证据待验证</td><td>31</td></tr><tr><td>Android（实例甲）</td><td>时间/证据待验证</td><td>10</td></tr><tr><td>Yocto</td><td>时间/证据待验证</td><td>1</td></tr><tr><td>Android 历史转储</td><td>时间/证据待验证</td><td>130</td></tr></tbody></table></div></section></section>
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　日志平台</h3><p>锁定同批文件，逐来源核对两版解析计数、滤除原因以及时间窗。</p><p class="accept"><b>判据</b>　总数能够按分组重算，差异保留逐项解释或未决原因。</p></article><article><h3>02　虚拟化与测试</h3><p>同时记录宿主 uptime、客体启动标记、校时前后锚点与实例更替。</p><p class="accept"><b>判据</b>　同一启动只计一次，留存、采集跨度及实例生命周期分别可复核。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">uptime RTC VMID boot APLog 时钟跳变 生命周期 运行时长 Debug Info</p>
+<div class="chips"><a href="architecture-cases.html#log-capacity">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#case-log-capacity">第 20 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-log-capacity">第 15 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="log-capacity-first.html">3 GiB 日志预算能保存多久，按七个采集段复算</a><a href="log-interop.html">MT8668 与 MT8678 日志归档对照，哪些材料可以合并</a><a href="rtc-correction.html">从 25 类日志建立可追溯的分域时间轴</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md">复扫、修订与证据定位 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/log-storm-retention-diagnosis/SKILL.md">检测窗、留存窗与分母 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。统计版本先后不对应两次采集。运行时间分母以校准复核版为准。</p>
+<footer><a href="index.html#log-capacity">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

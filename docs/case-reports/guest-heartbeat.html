@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>串口看见客体心跳，启动画面为何仍待查 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#guest-heartbeat">← 报告分类</a><p>03 启动显示与输入</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#guest-heartbeat">架构导读</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　guest-heartbeat</div>
+<h1>串口看见客体心跳，启动画面为何仍待查</h1><p class="lead">串口确认 Android 客体越过验签并进入用户态，宿主持续收到心跳。启动视频服务两次失败是显示交接的优先调查项。</p>
+<div class="limit"><strong>判断边界</strong>串口只覆盖约 68.104 秒，后段客体输出转入虚拟日志。完整开机、最终画面、报错因果及其后是否恢复尚未确认。</div>
+<p class="scope">串口取证 · 客体启动与画面交接</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>镜像校验</li><li><b>02</b>客体内核与 init</li><li><b>03</b>虚拟设备与日志接管</li><li><b>04</b>系统服务</li><li><b>05</b>启动画面交接</li><li><b>06</b>实屏</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>在同一上电序列内分开验证引导、客体存活、宿主占屏和屏端输出。相邻报错需通过同一显示对象关联。</p><div class="chips"><a href="../index.html#chain:runtime-boundaries">运行域与虚拟化边界</a><a href="../index.html#chain:display-output">显示输出链</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>6 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 串口 5211–5266 行</a><a href="#E02">E02 5442–5667 行</a><a href="#E03">E03 6231–6237 行及后段</a><a href="#E04">E04 6056–6057、6264、6518–6525 行</a><a href="#E05">E05 显示分支</a><a href="#E06">E06 约 6.684 至 50.865 秒</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 串口 5211–5266 行</h3>
+<div class="term">原稿定位　原稿 L01，启动阶段与验签证据<br>查找　<code>avb_ret、boot state、内核跳转</code></div><p>A 槽校验返回 0，启动状态为 green，约 16.027 秒转入 64 位内核。</p><p class="edge">该轮已有校验和移交，不支持镜像未通过验签的解释。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 5442–5667 行</h3>
+<div class="term">原稿定位　原稿 L01，内核移交与早期初始化<br>查找　<code>init first stage、VirtIO</code></div><p>约 17.711 秒进入首阶段，约 19.026 秒启用虚拟日志。</p><p class="edge">有模块验证告警后继续加载，不能单凭告警判定启动中断。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 6231–6237 行及后段</h3>
+<div class="term">原稿定位　综合原稿 L01，控制台与宿主心跳两段<br>查找　<code>console、VM WDT kick</code></div><p>约 23.089 秒可见客体控制台和对时，48.383、63.383 秒宿主收到心跳并续计时。</p><p class="edge">支持客体仍在推进，缺少完整 SystemServer、合成就绪和开机完成标志。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 6056–6057、6264、6518–6525 行</h3>
+<div class="term">原稿定位　原稿 L02，启动视频两次服务失败<br>查找　<code>Boot Video、vsock server</code></div><p>服务有两次启动及失败记录，第二次报错被交织输出切开。</p><p class="edge">必须回看相邻行，退出原因尚缺宿主服务日志。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 显示分支</h3>
+<div class="term">原稿定位　综合原稿 L02，显示链时序与面板探测<br>查找　<code>VP、Rx layer、DTG、panel_name、I²C ACK</code></div><p>约 25.63 秒一条链路时序成功。另有 4 条面板名空值及另一端口应答异常。</p><p class="edge">先按物理端口和屏号映射，不能把一条链的成功或告警外推到另一条。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E06"><h3><a href="#E06">E06</a> 约 6.684 至 50.865 秒</h3>
+<div class="term">原稿定位　原稿总线超时统计卡与证据分层的总线项<br>查找　<code>INFRA lastbus timeout</code></div><p>共 75 条记录，覆盖多个启动阶段。</p><p class="edge">缺少对应版本解码依据，暂列平台伴随项。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">从串口转到同轮日志</h3><p>分别建立宿主、虚拟化层和 Android 的时间线。保留原始启动秒数，用相同启动标记校准。串口中能看到包管理痕迹，仍需在客体系统日志检查开机广播、首个可见窗口和界面交互。</p><h3 id="part-02">把画面交接拆成两段</h3><p>先确认启动视频服务何时监听、连接谁、为何退出，再查客体首帧、宿主接收、输出扫描和实屏内容。服务提前退出可能只影响开机视频，需用正常启动作对照。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　宿主与虚拟化</h3><p>比对两次服务启动的退出状态、连接双方和同轮心跳</p><p class="accept"><b>判据</b>　明确首次失败所在阶段及恢复路径，区分服务失败与客体重启。</p></article><article><h3>02　Android 与显示</h3><p>同步采集完成标志、首帧、屏参读取、目标端口状态和录像</p><p class="accept"><b>判据</b>　从启动画面到可操作界面连续可见，若中断可定位最后成功的一帧。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">AVB green init first stage VirtIO vmlog VM WDT Boot Video vsock panel_name lastbus timeout</p>
+<div class="chips"><a href="architecture-cases.html#guest-heartbeat">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/02.html#case-guest-heartbeat">第 02 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-guest-heartbeat">第 11 章 ↗</a></div>
+
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-boot-hmi-startup-diagnosis/SKILL.md">用业务终点验收启动 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#guest-heartbeat">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

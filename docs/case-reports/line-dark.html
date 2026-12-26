@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>产线中控黑屏的分层取证指南 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#line-dark">← 报告分类</a><p>03 启动显示与输入</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#line-dark">架构导读</a><a href="reboot-backlight.html">组合键重启后仪表恢复，中控亮度到了却没有下发</a></nav></aside>
+<main><header id="brief"><div class="kicker">方法　/　脱敏公开版　/　line-dark</div>
+<h1>产线中控黑屏的分层取证指南</h1><p class="lead">导出时的显示状态、黑屏发生前后的过程和重启归属，需要三组不同的证据。先确认采集覆盖，再决定是否转入车辆侧调查。</p>
+<div class="limit"><strong>判断边界</strong>原材料是日志目录说明，未提供可关联的现场时间、实际车型版本、启动标识和逐帧日志。以下为取证方法，不能据此认定故障或责任。</div>
+<p class="scope">产线中控黑屏 · 分层取证方法</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>现场屏号与时刻</li><li><b>02</b>显示快照</li><li><b>03</b>同轮连续日志</li><li><b>04</b>重启层级</li><li><b>05</b>车辆状态和背光联动</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>先固定实际屏幕、操作时段、是否出光和是否跨越重启，再选择连续记录、现场快照与异常包。采集后状态不能代表故障瞬间。</p><div class="chips"><a href="../index.html#chain:display-output">显示输出链</a><a href="../index.html#chain:evidence-ledger">材料盘点、时间线与证据账本</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>5 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 导出现场</a><a href="#E02">E02 显示状态</a><a href="#E03">E03 故障窗口</a><a href="#E04">E04 重启条件分支</a><a href="#E05">E05 车辆联动</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 导出现场</h3>
+<div class="term">原稿定位　原稿 E01，应用与窗口两项<br>查找　<code>Activity 与 Window 快照</code></div><p>按中控屏号比对任务栈、前台页面、焦点、窗口可见区域及上层遮挡。</p><p class="edge">焦点和最终图像可能分属不同图层，需补实屏。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 显示状态</h3>
+<div class="term">原稿定位　原稿 E01，显示、合成与死亡进程三项<br>查找　<code>Display 与 SurfaceFlinger 快照</code></div><p>同时核对显示模式、电源目标、亮度、图层、缓冲和合成状态。目录说明中死亡进程记录为空。</p><p class="edge">空文件先核采集能力，恢复后正常快照不能倒推故障期间。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 故障窗口</h3>
+<div class="term">原稿定位　原稿 E02，系统与驱动分卷<br>查找　<code>APLog、kernel_log、bsp_log、启动分片</code></div><p>从文件清单和轮转历史确定主日志、内核、驱动及系统事件是否跨越故障前后。</p><p class="edge">部分会话保留上轮启动内容，应按启动标识分组。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 重启条件分支</h3>
+<div class="term">原稿定位　原稿 E03，异常包与虚拟化旁证<br>查找　<code>ZZ_INTERNAL、Hypervisor、客体内核与 reboot-reason</code></div><p>先读异常类型、时间及故障函数，再将宿主、Android 与其他客体的重启记录按代次对齐。</p><p class="edge">异常包可能早于本次黑屏，二进制需匹配版本解析。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 车辆联动</h3>
+<div class="term">原稿定位　原稿 E04，车辆信号与座舱服务<br>查找　<code>Vehicle HAL、CAN 服务与业务收发</code></div><p>核对车辆状态有效性、背光请求、仲裁结果和实际使能。仅有同一事件线索时再引入 TBox。</p><p class="edge">不能仅按目录归属指定责任域。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">现场仍黑时</h3><p>记录物理屏、背光与内容是否分别存在、其他屏是否同时异常、可听反馈和操作顺序。保留同次截图与外拍，先固定证据再按现场流程恢复。</p><h3 id="part-02">现场已恢复时</h3><p>从最后一次正常可见到首次恢复划定窗口。沿界面绘制、缓冲提交、合成、输出和出光逐层对齐，标明最后成功点与未覆盖层。若时间基准跳变，先按启动周期和共同事件建立映射。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　产线与系统测试</h3><p>提供版本、屏号、复现步骤、故障前后录像和导出时间</p><p class="accept"><b>判据</b>　可区分快照、历史和本次故障时段，轮转缺口已列明。</p></article><article><h3>02　显示与平台</h3><p>同轮比对界面提交、扫描、背光及异常记录</p><p class="accept"><b>判据</b>　每项判断均能落到目标屏和同一代次，恢复前后可复测。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">dumpsys Activity Window Display SurfaceFlinger APLog kernel_log bsp_log ZZ_INTERNAL reboot-reason Vehicle HAL</p>
+<div class="chips"><a href="architecture-cases.html#line-dark">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#case-line-dark">第 11 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-line-dark">第 15 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="reboot-backlight.html">组合键重启后仪表恢复，中控亮度到了却没有下发</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/black-flower-freeze-diagnosis/SKILL.md">局部闪烁与画面交接 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#line-dark">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

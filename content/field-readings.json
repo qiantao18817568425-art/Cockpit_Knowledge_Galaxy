@@ -56,6 +56,10 @@
       {
         "title": "语音唤醒检查",
         "sourceSha256": "7EF445BFD142CD0060AFCFAF299C4E9AB76C6F2A57CC6924601E2521A2781A7D"
+      },
+      {
+        "title": "语音口令无法唤醒，如何区分隐私门控与采集异常",
+        "sourceSha256": "ED0C24284CD98BAFC2662590022311CC2C8429B37454C0052DFFA33F7A390A31"
       }
     ],
     "questions": [
@@ -67,7 +71,8 @@
         "node": "chain:android-app-framework",
         "question": "业务隐私开关与系统权限分别由谁读取？"
       }
-    ]
+    ],
+    "publicReport": "voice-consent.html"
   },
   {
     "id": "call-mic",
@@ -85,6 +90,10 @@
       {
         "title": "通话无声复核",
         "sourceSha256": "2D97F2A4520CB9BE7D0CB86E247F8721905E67762D26B6043E311D0F541D7AB1"
+      },
+      {
+        "title": "蓝牙和 CarPlay 电话双向无声，媒体播放正常",
+        "sourceSha256": "5829D2F8C9F7D8836288DF0F9A09198434D023B0167F872E57B1A441DCADA45A"
       }
     ],
     "questions": [
@@ -96,7 +105,8 @@
         "node": "chain:audio-paths",
         "question": "线程正常运行时，哪里可以量到第一段有效语音？"
       }
-    ]
+    ],
+    "publicReport": "call-mic.html"
   },
   {
     "id": "hmi-link",
@@ -115,6 +125,10 @@
       {
         "title": "跨域建链耗时",
         "sourceSha256": "D5E6EAD9241C250C06973C64E74B1E5CDF4E3DF54448AC2CBB76A0A4733A60C1"
+      },
+      {
+        "title": "车设电源状态迟到，等待主要发生在虚拟网口配址前",
+        "sourceSha256": "91FA0BEFBEC9979E161C4228243683BDBA8EF6E2EF17126DEF60026569C76115"
       }
     ],
     "questions": [
@@ -126,7 +140,8 @@
         "node": "chain:cross-domain-transport",
         "question": "已订阅的服务从何时开始能跨域传值？"
       }
-    ]
+    ],
+    "publicReport": "hmi-link.html"
   },
   {
     "id": "settings-grey",
@@ -184,7 +199,8 @@
         "node": "chain:hmi-runtime",
         "question": "谁在页面切换时保留了遮罩及其输入属性？"
       }
-    ]
+    ],
+    "publicReport": "dim-drop.html"
   },
   {
     "id": "clean-freeze",
@@ -202,6 +218,10 @@
       {
         "title": "屏幕清洁长按",
         "sourceSha256": "A20B88BDB15C39303568BA2A73776EE9F69427A3029B527822D2C884014CAA3D"
+      },
+      {
+        "title": "屏幕清洁遮罩仍可见，长按为何无法退出",
+        "sourceSha256": "D1ECC8DE429B602959E7B1C71DB54142A0994115F49978537E4E3556C113E33A"
       }
     ],
     "questions": [
@@ -213,7 +233,8 @@
         "node": "chain:android-app-framework",
         "question": "冻结决策是否计入了可交互窗口？"
       }
-    ]
+    ],
+    "publicReport": "clean-freeze.html"
   },
   {
     "id": "unlock-dark",
@@ -316,7 +337,8 @@
         "node": "chain:mcu-soc-control",
         "question": "从哪条上游模式通知开始，两块屏的命令不同？"
       }
-    ]
+    ],
+    "publicReport": "reboot-backlight.html"
   },
   {
     "id": "line-dark",
@@ -349,7 +371,8 @@
         "node": "chain:evidence-ledger",
         "question": "快照与连续采集各覆盖哪个时段？"
       }
-    ]
+    ],
+    "publicReport": "line-dark.html"
   },
   {
     "id": "avm-bypass",
@@ -367,6 +390,10 @@
       {
         "title": "环视接口说明",
         "sourceSha256": "E0937F8B7A1B0A1CD517FDC6293372AD5CDC81AB01889433BA141F4E5DE120E0"
+      },
+      {
+        "title": "环视旁路与前视网络流的接口和带宽核算",
+        "sourceSha256": "2FF9B60D76046CEBCD5DB63CD96E1DF7768D39D244425D9390C30CAA7C6F6871"
       }
     ],
     "questions": [
@@ -378,7 +405,8 @@
         "node": "chain:hal-driver-boundary",
         "question": "接收端如何把 VC 编号映射到各自缓冲区？"
       }
-    ]
+    ],
+    "publicReport": "avm-bypass.html"
   },
   {
     "id": "boot-window",
@@ -484,7 +512,8 @@
         "node": "chain:boot-lifecycle",
         "question": "21 秒需求的起点与终点分别在哪里测？"
       }
-    ]
+    ],
+    "publicReport": "host-21s.html"
   },
   {
     "id": "guest-heartbeat",
@@ -502,6 +531,10 @@
       {
         "title": "串口启动排查",
         "sourceSha256": "9FD36B3BE1C1E0C6CDA119E636ACD11F9B7C9E79AE90AEE66028F49B4425404A"
+      },
+      {
+        "title": "串口看见客体心跳，启动画面为何仍待查",
+        "sourceSha256": "22E2E401AF1BDFFD50F017765420EA2F901864AEC9987CD5CD821C59463C9D54"
       }
     ],
     "questions": [
@@ -513,7 +546,8 @@
         "node": "chain:display-output",
         "question": "上一帧与首个业务帧之间在哪一侧中断？"
       }
-    ]
+    ],
+    "publicReport": "guest-heartbeat.html"
   },
   {
     "id": "recovery-loop",
@@ -542,7 +576,8 @@
         "node": "chain:stability",
         "question": "请求次数、客体运行实例与宿主重启怎样对应？"
       }
-    ]
+    ],
+    "publicReport": "recovery-loop.html"
   },
   {
     "id": "cpu-budget",
@@ -571,7 +606,8 @@
         "node": "chain:performance-diagnosis",
         "question": "如何避免重复累计同一份虚拟机汇总？"
       }
-    ]
+    ],
+    "publicReport": "cpu-budget.html"
   },
   {
     "id": "rss-window",
@@ -600,7 +636,8 @@
         "node": "chain:performance-diagnosis",
         "question": "进程重建或采样间隔突变时，趋势线应在哪里断开？"
       }
-    ]
+    ],
+    "publicReport": "rss-window.html"
   },
   {
     "id": "pressure",
@@ -716,7 +753,8 @@
         "node": "chain:boot-lifecycle",
         "question": "哪轮重启消耗了剩余尝试次数？"
       }
-    ]
+    ],
+    "publicReport": "slot-success.html"
   },
   {
     "id": "remount-data",
@@ -745,7 +783,8 @@
         "node": "chain:tee-security",
         "question": "如何把解封错误对齐到挂载失败？"
       }
-    ]
+    ],
+    "publicReport": "remount-data.html"
   },
   {
     "id": "zip-map",
@@ -774,7 +813,8 @@
         "node": "chain:ota-lifecycle",
         "question": "验签后还有哪些准备步骤需要单独验收？"
       }
-    ]
+    ],
+    "publicReport": "zip-map.html"
   },
   {
     "id": "image-empty",
@@ -803,7 +843,8 @@
         "node": "chain:ota-lifecycle",
         "question": "准备返回成功后，什么动作才表示写入开始？"
       }
-    ]
+    ],
+    "publicReport": "image-empty.html"
   },
   {
     "id": "zip-index",
@@ -832,7 +873,8 @@
         "node": "chain:ota-lifecycle",
         "question": "如何逐个验收同一策略中的多台控制器？"
       }
-    ]
+    ],
+    "publicReport": "zip-index.html"
   },
   {
     "id": "soc-candidate",
@@ -861,7 +903,8 @@
         "node": "chain:soa-service-contract",
         "question": "云端包描述和消费端要求是否一致？"
       }
-    ]
+    ],
+    "publicReport": "soc-candidate.html"
   },
   {
     "id": "cwc-block",
@@ -894,7 +937,8 @@
         "node": "chain:ota-lifecycle",
         "question": "失败收尾是否有版本读回和恢复验收？"
       }
-    ]
+    ],
+    "publicReport": "cwc-block.html"
   },
   {
     "id": "routine-result",
@@ -923,7 +967,8 @@
         "node": "chain:soa-service-contract",
         "question": "哪项返回表示受理，哪项表示最终完成？"
       }
-    ]
+    ],
+    "publicReport": "routine-result.html"
   },
   {
     "id": "view-init",
@@ -951,7 +996,8 @@
         "node": "chain:stability",
         "question": "重新拉起进程为何仍会触发相同缺陷？"
       }
-    ]
+    ],
+    "publicReport": "view-init.html"
   },
   {
     "id": "login-mml",
@@ -985,6 +1031,13 @@
         "node": "chain:runtime-boundaries",
         "question": "由宿主重启客体时，如何辨认恢复范围？"
       }
+    ],
+    "publicReport": "login-mml.html",
+    "additionalReports": [
+      {
+        "file": "login-mml-review.html",
+        "title": "个人中心退出现场的两轮内核对照与重建证据"
+      }
     ]
   },
   {
@@ -1014,7 +1067,8 @@
         "node": "chain:db-ke-forensics",
         "question": "怎样区分最初的非法回调与后续异常栈耗尽？"
       }
-    ]
+    ],
+    "publicReport": "carplay-mml.html"
   },
   {
     "id": "host-timer",
@@ -1043,7 +1097,8 @@
         "node": "chain:device-abstraction",
         "question": "监控对象跨恢复阶段的寿命怎样验证？"
       }
-    ]
+    ],
+    "publicReport": "host-timer.html"
   },
   {
     "id": "watchdog",
@@ -1061,6 +1116,10 @@
       {
         "title": "硬件看门狗异常",
         "sourceSha256": "0B1DE15FEA812F79E58B1A2BCF3290409E1080011EA6BD04EB72192215C369A0"
+      },
+      {
+        "title": "MT8668 看门狗复位，CPU0 的喂狗缺口从何而来",
+        "sourceSha256": "FE090E1A1F92C5753011B7247301E1100AC53855E5F2025888ECB03D18A00525"
       }
     ],
     "questions": [
@@ -1072,7 +1131,8 @@
         "node": "chain:stability",
         "question": "怎样从缺失的掩码位定位未喂狗的核？"
       }
-    ]
+    ],
+    "publicReport": "watchdog.html"
   },
   {
     "id": "modem-ee",
@@ -1101,7 +1161,8 @@
         "node": "chain:evidence-ledger",
         "question": "怎样从轮次计数回到可证实的独立触发？"
       }
-    ]
+    ],
+    "publicReport": "modem-ee.html"
   },
   {
     "id": "reset-request",
@@ -1153,6 +1214,10 @@
       {
         "title": "系统告警转储",
         "sourceSha256": "CB520DB01F47CE02C22D43E18968D566782864EE026A0E13105335D36F3A0802"
+      },
+      {
+        "title": "System API Dump 的两组计数，怎样查到 Camera 日志超量",
+        "sourceSha256": "F77DBD69EF75AA3115797C50A80D24990891CBC4071E19E3DC87B53F1E38A86F"
       }
     ],
     "questions": [
@@ -1164,7 +1229,8 @@
         "node": "chain:stability",
         "question": "怎样从调用入口识别主动告警？"
       }
-    ]
+    ],
+    "publicReport": "journal-limit.html"
   },
   {
     "id": "rtc-correction",
@@ -1186,6 +1252,14 @@
       {
         "title": "校时关键词复查",
         "sourceSha256": "AF9BBF5EF3EC11254222EDE6BB4BE10AFC06968D5F453C75BAFEBA0E276430AF"
+      },
+      {
+        "title": "从 25 类日志建立可追溯的分域时间轴",
+        "sourceSha256": "17F511C77B42C52AEB2DC2FEAD314CED3F707EFE937816C9572F7B0767DBC07F"
+      },
+      {
+        "title": "两次设时成功，哪一次真正改变了日期",
+        "sourceSha256": "6343A92F9FF35C43A0D5E1A9295C38F01109C74A5F856D60B08C7C86767628F6"
       }
     ],
     "questions": [
@@ -1196,6 +1270,13 @@
       {
         "node": "chain:cross-domain-time",
         "question": "跨越墙钟跳变的事件如何重新排序？"
+      }
+    ],
+    "publicReport": "rtc-correction.html",
+    "additionalReports": [
+      {
+        "file": "rtc-correction-index.html",
+        "title": "两次设时成功，哪一次真正改变了日期"
       }
     ]
   },
@@ -1230,6 +1311,13 @@
         "node": "chain:cross-domain-time",
         "question": "如何排除校时跳变形成的假时长？"
       }
+    ],
+    "publicReport": "log-capacity.html",
+    "additionalReports": [
+      {
+        "file": "log-capacity-first.html",
+        "title": "3 GiB 日志预算能保存多久，按七个采集段复算"
+      }
     ]
   },
   {
@@ -1263,6 +1351,13 @@
         "node": "chain:log-retention",
         "question": "合并目录后如何辨别重复转发和真实轮转？"
       }
+    ],
+    "publicReport": "log-pack.html",
+    "additionalReports": [
+      {
+        "file": "log-export-design.html",
+        "title": "多域日志包如何归并并保留原始来源"
+      }
     ]
   },
   {
@@ -1292,6 +1387,297 @@
         "node": "chain:cross-domain-time",
         "question": "相对毫秒值怎样对齐到另一个系统？"
       }
-    ]
+    ],
+    "publicReport": "mcu-decode.html"
+  },
+  {
+    "id": "usb-result",
+    "group": "升级、诊断与恢复",
+    "title": "U 盘升级提示失败，SoC 已运行目标版本",
+    "chapters": [
+      "14",
+      "08"
+    ],
+    "flow": "U 盘升级入口 → 宿主安装与切槽 → 新槽启动及版本读回 → 合并 MCU 支路结果 → 整包验收与界面提示",
+    "finding": "MT8668 本轮从 B 向 A 写入，宿主 40 个分区结果均为 0，随后 A 槽实际启动并读回目标版本。现场仍见升级失败，首个导致整包判败的条件尚未捕获。",
+    "limit": "缺整包清单、组件必检关系、故障界面时刻和错误码、完整 MCU 过程及任务汇总记录。不能宣告整包成功或认定 MCU 已失败。",
+    "check": "从界面失败码反查整包事务，展开每个必选组件、超时、持久化和跨轮恢复。首个判败条件和结果来源可指认，缺记录时不误报子项失败。",
+    "sources": [
+      {
+        "title": "U 盘升级提示失败，SoC 已运行目标版本",
+        "sourceSha256": "E0643627CC4833C91B8D65A46C54F580ABC9ADD7F6D75245C9FFA3B6E897B064"
+      }
+    ],
+    "questions": [
+      {
+        "node": "chain:ota-lifecycle",
+        "question": "目标版本读回以后，还差哪一条业务完成证据？"
+      },
+      {
+        "node": "chain:mcu-soc-control",
+        "question": "MCU 支路的最终结果用什么记录回到汇总器？"
+      }
+    ],
+    "publicReport": "usb-result.html"
+  },
+  {
+    "id": "mount-recovery-flow",
+    "group": "升级、诊断与恢复",
+    "title": "NVdata 挂载失败时的两级恢复和 MCU 超时约束",
+    "chapters": [
+      "07",
+      "08",
+      "14"
+    ],
+    "flow": "SoC 上电 → 早期挂载检查 → 保数据修复与复挂 → 受控兜底判定 → 重启复查 → 系统与数据验收",
+    "finding": "原流程图讨论两级恢复。先尝试保留数据的检查与修复，复挂仍失败才进入紧急处置评审。MCU 的通信超时与供电裁决和这条恢复链并行。",
+    "limit": "这是方案讨论图，不能证明某次挂载失败根因、恢复逻辑已交付或具体车辆允许重建。未核实的破坏性操作与参数不公开。",
+    "check": "使用可还原测试介质分开验证正常、可修复、不可读和错误映射。正常路径不误触发，一级修复保留数据，身份或授权不满足时拒绝重建。",
+    "sources": [
+      {
+        "title": "NVdata 挂载失败时的两级恢复和 MCU 超时约束",
+        "sourceSha256": "F664E3906E6C052FCB4A51FAC578DD231C032EC2BC2A9F5DAEBD44D5616668EE"
+      }
+    ],
+    "questions": [
+      {
+        "node": "chain:boot-lifecycle",
+        "question": "保数据修复后，怎样确认复挂真正可用？"
+      },
+      {
+        "node": "chain:power-lifecycle",
+        "question": "谁负责在恢复期间维持供电？"
+      },
+      {
+        "node": "chain:mcu-soc-responsibility",
+        "question": "升级到有损处理之前必须核对哪些前提？"
+      }
+    ],
+    "publicReport": "mount-recovery-flow.html"
+  },
+  {
+    "id": "model-entry",
+    "group": "输入、显示与相机",
+    "title": "返回车设时背景暗闪与 3D 车模跳变",
+    "chapters": [
+      "11",
+      "06"
+    ],
+    "flow": "页面重入 → 场景切换请求 → 绘制面创建 → 3D 场景生效 → 任务快照退出与实时图层合成 → 中控",
+    "finding": "同一段外拍的 6 次重入都出现车模位置或尺度不连续，前两次另有显著暗闪。6 次首次切场景请求都早于绘制面创建并失败。",
+    "limit": "先失败后写入的时序可确认。任务快照露出、背景遮挡与虚拟相机初始变换仍需分开验证。缺少动效基线、合成轨迹和同步实测，不能确认唯一根因。",
+    "check": "记录每次重入代次、就绪回调、请求返回和首帧变换，复查重复或晚到回调。本代场景与有效绘制面一致，过期回调不影响新页面，车模轨迹符合批准动效。",
+    "sources": [
+      {
+        "title": "返回车设时背景暗闪与 3D 车模跳变",
+        "sourceSha256": "0DDE13F4B7A5DBF67D17B46BAD5D504507B335028D6BDE684F597019AD852CA3"
+      }
+    ],
+    "questions": [
+      {
+        "node": "chain:display-output",
+        "question": "背景亮度变化时底栏和卡片是否同步消失？"
+      },
+      {
+        "node": "chain:hmi-runtime",
+        "question": "任务快照与实时车模在哪个事务交接？"
+      }
+    ],
+    "publicReport": "model-entry.html"
+  },
+  {
+    "id": "mt8678-boot",
+    "group": "启动、虚拟化与资源",
+    "title": "MT8678 开机里程碑与双域计时基准",
+    "chapters": [
+      "24",
+      "02",
+      "07"
+    ],
+    "flow": "宿主内核 → Yocto 服务与虚拟机并行启动 → Android 系统服务 → 桌面绘制与开机广播 → 实屏交互",
+    "finding": "本轮从宿主内核零点到桌面 Displayed 约 15.777 秒，到宿主多用户目标约 16.075 秒，开机广播发出和队列完成分别约为 18.050、24.189 秒。",
+    "limit": "只复盘一次启动。缺少车辆上电、引导前段、实屏首帧和首次可交互的统一计时，没有给定合格门槛。启动原因中的看门狗字段不能独立证明故障。",
+    "check": "核对服务依赖图、实际等待对象和同版本多轮启动。能区分长耗时后台服务与影响目标达成的依赖。",
+    "sources": [
+      {
+        "title": "MT8678 开机里程碑与双域计时基准",
+        "sourceSha256": "26E48DF48870B634E8941B8B3025DCB720646DCA5E9EBF949E9A21D4D9E5E2F2"
+      }
+    ],
+    "questions": [
+      {
+        "node": "chain:boot-lifecycle",
+        "question": "如何定义上电到首次交互的统一终点？"
+      },
+      {
+        "node": "chain:runtime-boundaries",
+        "question": "宿主创建客体到客体内核启动之间有哪些可对齐的证据？"
+      },
+      {
+        "node": "chain:cross-domain-time",
+        "question": "哪些宿主服务与客体并行启动？"
+      }
+    ],
+    "publicReport": "mt8678-boot.html"
+  },
+  {
+    "id": "camera-ready",
+    "group": "输入、显示与相机",
+    "title": "相机首帧未到，何时才应触发恢复",
+    "chapters": [
+      "11",
+      "19"
+    ],
+    "flow": "业务触发 → 相机服务与上游供流 → 传输锁定 → CSI 有效数据与 SOF → HAL 结果 → 显示或录像",
+    "finding": "评审提出将启动等待与运行中断流分开计时。若上游尚未稳定，过早复位可能打断建链，形成反复无帧。",
+    "limit": "约 250 毫秒来自评审中的候选计时规则。缺少同一次异常的全链路时序，不能当作现车固定参数或已证根因。",
+    "check": "在隔离台架延迟上游首帧，对照原有策略和仅调整启动等待的策略。以首帧、超时与复位的真实先后区分建链慢和恢复打断，验证永久无帧仍能受控退出。",
+    "sources": [
+      {
+        "title": "相机首帧未到，何时才应触发恢复",
+        "sourceSha256": "E8632C723BC3235CACAF76D7DE8E05E14E6FEE014DFEC193D0780EB6140DCEC6"
+      }
+    ],
+    "questions": [
+      {
+        "node": "chain:avm-video-flow",
+        "question": "哪一个上游状态允许启动无帧计时？"
+      },
+      {
+        "node": "chain:hal-driver-boundary",
+        "question": "如何用同一会话关联有效帧、回调与恢复动作？"
+      }
+    ],
+    "publicReport": "camera-ready.html"
+  },
+  {
+    "id": "can-wake-window",
+    "group": "音频、语音与车辆信号",
+    "title": "CAN 唤醒候选帧一直出现，能确定起发和停发吗",
+    "chapters": [
+      "08",
+      "14",
+      "20"
+    ],
+    "flow": "控制器发送 → CAN 总线 → 采集器接收 → 网络管理判断 → 电源状态核对",
+    "finding": "采集窗内只有一类候选报文。208 帧保持约一秒的周期，未观察到停发后重发。首帧前和末帧后的采集时长均不足一个周期，真实起停点在观测能力之外。",
+    "limit": "仅核对一份总线记录。缺同版报文定义、过滤配置、网关映射、锁车动作和收端状态，不能认定发送节点、唤醒功能或实车异常。",
+    "check": "按同版矩阵查源节点、路由、请求定义，采集覆盖锁车前后和预计超时后的多个周期。发送、转发、接收三处时序能配对，并有足够时间观察缺帧。",
+    "sources": [
+      {
+        "title": "CAN 唤醒候选帧一直出现，能确定起发和停发吗",
+        "sourceSha256": "A7119534C8B9A0067BD20FE2F011B1FAA44FB22E524AC79C590F54018A029D7B"
+      }
+    ],
+    "questions": [
+      {
+        "node": "chain:vehicle-bus",
+        "question": "采集首尾是否覆盖足够长的静默区间？"
+      },
+      {
+        "node": "chain:power-lifecycle",
+        "question": "怎样把总线活动和控制器的唤醒原因对齐？"
+      },
+      {
+        "node": "chain:clock-sources",
+        "question": "什么条件下两段帧间隔才可比较？"
+      }
+    ],
+    "publicReport": "can-wake-window.html"
+  },
+  {
+    "id": "service-watchdog",
+    "group": "应用、内核与复位",
+    "title": "SOA 服务连续崩溃为何扩大到两次 Framework 重建",
+    "chapters": [
+      "06",
+      "14"
+    ],
+    "flow": "客户端订阅 → Binder 接口分发 → 服务异常退出 → Framework 同步崩溃回调 → 锁等待扩散 → Watchdog 终止系统进程",
+    "finding": "服务运行时缺少订阅接口要求的方法实现，反复抛出 AbstractMethodError。两轮 Framework 故障中，系统进程持有关键锁同步等待测试控制器回调，最终触发 Watchdog。",
+    "limit": "未获取完整装车包和依赖清单，不能确定混版环节。目标进程缺线程栈和队列信息，不能断言其内部死锁。此次内核 uptime 连续，不将两次 Framework 重建计作两次虚拟机重启。",
+    "check": "比对安装包、接口库及运行时方法签名，覆盖订阅、重连和进程重建。调用返回和后续通知均有效，没有同型异常。",
+    "sources": [
+      {
+        "title": "SOA 服务连续崩溃为何扩大到两次 Framework 重建",
+        "sourceSha256": "0A68F2165C39C1BE6D7704CE4338B0D9AB4CC31C6DC1DDB8DD7E0E23073E6491"
+      }
+    ],
+    "questions": [
+      {
+        "node": "chain:android-internal-ipc",
+        "question": "为什么业务异常处理本身会占用系统服务线程？"
+      },
+      {
+        "node": "chain:stability",
+        "question": "如何识别进程重建与系统服务重启的边界？"
+      }
+    ],
+    "publicReport": "service-watchdog.html"
+  },
+  {
+    "id": "log-interop",
+    "group": "时间、采集与证据",
+    "title": "MT8668 与 MT8678 日志归档对照，哪些材料可以合并",
+    "chapters": [
+      "15",
+      "20"
+    ],
+    "flow": "按运行域清点 → 核对生产者与代次 → 对照解压内容 → 分类归档 → 验证还原和检索",
+    "finding": "MT8668 样本 267 个现存文件已在原分析中映射到 42 类。建议先统一检索和目录，再评估同一来源的采集流能否合并。MT8678 样本确认两对明文和压缩副本重复。",
+    "limit": "两包的负载、触发、版本、压缩方式及时间跨度不同。文件规模只能比较本次交付内容。目标目录是设计提议，未改变采集器或原始日志。公开版以分类计数和验收办法替代内部路径与源文件清单。",
+    "check": "对现有文件逐一登记原来源、大小、内容指纹、运行段、目标分类及缺失原因，按原工具还原抽查。每条均能回溯，空文件和只有头部的文件状态明确，解码不受损。",
+    "sources": [
+      {
+        "title": "MT8668 与 MT8678 日志归档对照，哪些材料可以合并",
+        "sourceSha256": "55A3F32B1AD92A145CA955DB911FCC3B11078671AD3ADC6663A26951A93BAECD"
+      }
+    ],
+    "questions": [
+      {
+        "node": "chain:log-retention",
+        "question": "哪些文件只能统一入口而必须保留独立来源？"
+      },
+      {
+        "node": "chain:evidence-ledger",
+        "question": "如何证明归档重组后仍能还原原时钟与运行轮次？"
+      }
+    ],
+    "publicReport": "log-interop.html"
+  },
+  {
+    "id": "scp-integration",
+    "group": "应用、内核与复位",
+    "title": "四起客体内核异常的共同等待点与 SCP 合入复盘",
+    "chapters": [
+      "06",
+      "11",
+      "23"
+    ],
+    "flow": "版本和镜像核对 → 协处理器接口 → 图像任务提交 → 命令等待 → 分支首发异常 → 宿主恢复",
+    "finding": "项目确认该版本 SCP 相关代码合入不完整。五份异常包去重后为四起客体内核异常，均在首发异常前出现同一命令等待超时，最先出错的代码路径却有差异。",
+    "limit": "版本结论来自项目确认。日志可证明共同等待点、各自首发异常和部分恢复过程，尚未证明具体漏项如何影响事件产生端及对象生命周期。缺补齐版本的实测回归。",
+    "check": "对照缺项版和补齐版，核对驱动、固件、消息端点、配置和实际装载记录。每个依赖都能从提交追溯到实装版本，明确漏合如何逃逸及发布检查。",
+    "sources": [
+      {
+        "title": "四起客体内核异常的共同等待点与 SCP 合入复盘",
+        "sourceSha256": "00142FB5D5B49676E05AB00AC087CFE8E229ACF327DA76D1875B118D1B695DEF"
+      }
+    ],
+    "questions": [
+      {
+        "node": "chain:db-ke-forensics",
+        "question": "共同等待点与首个内核异常怎样分列？"
+      },
+      {
+        "node": "chain:display-output",
+        "question": "相同任务超时为什么可能走向不同的首发栈？"
+      },
+      {
+        "node": "chain:runtime-boundaries",
+        "question": "修复版怎样证明版本组合正确并覆盖原触发场景？"
+      }
+    ],
+    "publicReport": "scp-integration.html"
   }
 ]

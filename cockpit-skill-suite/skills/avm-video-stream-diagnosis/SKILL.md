@@ -68,3 +68,9 @@ description: Use when AVM, 360, AroundView, or RVC shows no image, black image, 
 - 没有字段字典时，不解释 `-1`、camera ID、event ID、状态码、FPS/reset 阈值等数值。
 - `Kernel API Dump` 不等于 kernel panic。
 - reset、重启或 hotplug 后恢复只说明故障可恢复，不自动等于根因。
+
+## 首帧计时与有效吞吐
+
+按会话分别跟踪业务请求、上游 Ready、视频锁、帧开始、HAL 结果和可见帧。对比延迟供流与真正断流，检查旧监控定时器是否跨代复位。四路吞吐按各路有效尺寸和帧率求和，处理器口径另核裁剪、降采样与实际步幅。
+
+对照阅读　[环视旁路与前视网络流的接口和带宽核算](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/avm-bypass.html) · [相机首帧未到，何时才应触发恢复](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/camera-ready.html) · [System API Dump 的两组计数，怎样查到 Camera 日志超量](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/journal-limit.html)

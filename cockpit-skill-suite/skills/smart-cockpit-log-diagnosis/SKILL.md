@@ -78,3 +78,21 @@ description: "日志分析统一入口。适用于单条日志、截图、归档
 ## 公开报告的证据核对
 
 以案例和版本登记证据，保留选取依据、匿名日志卷、行号或相对时刻、检索词、计数分母和反证。逐项核查原稿的图表、证据卡、锚点及后续勘误在公开版中的去向。对照截图、波形、代码或测试时保留来源差异。仅有摘要、归并记录或外链不能视为完整报告。复查正文、隐藏内容、链接、内嵌资源及元数据的脱敏结果。
+
+## 相似主诉的分流
+
+从用户说的“闪退”同时查应用致命异常、系统服务看门狗与客体内核首发。用同一操作前后的进程、服务和 VM 代次筛选，先记录最小发生变化的层级。对照新的可交互页面、服务重连和宿主心跳，分别验证应用恢复与跨域恢复。
+
+对照阅读　[个人中心反复闪退，如何追到控件构造阶段](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/view-init.html) · [登录切页后，图像处理错误回调发生非法读取](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/login-mml.html) · [个人中心退出现场的两轮内核对照与重建证据](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/login-mml-review.html) · [SOA 服务连续崩溃为何扩大到两次 Framework 重建](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/service-watchdog.html) · [四起客体内核异常的共同等待点与 SCP 合入复盘](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/scp-integration.html)
+
+## 复扫、修订与证据定位
+
+对每一版保留容器清单、解析器纳入规则、计时分母和对应选行。重叠段以来源及行号判重，同一批复扫按版本对照。遇到脚本生成的表格，离线只读提取内嵌数据，核对条目总数和缺测值。不要把静态正文为空判作数据缺失，也不要执行原稿脚本。
+
+对照阅读　[MT8668 多域日志诊断手册，按现象查到验证点](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/log-pack.html) · [多域日志包如何归并并保留原始来源](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/log-export-design.html) · [MT8668 与 MT8678 日志归档对照，哪些材料可以合并](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/log-interop.html) · [3 GiB 日志预算能保存多久，按七个采集段复算](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/log-capacity-first.html) · [日志运行时长复核，如何把宿主覆盖与 Android 客体分开](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/log-capacity.html) · [从 25 类日志建立可追溯的分域时间轴](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/rtc-correction.html) · [两次设时成功，哪一次真正改变了日期](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/rtc-correction-index.html)
+
+## 从多域材料恢复业务拓扑
+
+先列物理端口与运行域，再标注复用通道、虚拟设备、订阅者和实际消费终点。宿主、客体和 MCU 分别记录数据、控制和电源路径。每条跨域边至少找一组同轮发送与接收证据，通用拓扑未核实时保留为候选。
+
+对照阅读　[NVdata 挂载失败时的两级恢复和 MCU 超时约束](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/mount-recovery-flow.html) · [车设电源状态迟到，等待主要发生在虚拟网口配址前](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/hmi-link.html) · [MT8678 开机里程碑与双域计时基准](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/mt8678-boot.html) · [环视旁路与前视网络流的接口和带宽核算](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/avm-bypass.html) · [相机首帧未到，何时才应触发恢复](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/camera-ready.html) · [MT8668 与 MT8678 日志归档对照，哪些材料可以合并](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/log-interop.html)

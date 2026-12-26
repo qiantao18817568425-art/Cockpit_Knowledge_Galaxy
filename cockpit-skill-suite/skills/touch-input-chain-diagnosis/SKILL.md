@@ -61,3 +61,9 @@ description: Use when cockpit touch input is missing, stuck, duplicated, cancele
 ## 控件置灰与点击提示
 
 对照录像、输入路由、目标窗口、控件实例及业务回调。按同一页面实例追踪 enabled、selected、遮罩与点击拦截的最后写入者。重建后新实例的启用状态只能证明重建结果。核对提示申请到实际显示的资源与时序，异版回调仅作行为对照。
+
+## 选窗、拒投和被冻结的可见窗口
+
+先定位同一手势的候选窗口，再核对遮挡策略、通道发送、应用冻结与完成回执。对比提示出现前、退出后和同一遮罩被复用的场景。系统观察通道活跃不能证明普通应用收到事件。复测应同时保留合法触摸和真实遮挡的保护行为。
+
+对照阅读　[车设被命中后，触摸为何仍被拒绝](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/dim-drop.html) · [屏幕清洁遮罩仍可见，长按为何无法退出](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/clean-freeze.html)

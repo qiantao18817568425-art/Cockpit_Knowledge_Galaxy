@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>车设电源状态迟到，等待主要发生在虚拟网口配址前 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#hmi-link">← 报告分类</a><p>03 启动显示与输入</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#hmi-link">架构导读</a><a href="mt8678-boot.html">MT8678 开机里程碑与双域计时基准</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　hmi-link</div>
+<h1>车设电源状态迟到，等待主要发生在虚拟网口配址前</h1><p class="lead">MT8668 最近一轮 VHAL 已在早期发起订阅，客户端同一计时源上等待 24.864 秒才连接。Android 专用网口约到第 34 秒才配址，随后约 149 毫秒即建链。优先查网络初始化顺序。</p>
+<div class="limit"><strong>判断边界</strong>缺少宿主早期服务注册与就绪记录，未证明宿主第 8 秒即可响应。首批收到的数据也未被确认为有效电源状态，界面端到端延迟仍需补测。</div>
+<p class="scope">Android 与 Yocto 建链 · 车辆状态首达</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>车端电源状态</li><li><b>02</b>Yocto CanService 注册</li><li><b>03</b>虚拟链路具备地址与路由</li><li><b>04</b>FDBus 在线</li><li><b>05</b>VHAL</li><li><b>06</b>CarService</li><li><b>07</b>车设页面</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>以订阅注册和首个有效状态区分等待阶段。链路可达、服务上线与页面刷新各有独立完成事件，不能混用起点。</p><div class="chips"><a href="../index.html#chain:ethernet-connectivity">以太网物理链与 L3</a><a href="../index.html#chain:cross-domain-transport">跨域消息传输</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>5 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 客体启动前段</a><a href="#E02">E02 客户端同一计时源</a><a href="#E03">E03 Framework 启网</a><a href="#E04">E04 从配址到在线</a><a href="#E05">E05 两轮及下游对照</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 客体启动前段</h3>
+<div class="term">原稿定位　原稿第 02、05、06 节综合<br>查找　<code>virtio_net、VHAL、Subscribe</code></div><p>虚拟网卡驱动约 1.95 秒加载，VHAL 约 8.45 秒运行，约 8.624 秒发起订阅。</p><p class="edge">驱动存在和客户端运行都不能替代地址、路由及对端服务就绪。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 客户端同一计时源</h3>
+<div class="term">原稿定位　原稿结论段及第 05 节订阅和连接读数<br>查找　<code>Subscribe、connect、recv</code></div><p>连接读数 33.488 秒减订阅读数 8.624 秒，得到 24.864 秒。连接后约 6 毫秒出现首批接收记录。</p><p class="edge">仅在同一计时源内相减，不能与墙钟近似秒数混算。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> Framework 启网</h3>
+<div class="term">原稿定位　原稿第 03 节服务启动至配址三行<br>查找　<code>EthernetService、Boot Phase、eth0</code></div><p>近似时间轴上服务约 33.947 秒启动，约 51.8 毫秒后接口上线，再约 5.3 毫秒完成静态配址。</p><p class="edge">锁定当前启动顺序，具体配置和实现来源仍需同版代码确认。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 从配址到在线</h3>
+<div class="term">原稿定位　原稿第 03 节配址至客户端在线各行<br>查找　<code>FDBus、host server、Registry、online</code></div><p>配址后约 35.9 毫秒连接宿主服务，再 63.4 毫秒取得注册信息，再 49.8 毫秒客户端在线，合计约 149 毫秒。</p><p class="edge">不支持把前段约 25 秒等待全部算为握手或远端处理耗时。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 两轮及下游对照</h3>
+<div class="term">原稿定位　原稿第 04 节两轮对照与第 05 节下游连接综合<br>查找　<code>EthernetService、IVehicle</code></div><p>两轮网络服务启动读数仅差约 7 毫秒。较早一轮配址至在线约 339 毫秒；最新轮在线后约 1.14 秒 CarService 连接 IVehicle。</p><p class="edge">发现在相近阶段等待，但车设显示时间不能直接用通信在线时间替代。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">复盘启动依赖</h3><p>专用虚拟网口已由驱动提供，静态地址却在系统框架网络阶段才生效。先确认宿主注册、链路和地址各自的最晚就绪条件，再决定谁负责缩短等待。仅缩短协议重连间隔很难覆盖配址前的空窗。</p><h3 id="part-02">提前配置的验证边界</h3><p>若平台允许专用链路早期初始化，采用可重复执行且职责唯一的配置方式，核对后续框架是否重复改写地址或路由。保留掉线重连，并覆盖启动、休眠恢复和宿主服务晚启动。</p><h3 id="part-03">用户现象如何闭合</h3><p>统一记录驱动、地址生效、宿主注册、连接、首条有效电源态、属性更新和页面刷新。检查信号新鲜度及默认值覆盖，区分状态尚不可用与实际不在目标档位。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　网络与虚拟化</h3><p>对照原顺序和提前配址，双端记录同代接口、地址、路由、宿主注册与握手。</p><p class="accept"><b>判据</b>　地址前移后在线同步前移，无重复接管和路由冲突；否则依据宿主就绪重新拆分。</p></article><article><h3>02　车信号与应用</h3><p>回放早到、晚到、失效和断链重连四类状态，记录首个有效值与页面显示。</p><p class="accept"><b>判据</b>　页面与有效电源态一致，未就绪不误报，重连后旧值不会覆盖新值。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">车设 电源状态 建链慢 FDBus eth0 CanService EthernetService VHAL virtio_net</p>
+<div class="chips"><a href="architecture-cases.html#hmi-link">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#case-hmi-link">第 05 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/13.html#case-hmi-link">第 13 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#case-hmi-link">第 20 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="mt8678-boot.html">MT8678 开机里程碑与双域计时基准</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md">从多域材料恢复业务拓扑 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/automotive-ethernet-sgmii-diagnosis/SKILL.md">分离建链慢与物理断链 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#hmi-link">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

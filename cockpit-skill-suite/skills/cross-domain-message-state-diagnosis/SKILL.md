@@ -66,3 +66,15 @@ description: Use when automotive UART, SPI, Ethernet, CAN, RPC, channel, session
 ## 状态值到控件刷新
 
 为每层记录状态来源、采样时间、有效位、缓存年龄和订阅代次。区分 getter 的实际返回、默认参数与重复描述行。把服务更新对齐到同一存活视图的观察者、条件计算与 setter。用屏幕留驻和重建两组实验核查漏通知、过期缓存及启用条件。
+
+## 确认、分段与迟到回调
+
+按任务、组件、块号和尝试轮次串联同步受理、后端提交、控制器应答和最终结果。空候选集合、空镜像列表及归档索引异常分开记录。超时后先隔离旧回执，再用已知正常包、失败包和迟到回调对照确认重试不会误报成功。
+
+对照阅读　[预约升级已触发，为什么提示缺少 SoC 子包](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/soc-candidate.html) · [两轮立即升级通过校验，却未构造出本机镜像列表](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/image-empty.html) · [同一任务其他 ECU 报成功，座舱却在 ZIP 索引阶段终止](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/zip-index.html) · [预约升级在第 40 块中止，如何解释 MCU 的成功回复](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/cwc-block.html) · [U 盘升级提示失败，SoC 已运行目标版本](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/usb-result.html) · [DoIP 诊断例程收到请求后，业务结果为何仍然失败](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/routine-result.html)
+
+## 离线解码与总线边界
+
+先验证记录流与编码表版本，检查参数数量、时间长度和端序，用已知事件回验。相对计时无对齐点时禁止套入墙钟。对周期报文分别核对头尾静默窗、过滤器和收发端。诊断超时须区分转发、内部返回与业务结果。
+
+对照阅读　[预约升级在第 40 块中止，如何解释 MCU 的成功回复](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/cwc-block.html) · [MCU 离线日志字典能否重现旧解析结果](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/mcu-decode.html) · [CAN 唤醒候选帧一直出现，能确定起发和停发吗](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/can-wake-window.html) · [DoIP 诊断例程收到请求后，业务结果为何仍然失败](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/routine-result.html)

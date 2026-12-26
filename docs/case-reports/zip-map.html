@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>升级包校验通过，打开 ZIP 中央目录时映射失败 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#zip-map">← 报告分类</a><p>02 升级与恢复</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#zip-map">架构导读</a><a href="zip-index.html">同一任务其他 ECU 报成功，座舱却在 ZIP 索引阶段终止</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　zip-map</div>
+<h1>升级包校验通过，打开 ZIP 中央目录时映射失败</h1><p class="lead">MT8668 服务打开 ZIP 时在 FileChannel.map0 抛出 No such device，随后回调 −4。直接失效位于准备解包阶段。</p>
+<div class="limit"><strong>判断边界</strong>共享路径和内存映射兼容性是优先排查方向。尚缺进程实际挂载表、文件描述符、调用参数和底层返回值，无法锁定具体配置或认定包损坏。</div>
+<p class="scope">升级准备 · 归档映射异常</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>升级条件</li><li><b>02</b>本地校验</li><li><b>03</b>服务受理</li><li><b>04</b>ZIP 中央目录映射</li><li><b>05</b>异常回调</li><li><b>06</b>上层消费并停止</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>以本轮包对象为主键，固定校验和解包是否使用同一文件描述对象。同步受理、打开归档与业务回调分开计时。</p><div class="chips"><a href="../index.html#chain:hal-driver-boundary">HAL—驱动—硬件边界</a><a href="../index.html#chain:ota-lifecycle">OTA、激活与回滚</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>5 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 前置阶段</a><a href="#E02">E02 源文件确认</a><a href="#E03">E03 同一主日志</a><a href="#E04">E04 失败向上传播</a><a href="#E05">E05 宿主启动旁证</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 前置阶段</h3>
+<div class="term">原稿定位　原稿 E01、E02、E06 综合<br>查找　<code>Verify Success、signature</code></div><p>两轮条件检查通过，校验成功，服务接受请求。此前策略未找到和清理预约的连接异常没有阻断这条主链。</p><p class="edge">不把旁路告警作为本次解包失败的直接原因。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 源文件确认</h3>
+<div class="term">原稿定位　原稿 E02、E03 及范围与基线表综合<br>查找　<code>packageSize、extraction start</code></div><p>服务查到大小为 6,475,299,195 字节的源文件并进入提取。</p><p class="edge">可查询大小不等于支持文件映射，目录映射亦非把整包一次放入内存。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 同一主日志</h3>
+<div class="term">原稿定位　原稿 E03 及原始时间线的定量窗口<br>查找　<code>ZipFile.initCEN、FileChannel.map0、IOException</code></div><p>从提取开始到抛异常相隔 6.445 毫秒；异常打印到失败回调约 1.132 毫秒。</p><p class="edge">以上是日志点间隔，不能充当一次内核调用的耗时。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 失败向上传播</h3>
+<div class="term">原稿定位　原稿 E04 及原始时间线的消费间隔<br>查找　<code>wait result、STOP</code></div><p>上层收到 −4 后约 4.981364 秒消费失败，期间出现解包成功及安装中状态，最终不重试、跳过回退。</p><p class="edge">回调已到，阶段上报与实际完成需分层核实。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 宿主启动旁证</h3>
+<div class="term">原稿定位　原稿 E05 及来源追查段综合<br>查找　<code>virtiofs、mmap</code></div><p>宿主配置过共享文件系统标签。故障时客体挂载和直接读写标志未取得。</p><p class="edge">不由标签推断实际挂载参数，也不能将异常文案解读为 USB 被拔出。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">读文件与映射文件</h3><p>签名验证、顺序读取和把文件区段映射到进程地址空间依赖的底层能力不同。此案先异常于 ZIP 索引初始化，未见指向磁盘满、内存耗尽或介质断开的直接同窗证据。</p><h3 id="part-02">区分介质、包与实现</h3><p>固定同一份已校验文件，在共享位置和客体本地分别做顺序读取、数据库式随机访问、中央目录映射与解包对照。仅共享路径映射失败可加强兼容性解释；两处同样失败则复查包结构、进程位数与读取库。不得为验证跳过安全检查。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　升级服务与文件系统</h3><p>记录同一请求的实际挂载、文件对象、映射偏移和长度、系统调用结果及本地对照。</p><p class="accept"><b>判据</b>　坏路径可稳定区分，修复后校验与解包均通过，失败时给出准确阶段。</p></article><article><h3>02　任务调度</h3><p>在提取前、目录读取时和回调消费前分别模拟中断或失败。</p><p class="accept"><b>判据</b>　失败只消费一次，阶段状态可解释且无错误推进，清理后可再次受理。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">OTA ZIP map0 initCEN IOException No such device mmap virtiofs 共享目录 −4</p>
+<div class="chips"><a href="architecture-cases.html#zip-map">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/05.html#case-zip-map">第 05 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-zip-map">第 06 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="zip-index.html">同一任务其他 ECU 报成功，座舱却在 ZIP 索引阶段终止</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/usb-typec-storage-diagnosis/SKILL.md">从可读文件到整包验收 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-virtualization-tee-diagnosis/SKILL.md">虚拟块设备与恢复循环 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#zip-map">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

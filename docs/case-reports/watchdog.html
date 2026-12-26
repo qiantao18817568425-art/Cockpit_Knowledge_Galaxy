@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MT8668 看门狗复位，CPU0 的喂狗缺口从何而来 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#watchdog">← 报告分类</a><p>06 日志与稳定性</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#watchdog">架构导读</a><a href="host-timer.html">MT8668 宿主反复内核异常，三轮指向到期定时器</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　watchdog</div>
+<h1>MT8668 看门狗复位，CPU0 的喂狗缺口从何而来</h1><p class="lead">CPU0 在检测前约 30.16 秒没有新的喂狗记录，复位类型和缺失掩码互相印证。休眠期网络发送等待与高密度打印是优先排查因素。</p>
+<div class="limit"><strong>判断边界</strong>保留缓冲区只覆盖末段，缺完整休眠前记录、匹配源码、调度跟踪及硬件现场解析。无法把打印与线程饥饿之间的因果关系视为已证实。</div>
+<p class="scope">硬件看门狗 · 喂狗缺口</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>休眠切换</li><li><b>02</b>网络发送等待</li><li><b>03</b>调度与日志压力</li><li><b>04</b>分核喂狗检测</li><li><b>05</b>硬件看门狗复位</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>只在同一内核运行周期内计算最后一次喂狗至检测的间隔，按核对照掩码及栈，分别核对失去进展和最终复位。</p><div class="chips"><a href="../index.html#chain:power-lifecycle">整车上下电与休眠生命周期</a><a href="../index.html#chain:stability">崩溃、复位与恢复层级</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>6 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 异常包和下一轮引导</a><a href="#E02">E02 内核保留日志 2893–2953 行</a><a href="#E03">E03 保留区 19–2935 行</a><a href="#E04">E04 虚拟化调度采样</a><a href="#E05">E05 中断栈上下文</a><a href="#E06">E06 检测后</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 异常包和下一轮引导</h3>
+<div class="term">原稿定位　原稿摘录 1 与复位分类结论，综合<br>查找　<code>HWT、SYS_REBOOT_REASON、preloader</code></div><p>异常头、复位原因和早期复位状态均指向看门狗复位。</p><p class="edge">可确认复位类别，尚未回答哪个任务造成阻塞。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 内核保留日志 2893–2953 行</h3>
+<div class="term">原稿定位　原稿摘录 3 与决定性证据表第 2 条<br>查找　<code>wdtk、check 与 kick 掩码</code></div><p>期望掩码与实际掩码相差第 0 位，CPU0 最后喂狗 905.702 秒，检测 935.864 秒，相差 30.162 秒。</p><p class="edge">同一内核时钟可相减，位定义仍需同版确认。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 保留区 19–2935 行</h3>
+<div class="term">原稿定位　原稿摘录 2 与决定性证据表第 3 条<br>查找　<code>suspend_flag、dpmaif_wait_resume_done</code></div><p>256 KiB 尾窗内 63 次发送等待警告，约每秒 124.7 次，每次伴随栈打印。</p><p class="edge">不能把末段速率外推到整个缺口。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 虚拟化调度采样</h3>
+<div class="term">原稿定位　原稿双时钟时间线及决定性证据表第 4 条<br>查找　<code>CPU busy</code></div><p>CPU0 从接近满载转为持续满载，末段 CPU4 也满载。</p><p class="edge">不能直接从虚拟化层占用反推出某个内核函数耗时。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 中断栈上下文</h3>
+<div class="term">原稿定位　原稿摘录 2 与中断栈分层解读，综合<br>查找　<code>softirq、ccmni、dpmaif_tx_send_skb_to_md</code></div><p>网络发送软中断打断了显示轮询与控制台输出，警告出现在网络发送等待链上。</p><p class="edge">底部 I²C 栈只描述被中断现场。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E06"><h3><a href="#E06">E06</a> 检测后</h3>
+<div class="term">原稿定位　原稿摘录 4 与决定性证据表的次生异常行<br>查找　<code>RCU stall、soft lockup、hangdet</code></div><p>随后出现喂狗线程锁争用和约 26 秒软锁死。</p><p class="edge">可能影响转储完整性，发生顺序不支持把它定为首因。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">从等待查到调度</h3><p>若网络队列未在休眠前停止，发送可能反复等恢复。忙等和完整栈输出叠加，可能挤压喂狗线程。需同时观察其可运行时间、实际调度延迟和中断占用，以区分未被调度、锁阻塞与硬件停滞。</p><h3 id="part-02">跨域时钟与处置</h3><p>虚拟化与宿主 uptime 各自排序，按唤醒、再次休眠和看门狗状态配对。验证冻结队列、恢复后再发送及超时日志限频，分开评估异常处理阶段的锁竞争。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　网络与电源</h3><p>对齐队列冻结、发送入口和恢复完成事件，分别比较发送门控与打印限频。</p><p class="accept"><b>判据</b>　能区分异常发送量与等待打印成本，恢复后收发正常。</p></article><article><h3>02　内核与平台</h3><p>跟踪各核调度、软中断和喂狗，解析保留的硬件现场。</p><p class="accept"><b>判据</b>　多轮休眠唤醒中每个应参与的核均按期喂狗，异常转储可用且无复位。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">HWT WDT wdtk kick check suspend_flag CCCI DPMAIF dpmaif_wait_resume_done softirq</p>
+<div class="chips"><a href="architecture-cases.html#watchdog">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#case-watchdog">第 07 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#case-watchdog">第 14 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="host-timer.html">MT8668 宿主反复内核异常，三轮指向到期定时器</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-db-ke-forensics/SKILL.md">区分故障簇与首发位置 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#watchdog">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

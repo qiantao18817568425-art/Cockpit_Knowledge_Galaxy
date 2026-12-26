@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCU 离线日志字典能否重现旧解析结果 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#mcu-decode">← 报告分类</a><p>06 日志与稳定性</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#mcu-decode">架构导读</a></nav></aside>
+<main><header id="brief"><div class="kicker">方法　/　脱敏公开版　/　mcu-decode</div>
+<h1>MCU 离线日志字典能否重现旧解析结果</h1><p class="lead">归档核验中，208 项字典可重现样例中全部 1528 个有效帧。加上 10 条版本标记，新旧正文 1538 条逐条一致。</p>
+<div class="limit"><strong>判断边界</strong>样例只覆盖 43 个编号。另有 2304 字节全零载荷被跳过，外层日期未成功提取。解码一致性无法证明所有字节有效或车上发生了特定故障。</div>
+<p class="scope">MCU 离线记录 · 字典与解码核验</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>离线记录</li><li><b>02</b>识别目标行</li><li><b>03</b>按长度拆帧</li><li><b>04</b>读取相对时间与编号</li><li><b>05</b>查字典还原参数</li><li><b>06</b>顺序比对</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>同版字典与记录流配对，先核帧边界和相对时基，再校对参数宽度及格式。未对齐的相对时间不能直接当作墙钟。</p><div class="chips"><a href="../index.html#chain:mcu-soc-responsibility">MCU 与 SoC 责任边界</a><a href="../index.html#chain:cross-domain-time">跨域时间与日志对齐</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>6 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 字典结构</a><a href="#E02">E02 输入筛选</a><a href="#E03">E03 首帧手算</a><a href="#E04">E04 独立复跑</a><a href="#E05">E05 字节结算</a><a href="#E06">E06 结果分布</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 字典结构</h3>
+<div class="term">原稿定位　原稿 E1 与编码表字段说明<br>查找　<code>检查编号、格式、参数说明和代码注释</code></div><p>208 个唯一编号，没有重复、空格式或公式单元格。实际解码读取编号与格式两列。</p><p class="edge">演示模板只有 10 项，不能替代正式表。其余说明列不作为可执行内容。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 输入筛选</h3>
+<div class="term">原稿定位　原稿复跑结果首行及 E3<br>查找　<code>按样本对应的通道和消息类别过滤</code></div><p>1113 行中有 1103 行匹配。匹配行中可携带多个事件帧。</p><p class="edge">筛选条件随输入版本变化，输入行数和帧数分开。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 首帧手算</h3>
+<div class="term">原稿定位　原稿首帧字段图及 E2<br>查找　<code>按当前解析实现拆首字节</code></div><p>高半字节指示 4 个时间字节，低半字节指示无参数。大端时间值为 42,872,867 毫秒，相对时间为 11 时 54 分 32.867 秒。</p><p class="edge">之后读取编号并查表。此相对时间不能直接当作当天时刻。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 独立复跑</h3>
+<div class="term">原稿定位　原稿 E3 与复跑结果的独立拆帧行<br>查找　<code>按字段长度遍历，核对编号顺序</code></div><p>独立拆帧与原工具均得到 1528 帧，未发现未知编号、参数错误或格式错误。</p><p class="edge">仍有 165 项字典定义未获运行覆盖。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 字节结算</h3>
+<div class="term">原稿定位　综合原稿复跑结果字节行及 E4<br>查找　<code>移除末尾填充后检查剩余内容</code></div><p>14,271 字节中，11,967 字节属于有效帧，9 行全零载荷共 2304 字节单列。</p><p class="edge">零载荷来源仍需核对采集与填充规则。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E06"><h3><a href="#E06">E06</a> 结果分布</h3>
+<div class="term">原稿定位　原稿高频事件分布图第一项及图后说明<br>查找　<code>按同一事件编号统计出现次数</code></div><p>最常见的音频总线完成错误文本出现 1091 次，约占 71.4%。</p><p class="edge">事件文字来自字典，不能把重复打印直接等同于独立音频故障。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">如何重做比对</h3><p>先锁定固件、字典与工具版本，按实际输入选择文本或二进制。保留原始顺序，除去工具文件头和空行后逐条比对时间、编号、参数与版本标记。差异项保留原位置，未知编号不得套用其他版本解释。</p><h3 id="part-02">对时缺口</h3><p>外层记录的日期格式与原工具要求的括号形式不同，因此未被识别。帧内时间要与外层时间或集中日志建立共同事件锚点，跨复位后重新校准。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　MCU 与工具维护</h3><p>补充未覆盖编号、未知编号、长度截断、多帧和零载荷测试</p><p class="accept"><b>判据</b>　能分别报告有效帧、跳过字节和错误位置，版本不匹配可被识别。</p></article><article><h3>02　采集与音频</h3><p>核对时间解析格式，再对齐总线重试、硬件状态和实际声音</p><p class="accept"><b>判据</b>　同一事件可跨日志追踪，打印次数、硬件异常和用户现象分别计数。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">MCU log_id format 大端 相对时间 版本标记 全零载荷 A2B</p>
+<div class="chips"><a href="architecture-cases.html#mcu-decode">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#case-mcu-decode">第 08 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-mcu-decode">第 15 章 ↗</a></div>
+
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md">离线解码与总线边界 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#mcu-decode">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

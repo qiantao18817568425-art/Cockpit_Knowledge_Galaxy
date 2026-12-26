@@ -64,3 +64,9 @@ description: Use when cockpit displays show black, gray, white, green, corrupted
 ## 双屏行时序与背光分离
 
 同轮分屏记录背光目标、仲裁、使能、回读、出光与有效图像。背光亮而无内容时，对照正常屏与目标屏的源输出、视频端口、接收侧行总长和同步位。先核端口、通道反序、寄存器选页与读清规则，再做收发同窗测量和分段测试图。错误采样组数不能换算为故障次数，逻辑位图不足以确定物理断点。
+
+## 局部闪烁与画面交接
+
+在同一段外拍中分别标注持续可见的底栏、背景变化和模型尺寸位置。抓取任务快照、实时图层、合成事务与面板出光作为不同边界。用禁用过渡的对照版本和原版逐次复测。只见局部骤暗时，不直接归因为物理背光关闭。
+
+对照阅读　[组合键重启后仪表恢复，中控亮度到了却没有下发](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/reboot-backlight.html) · [返回车设时背景暗闪与 3D 车模跳变](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/model-entry.html) · [产线中控黑屏的分层取证指南](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/line-dark.html)

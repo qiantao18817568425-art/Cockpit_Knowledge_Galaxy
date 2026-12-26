@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 GiB 日志预算能保存多久，按七个采集段复算 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#log-capacity">← 报告分类</a><p>06 日志与稳定性</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#data">05　数据与对照</a><a href="#verify">06　验证与协查</a><a href="#links">07　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#log-capacity">架构导读</a><a href="log-capacity.html">日志运行时长复核，如何把宿主覆盖与 Android 客体分开</a></nav></aside>
+<main><header id="brief"><div class="kicker">补充　/　脱敏公开版　/　log-capacity</div>
+<h1>3 GiB 日志预算能保存多久，按七个采集段复算</h1><p class="lead">以本次有效分段估算，3 GiB 预算下 Debug 最短约 16 小时 25 分钟，Info 最短约 1 天 4 小时 49 分钟，分别低于样本采用的 3 天和 7 天目标。两档最短值来自不同采集段。</p>
+<div class="limit"><strong>判断边界</strong>这是早期分析口径，至少一个 Android 会话缺少有效首末时间，不能给出全包平均打印速率。各段留存依据存储增长外推，不代表持续实测。另一个目录缺可用留存样本，部分归档或二进制材料未成功解析。</div>
+<p class="scope">日志留存估算 · 早期统计口径</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>识别采集目录</li><li><b>02</b>区分持续流和快照</li><li><b>03</b>核对压缩历史</li><li><b>04</b>按等级折算</li><li><b>05</b>以最短留存段验收</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>以本版纳入的记录和有效采集时段估算写入速度。和后续校准版使用同批材料，不叠加文件数量和事件数。</p><div class="chips"><a href="../index.html#chain:log-retention">日志产生、留存与风暴</a><a href="../index.html#chain:cross-domain-time">跨域时间与日志对齐</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>7 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 来源覆盖</a><a href="#E02">E02 压缩历史</a><a href="#E03">E03 Android 长段</a><a href="#E04">E04 Android 第一短段</a><a href="#E05">E05 Android 第二短段</a><a href="#E06">E06 Android 两个尾段</a><a href="#E07">E07 Yocto 两段</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 来源覆盖</h3>
+<div class="term">原稿定位　原稿扫描概况、扫描覆盖与日志等级表，综合<br>查找　<code>扫描状态与内容类型</code></div><p>665 个物理文件合计约 1.32 GiB，记为已扫描的有 572 项，异常附件按该轮规则忽略 13 项。可解析 Android 文本 12,362,544 行。</p><p class="edge">来源都有处置记录不等于全部可读，不能把未知进程归到相邻 PID。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 压缩历史</h3>
+<div class="term">原稿定位　原稿最短留存表前的压缩历史说明<br>查找　<code>mblog_history、compress_logfile</code></div><p>265 个实测压缩记录合计从约 9.90 GiB 降到 714 MiB，压缩后约 7.04%。</p><p class="edge">历史压缩量与当前目录占用不是同一分母，不能直接相加。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> Android 长段</h3>
+<div class="term">原稿定位　原稿分段留存表第 1 条<br>查找　<code>按 39.2 小时和轮转史补计</code></div><p>32 份轮转或当前文件，补计同批 187 份归档约 499 MiB。Debug 估约 8 天 15 小时 16 分，Info 约 9 天 2 小时 24 分。</p><p class="edge">这一段两档达标，不能代表峰值窗口。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> Android 第一短段</h3>
+<div class="term">原稿定位　原稿分段留存表第 2 条<br>查找　<code>约 20.7 分钟，25 个文件</code></div><p>两档估算落盘量分别为 64.5 和 19.3 MiB，留存约 16 小时 25 分及 2 天 7 小时。</p><p class="edge">Debug 的最短段。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> Android 第二短段</h3>
+<div class="term">原稿定位　原稿分段留存表第 3 条<br>查找　<code>约 19.6 分钟，20 个文件</code></div><p>两档落盘量约 42.8、8.75 MiB，留存约 23 小时 26 分及 4 天 18 小时 36 分。</p><p class="edge">即使 Info 明显下降，仍未满足 7 天。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E06"><h3><a href="#E06">E06</a> Android 两个尾段</h3>
+<div class="term">原稿定位　原稿分段留存表第 4、5 条，综合<br>查找　<code>各有 12 个文件，分别约 3.2 和 3.3 分钟</code></div><p>前者估算两档约 20 小时 29 分、28 小时 49 分，后者约 21 小时 1 分、29 小时 59 分。</p><p class="edge">前者为 Info 的最短段，短时负载能否长期持续待验证。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E07"><h3><a href="#E07">E07</a> Yocto 两段</h3>
+<div class="term">原稿定位　原稿分段留存表第 6、7 条，综合<br>查找　<code>按各自有效时间估算</code></div><p>约 1.4 小时和 48.7 分钟的两段，各自估算可保留 4 天 22 小时 50 分和 1 天 21 小时 45 分。</p><p class="edge">无法按 Android 等级筛选的流按全量计入，两档结果相同。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">从打印量到容量</h3><p>先排除开机快照，将同段轮转记录与压缩历史配对，避免已在目录中的载荷重复补计。对每个有效段，增长率等于估算落盘字节数除以覆盖秒数，留存秒数等于可用字节数除以增长率。若多个域共用同一配额，须在相同墙钟覆盖窗累加并发增长量，不能把独占估值相加。</p><h3 id="part-02">配置与文本等级的区别</h3><p>本轮 D、V 共 10,353,412 行，I、W、E、F、A 共 2,009,132 行。Debug 配置按全量，Info 只对能识别等级的部分按保留字符比例折算，未知等级仍计全量。行数比、字符比与压缩后字节比不能混用。</p><h3 id="part-03">怎样制定优化目标</h3><p>保持各自最短窗口的样本增长率，目标容量约为 Debug 13.1 GiB 和 Info 17.5 GiB。若预算固定 3 GiB，则两档平均上限约为每小时 42.67 与 18.29 MiB，尚要预留索引和异常快照空间。先处理高字节生产者，再实测新配置。</p></section>
+<section id="data"><h2>数据与对照</h2><nav class="chips"><a href="#set-01">解析器处理结果</a><a href="#set-02">标注记录分布</a></nav><section id="set-01"><h3>解析器处理结果</h3><p>以本版清单的条目为分母，失败及二进制项不能用零行代替。数据来自同批材料的不同口径，跨版不累加。</p>
+  <div class="scroll" role="region" aria-label="解析器处理结果" tabindex="0"><table><thead><tr><th scope="col">内容类别</th><th scope="col">已扫描</th><th scope="col">未解析</th><th scope="col">二进制</th><th scope="col">空</th></tr></thead>
+  <tbody><tr><td>AeeHistory</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Anr</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Binary</td><td>0</td><td>0</td><td>49</td><td>0</td></tr><tr><td>DropBox</td><td>211</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Empty</td><td>0</td><td>0</td><td>0</td><td>7</td></tr><tr><td>GenericText</td><td>237</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Kernel</td><td>22</td><td>0</td><td>0</td><td>0</td></tr><tr><td>ThreadtimeEvents</td><td>11</td><td>0</td><td>0</td><td>0</td></tr><tr><td>ThreadtimeMain</td><td>78</td><td>0</td><td>0</td><td>0</td></tr><tr><td>ThreadtimeRadio</td><td>10</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Unknown</td><td>0</td><td>24</td><td>0</td><td>0</td></tr></tbody></table></div></section><section id="set-02"><h3>标注记录分布</h3><p>分表记录可重叠。以下是原稿分类行的统计，不是复位次数。</p>
+  <div class="scroll" role="region" aria-label="标注记录分布" tabindex="0"><table><thead><tr><th scope="col">运行域</th><th scope="col">原判断级别</th><th scope="col">记录行</th></tr></thead>
+  <tbody><tr><td>Android</td><td>时间/证据待验证</td><td>72</td></tr><tr><td>Yocto</td><td>时间/证据待验证</td><td>1</td></tr><tr><td>虚拟机监控（实例甲）</td><td>时间/证据待验证</td><td>34</td></tr><tr><td>Android（实例甲）</td><td>时间/证据待验证</td><td>10</td></tr><tr><td>Android 历史转储</td><td>时间/证据待验证</td><td>120</td></tr></tbody></table></div></section></section>
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　采集工具</h3><p>登记每段来源、有效首末记录、等级识别率和压缩前后大小。复查异常附件及无法识别的容器。</p><p class="accept"><b>判据</b>　缺段和解析失败单独列明，无法计算的速率保持未知。</p></article><article><h3>02　系统与业务验证</h3><p>分别覆盖稳定运行、启动、媒体并发和故障保留，按实际可用空间与轮转规则执行长时复测。</p><p class="accept"><b>判据</b>　两档按各自目标验收，能够读回最早有效业务记录及关键异常，不能仅按目录年龄验收。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">APLog compress_logfile Debug Info 日志留存 轮转 压缩比 采集覆盖</p>
+<div class="chips"><a href="architecture-cases.html#log-capacity">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/20.html#case-log-capacity">第 20 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/15.html#case-log-capacity">第 15 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="log-capacity.html">日志运行时长复核，如何把宿主覆盖与 Android 客体分开</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md">复扫、修订与证据定位 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/log-storm-retention-diagnosis/SKILL.md">检测窗、留存窗与分母 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。统计版本先后不对应两次采集。运行时间分母以校准复核版为准。</p>
+<footer><a href="index.html#log-capacity">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

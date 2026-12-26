@@ -43,3 +43,9 @@ description: Use when automotive wired Ethernet has SGMII or 1000Base-X no link,
 ## 输出契约
 
 依次输出：结论与置信度、当前拓扑、分层时间线、PCS证据表、PHY证据表、phylink/carrier、关键证据与排除项、初步责任域、补充日志、最小A/B实验。证据不足时写“待验证假设”，不强行定责。
+
+## 分离建链慢与物理断链
+
+先分列网络服务启动、接口配址、路由可用、订阅在线和首个有效业务值。若等待主要发生在配址前，先追服务依赖。只有确认该通道实际经过物理端口且出现链路异常，才沿 PCS、载波和对端逐段复测。虚拟接口不能直接推导 SGMII 故障。
+
+对照阅读　[车设电源状态迟到，等待主要发生在虚拟网口配址前](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/hmi-link.html) · [MT8668 多域日志诊断手册，按现象查到验证点](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/log-pack.html)

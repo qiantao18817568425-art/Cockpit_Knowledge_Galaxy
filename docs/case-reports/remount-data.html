@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不受支持的工程源版本进入 U 盘升级后，SoC 单独回退 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#remount-data">← 报告分类</a><p>02 升级与恢复</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#verify">05　验证与协查</a><a href="#links">06　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#remount-data">架构导读</a><a href="slot-success.html">切换到目标槽后为何又回到原槽</a><a href="usb-result.html">U 盘升级提示失败，SoC 已运行目标版本</a><a href="recovery-loop.html">Android 无法进入桌面，恢复标记与四次客体重启</a></nav></aside>
+<main><header id="brief"><div class="kicker">案例　/　脱敏公开版　/　remount-data</div>
+<h1>不受支持的工程源版本进入 U 盘升级后，SoC 单独回退</h1><p class="lead">项目确认 remount 工程源版本不支持该升级路径，但入口仍建立 SoC 任务。目标 B 槽安装后，Android 数据密钥无法解封，挂载和用户初始化失败，重试后回到 A 槽。DSP、MCU 已到目标。</p>
+<div class="limit"><strong>判断边界</strong>源版本准入偏差与目标槽的直接故障均有证据。新旧启动信任状态不同，底层拒绝原因仍缺对应实现和可信环境返回链。</div>
+<p class="scope">工程源版本 · 启动与用户数据</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>源版本准入</li><li><b>02</b>多组件安装</li><li><b>03</b>目标槽引导</li><li><b>04</b>密钥解封</li><li><b>05</b>用户数据挂载</li><li><b>06</b>启动保护与回退</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>把准入组合、写槽、首次引导和恢复引导分开。若拟复现，应使用隔离样机及可恢复的模拟数据，先保留失败现场。</p><div class="chips"><a href="../index.html#chain:ota-lifecycle">OTA、激活与回滚</a><a href="../index.html#chain:tee-security">TEE、安全存储与可信服务</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>6 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 源版本入口</a><a href="#E02">E02 宿主与目标槽</a><a href="#E03">E03 B 首次客体启动</a><a href="#E04">E04 重试窗口</a><a href="#E05">E05 A 槽对照</a><a href="#E06">E06 业务回读</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 源版本入口</h3>
+<div class="term">原稿定位　原稿 E11、E12 及准入判断综合<br>查找　<code>remount、overlay、UFS</code></div><p>宿主可见工程覆盖挂载，入口比对版本和存储类型后将 SoC 加入列表，完整性校验通过并建立三项任务。</p><p class="edge">项目发布矩阵判为不支持。一次重新挂载行为本身不能定义源版本资格。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 宿主与目标槽</h3>
+<div class="term">原稿定位　原稿 E02、E03<br>查找　<code>AbInstaller、BootControl</code></div><p>安装耗时 213.62 秒，切槽回执成功，实际启动 B，宿主自身报告启动成功。</p><p class="edge">宿主和客体有独立完成判据。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> B 首次客体启动</h3>
+<div class="term">原稿定位　原稿 E04 及加密卷调用链<br>查找　<code>vold、Keystore2、createOperation</code></div><p>启动约 7.314 秒，创建操作返回 −33，随后解密失败、读取密钥失败、挂载退出值 25，用户目录无法建立。</p><p class="edge">故障先于用户态只读写入错误，不能只修末端目录权限。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 重试窗口</h3>
+<div class="term">原稿定位　原稿 E05 与回退时间线综合<br>查找　<code>init_user0_failed、recovery、VMCTL_RESTART</code></div><p>宿主单一来源 7 条客体重启请求，首末约 107.45 秒。B 槽剩余尝试从 7 递减至 0，成功位一直为 0。</p><p class="edge">重启请求、引导选择和归档副本按口径分别统计。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> A 槽对照</h3>
+<div class="term">原稿定位　原稿 E06 及 A 槽对照<br>查找　<code>mapper、Mounted、boot_success</code></div><p>回退 A 后约 7.018 秒解密映射卷挂载成功。A 也出现原始卷超级块初探异常，随后实际挂载成功。</p><p class="edge">原始卷初探提示不足以定性文件系统损坏。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E06"><h3><a href="#E06">E06</a> 业务回读</h3>
+<div class="term">原稿定位　原稿 E07、E09 与多组件结果图综合<br>查找　<code>版本读回、通知</code></div><p>SoC 回退，另两项已生效。界面通知比首次识别回退晚约 25 分 47 秒。</p><p class="edge">通知时间不能用于锚定故障发生点。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">为什么分两处修</h3><p>入口应按源版本类型、目标包和升级方式做资格检查。目标启动则要核对引导状态、历史数据兼容、密钥操作、映射设备和挂载。补入口校验只能阻止不支持的组合流入，不能替代合法升级链的兼容测试。</p><h3 id="part-02">保护动作与原因</h3><p>A 槽前后为同类工程启动状态，B 槽引导时进入不同信任状态。密钥操作被拒后用户初始化失败，客体请求恢复，虚拟机生命周期与槽位保护随后推进。恢复使用 A 成功不代表 B 故障已修复。</p></section>
+
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　版本发布与升级入口</h3><p>按允许与禁止的源版本组合验证入口、应用和安装端使用同一发布约束。</p><p class="accept"><b>判据</b>　禁止组合在写入前收到明确说明，允许组合继续校验安装。</p></article><article><h3>02　启动、可信环境与存储</h3><p>在隔离样机上对照同版 A/B 引导、密钥操作结果、映射卷与历史数据状态，仅记录结果。</p><p class="accept"><b>判据</b>　合法路径可挂载并保留原数据，异常可恢复，不暴露密钥材料。</p></article><article><h3>03　整车验证</h3><p>分别核对 SoC、DSP、MCU 的版本与业务，再检查整车结果和通知。</p><p class="accept"><b>判据</b>　混合版本可被准确识别，回退后相邻功能通过复测。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">U盘升级 SoC回退 remount vold Keystore2 数据挂载 init_user0_failed VMCTL_RESTART</p>
+<div class="chips"><a href="architecture-cases.html#remount-data">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/14.html#case-remount-data">第 14 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-remount-data">第 06 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="slot-success.html">切换到目标槽后为何又回到原槽</a><a href="usb-result.html">U 盘升级提示失败，SoC 已运行目标版本</a><a href="recovery-loop.html">Android 无法进入桌面，恢复标记与四次客体重启</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/usb-typec-storage-diagnosis/SKILL.md">从可读文件到整包验收 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-virtualization-tee-diagnosis/SKILL.md">虚拟块设备与恢复循环 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#remount-data">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

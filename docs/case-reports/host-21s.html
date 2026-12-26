@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上电 21 秒内 Android 能否就绪？宿主启动图的证据边界 · 座舱问题分析报告库</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+</style></head>
+<body id="top"><div class="layout"><aside><a class="home" href="index.html#host-21s">← 报告分类</a><p>03 启动显示与输入</p>
+<nav aria-label="本页目录"><a href="#brief">01　结论与范围</a><a href="#flow">02　架构与观察点</a><a href="#evidence">03　逐项核证</a><a href="#analysis">04　分析与判别</a><a href="#data">05　数据与对照</a><a href="#verify">06　验证与协查</a><a href="#links">07　关联阅读</a></nav>
+<nav class="sides" aria-label="同案资料"><a href="architecture-cases.html#host-21s">架构导读</a><a href="mt8678-boot.html">MT8678 开机里程碑与双域计时基准</a></nav></aside>
+<main><header id="brief"><div class="kicker">方法　/　脱敏公开版　/　host-21s</div>
+<h1>上电 21 秒内 Android 能否就绪？宿主启动图的证据边界</h1><p class="lead">单份 MT8668 Yocto 启动图能量化宿主耗时，缺整机上电锚点与两项 Android 完成事件，因此不能判断是否达到 21 秒目标。</p>
+<div class="limit"><strong>判断边界</strong>从离线报告内嵌的启动摘要、时间轴和服务表核对。未读取本轮业务首帧、可交互事件或配套 CPU、I/O、调度跟踪，不能承诺优化收益。</div>
+<p class="scope">宿主启动统计图 · 目标口径复核</p></header>
+<section id="flow"><h2>架构与观察点</h2>
+<ol class="route"><li><b>01</b>整机上电或 ACC</li><li><b>02</b>引导与宿主内核</li><li><b>03</b>虚拟机创建</li><li><b>04</b>Android 启动</li><li><b>05</b>SystemUI 与 Launcher 两项完成</li><li><b>06</b>按较晚时间验收</li></ol>
+<p class="note">连线表示核查顺序。具体因果关系以同一运行周期的证据为准。</p>
+<p>宿主图的原点与整机计时原点分开。验收时取约定的两个 Android 就绪点中较晚的一个，再与同轮上电时刻相减。</p><div class="chips"><a href="../index.html#chain:runtime-boundaries">运行域与虚拟化边界</a><a href="../index.html#chain:boot-lifecycle">冷启动、STR 与 VM 重建</a></div></section>
+<section id="evidence"><h2>逐项核证 <small>5 项</small></h2>
+<p class="note">位置与检索词用于在受控材料中复查。下列是脱敏转述，E 编号只在本页有效。</p>
+<nav class="chips" id="jumps" aria-label="证据定位"><a href="#E01">E01 原图统计口径</a><a href="#E02">E02 宿主里程碑</a><a href="#E03">E03 宿主与客体衔接</a><a href="#E04">E04 候选长等待</a><a href="#E05">E05 图形误差</a></nav>
+<article id="E01"><h3><a href="#E01">E01</a> 原图统计口径</h3>
+<div class="term">原稿定位　原图快照 boot_summary 与 boot_units 综合<br>查找　<code>boot_summary、boot_units</code></div><p>快照收录 675 行单元，其中 152 行服务。内核 2.22722 秒，用户态 39.37502 秒，统计结束于内核启动后 41.60224 秒。</p><p class="edge">单元行数不等于进程数，统计不含未标明的固件、引导器耗时。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E02"><h3><a href="#E02">E02</a> 宿主里程碑</h3>
+<div class="term">原稿定位　原图快照 boot_summary 第 3、4 项<br>查找　<code>multi-user.target、systemd</code></div><p>多用户目标约 37.330 秒到达，晚于图中多项服务启动，早于统计末端。</p><p class="edge">目标到达和全部启动统计结束都不能作为 Android 用户可用时刻。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E03"><h3><a href="#E03">E03</a> 宿主与客体衔接</h3>
+<div class="term">原稿定位　原图快照 boot_summary 第 8、9 项与 boot_timeline 综合<br>查找　<code>VM 服务、仪表 HMI</code></div><p>宿主 VM 相关服务约在 2.532 至 4.962 秒陆续推进，仪表 HMI 服务标记约 6.593 秒。</p><p class="edge">可用于确定取证范围，未证明客体首帧、系统界面或桌面已就绪。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E04"><h3><a href="#E04">E04</a> 候选长等待</h3>
+<div class="term">原稿定位　原图快照 boot_timeline 的访问管理与处理器管理两项<br>查找　<code>启动时间轴、服务区间</code></div><p>访问管理服务约 7.220 至 37.329 秒；CPU 离线管理约 6.127 至 41.599 秒。两项存在大段重叠。</p><p class="edge">不能相加或直接列为 Android 关键路径，需验证依赖和资源竞争。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article><article id="E05"><h3><a href="#E05">E05</a> 图形误差</h3>
+<div class="term">原稿定位　原图快照 boot_units 的几何差异标记及提取说明综合<br>查找　<code>geometryMismatch、标签时长</code></div><p>按原图坐标换算，4 行图条与标签差异超过 2 毫秒。某行标签仅 134 毫秒，绘图区间却约 34.248 秒。</p><p class="edge">保留标签和坐标，冲突行的实际完成时刻未知。</p>
+<a class="back" href="#jumps">回到证据索引 ↑</a></article></section>
+<section id="analysis"><h2>分析与判别</h2><h3 id="part-01">可复用验收公式</h3><p>统一时基后，端到端耗时等于 SystemUI OK 和 Launcher 完成两时刻的较大值，减去本轮整机上电或 ACC 触发时刻。两项都必须观测到且差值不超过 21 秒才满足本次定义。冷启动与唤醒分别统计，缺任何时间点记缺证。</p><h3 id="part-02">如何取得两个完成点</h3><p>明确系统界面的 OK 标记代表何种业务条件，不能直接用进程创建替代。绑定真实桌面、目标用户和屏幕，核对显示及可交互时刻。外部电源信号、宿主单调时钟和当前客体代次需由同一可识别事件配对。</p><h3 id="part-03">仅用于评估宿主预算的算例</h3><p>假定两项长等待的起点不变，时长依次缩至 13.5 秒和 14.5 秒，保留独立对照服务较晚完成点 16.345 秒，三者最大值约为 20.720 秒。该试算忽略其他依赖、竞争与收尾，不能改写 Android 验收结果。</p></section>
+<section id="data"><h2>数据与对照</h2><nav class="chips"><a href="#set-01">宿主启动图的单元分布</a><a href="#set-02">耗时较长的十五个单元</a></nav><section id="set-01"><h3>宿主启动图的单元分布</h3><p>按原图 675 条记录的单元后缀统计。时长取解析结果，包含零时长项。并行单元不得相加，几何差异项回查原图标签。</p>
+  <div class="scroll" role="region" aria-label="宿主启动图的单元分布" tabindex="0"><table><thead><tr><th scope="col">类型</th><th scope="col">条目</th><th scope="col">正时长</th><th scope="col">时长最大值 / s</th><th scope="col">几何差异项</th></tr></thead>
+  <tbody><tr><td>slice</td><td>8</td><td>0</td><td>0.000</td><td>0</td></tr><tr><td>mount</td><td>23</td><td>16</td><td>0.102</td><td>0</td></tr><tr><td>scope</td><td>1</td><td>0</td><td>0.000</td><td>0</td></tr><tr><td>device</td><td>458</td><td>2</td><td>1.994</td><td>0</td></tr><tr><td>path</td><td>3</td><td>0</td><td>0.000</td><td>0</td></tr><tr><td>target</td><td>18</td><td>0</td><td>0.000</td><td>0</td></tr><tr><td>socket</td><td>10</td><td>1</td><td>0.031</td><td>0</td></tr><tr><td>service</td><td>152</td><td>84</td><td>35.473</td><td>4</td></tr><tr><td>timer</td><td>1</td><td>0</td><td>0.000</td><td>0</td></tr><tr><td>swap</td><td>1</td><td>0</td><td>0.000</td><td>0</td></tr></tbody></table></div></section><section id="set-02"><h3>耗时较长的十五个单元</h3><p>编号为原图数据行序号。时间原点为宿主内核启动。最大时长只能帮助选择取证对象，不能用来推算 Android 的关键路径。</p>
+  <div class="scroll" role="region" aria-label="耗时较长的十五个单元" tabindex="0"><table><thead><tr><th scope="col">匿名单元</th><th scope="col">起点 / s</th><th scope="col">终点 / s</th><th scope="col">时长 / s</th><th scope="col">图源行</th></tr></thead>
+  <tbody><tr><td>service · 547</td><td>6.126</td><td>41.599</td><td>35.473</td><td>8053–8068</td></tr><tr><td>service · 627</td><td>7.220</td><td>37.329</td><td>30.108</td><td>9833–9861</td></tr><tr><td>service · 536</td><td>6.071</td><td>16.343</td><td>10.271</td><td>7765–7789</td></tr><tr><td>service · 537</td><td>6.076</td><td>16.345</td><td>10.269</td><td>7790–7814</td></tr><tr><td>device · 7</td><td>2.512</td><td>4.506</td><td>1.994</td><td>887–898</td></tr><tr><td>device · 5</td><td>2.512</td><td>4.331</td><td>1.819</td><td>842–852</td></tr><tr><td>service · 583</td><td>6.435</td><td>7.891</td><td>1.457</td><td>8797–8822</td></tr><tr><td>service · 545</td><td>6.116</td><td>7.435</td><td>1.319</td><td>8003–8028</td></tr><tr><td>service · 558</td><td>6.189</td><td>7.397</td><td>1.208</td><td>8363–8386</td></tr><tr><td>service · 52</td><td>2.779</td><td>3.944</td><td>1.165</td><td>2134–2152</td></tr><tr><td>service · 560</td><td>6.201</td><td>7.282</td><td>1.081</td><td>8412–8436</td></tr><tr><td>service · 671</td><td>11.379</td><td>未记录</td><td>1.025</td><td>10654–10679</td></tr><tr><td>service · 63</td><td>3.952</td><td>4.962</td><td>1.010</td><td>2431–2453</td></tr><tr><td>service · 53</td><td>2.781</td><td>3.640</td><td>0.859</td><td>2153–2188</td></tr><tr><td>service · 578</td><td>6.395</td><td>7.207</td><td>0.812</td><td>8657–8690</td></tr></tbody></table></div></section></section>
+<section id="verify"><h2>验证与协查</h2><p class="note">以下是建议的验证动作和验收条件，执行结果需另附记录。</p>
+<article><h3>01　系统与应用</h3><p>同版多轮同步采集外部电源、VM 启动、系统界面和桌面终点，留出对时误差。</p><p class="accept"><b>判据</b>　每轮起止齐全，按实际场景给出耗时分布，跨阈值或缺证单列。</p></article><article><h3>02　性能与宿主</h3><p>用依赖图和调度跟踪分离等待、阻塞和并行服务，按单项变化做对照。</p><p class="accept"><b>判据</b>　同一业务终点有稳定改善且仪表、存储、网络和安全服务未退化。</p></article></section>
+<section id="links"><h2>关联阅读</h2><p class="note">可在分类页组合检索</p><p class="words">启动 21秒 systemd multi-user.target Yocto SystemUI Launcher 首帧 关键路径</p>
+<div class="chips"><a href="architecture-cases.html#host-21s">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/24.html#case-host-21s">第 24 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#case-host-21s">第 07 章 ↗</a></div>
+<h3>相关材料</h3><div class="chips"><a href="mt8678-boot.html">MT8678 开机里程碑与双域计时基准</a></div>
+<h3>公开诊断技能</h3><div class="chips"><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-boot-hmi-startup-diagnosis/SKILL.md">用业务终点验收启动 ↗</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-performance-jank-diagnosis/SKILL.md">共享核和稀疏内存观测 ↗</a></div>
+<p class="note">依据归档材料整理。原始日志、内部标识、现场图片与私有附件不随页分发。资料版本和来源记录见架构导读。</p>
+<footer><a href="index.html#host-21s">返回报告分类</a>　<a href="#top">回到顶部 ↑</a></footer></section>
+</main></div></body></html>

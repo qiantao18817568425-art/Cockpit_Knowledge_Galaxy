@@ -2,7 +2,7 @@
 
 截至北京时间 12 月 26 日 13:05:04。本次在 11:17 版基础上单独补入 W6。上次发布截至 12 月 20 日 21:02:10。
 
-**6 项新增调查，3 项工程进展，0 项完成修复回归。公开套件的 21 项技能中，本周累计更新 10 项。** 按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。
+**6 项新增调查，3 项工程进展，0 项完成修复回归。公开套件的 21 项技能中，本周累计更新 18 项。** 按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。
 
 | 调查 | 主要发现 | 待确认 |
 |---|---|---|
@@ -116,7 +116,7 @@ PMS 就绪到 WM 动画完成共 4,854 ms。依次为到 AMS 就绪 1,182 ms、�
 
 [问题分析报告库](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/index.html)可以按主题、运行域、正文类型和证据状态查找。W5 已补独立脱敏正文，保留 22 组证据的编号和选行。W6 的仪表行时序与 W4 的中控背光分开检索。报告上线不改变调查结论或回归状态。
 
-## 本周更新的技能
+## 本周调查涉及的技能
 
 - [重启与擦除结果的运行轮次](../cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md) · cockpit-stability-crash-reset-diagnosis
 - [报告覆盖与修复状态](../cockpit-skill-suite/skills/tpm-report-5y-8d/SKILL.md) · tpm-report-5y-8d
@@ -129,3 +129,31 @@ PMS 就绪到 WM 动画完成共 4,854 ms。依次为到 AMS 就绪 1,182 ms、�
 - [桌面与锁屏并行启动](../cockpit-skill-suite/skills/cockpit-boot-hmi-startup-diagnosis/SKILL.md) · cockpit-boot-hmi-startup-diagnosis
 - [启动分段与采集完整性](../cockpit-skill-suite/skills/cockpit-performance-jank-diagnosis/SKILL.md) · cockpit-performance-jank-diagnosis
 - [跨域启动时间校准](../cockpit-skill-suite/skills/cockpit-virtualization-tee-diagnosis/SKILL.md) · cockpit-virtualization-tee-diagnosis
+## 追加归档核对 · 12 月 26 日
+
+这次处理历史材料，未扩大上面的调查时间窗。原先仅有关联导读的 36 份文件和 9 份待核文件均已有[独立脱敏页面](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/index.html)。45 份材料分属 41 组，共 262 条带来源定位的证据与检查项。统计按文件与用途，现场问题数不随网页数量增加。
+
+- [升级结果汇总](../docs/case-reports/usb-result.html)与[工程源版本回退](../docs/case-reports/remount-data.html)用目标版本是否实际运行来区分。[挂载恢复流程](../docs/case-reports/mount-recovery-flow.html)是原机制的方案补充。
+- [车模过渡](../docs/case-reports/model-entry.html)、[启动里程碑](../docs/case-reports/mt8678-boot.html)、[相机时序评审](../docs/case-reports/camera-ready.html)分别保留外拍帧、计时原点和候选监控条件。
+- [总线采集](../docs/case-reports/can-wake-window.html)、[系统服务等待](../docs/case-reports/service-watchdog.html)、[双平台日志归档](../docs/case-reports/log-interop.html)和[内核异常群](../docs/case-reports/scp-integration.html)分别核查采集边界、首发层级、材料口径和重叠样本。
+
+### 从报告回到诊断技能
+
+- [相似主诉的分流、复扫、修订与证据定位、从多域材料恢复业务拓扑](../cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md)
+- [区分授权、采集与通话回路](../cockpit-skill-suite/skills/cockpit-audio-path-diagnosis/SKILL.md)
+- [首帧计时与有效吞吐](../cockpit-skill-suite/skills/avm-video-stream-diagnosis/SKILL.md)
+- [用业务终点验收启动](../cockpit-skill-suite/skills/cockpit-boot-hmi-startup-diagnosis/SKILL.md)
+- [确认、分段与迟到回调、离线解码与总线边界](../cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md)
+- [区分故障簇与首发位置](../cockpit-skill-suite/skills/cockpit-db-ke-forensics/SKILL.md)
+- [局部闪烁与画面交接](../cockpit-skill-suite/skills/black-flower-freeze-diagnosis/SKILL.md)
+- [分离建链慢与物理断链](../cockpit-skill-suite/skills/automotive-ethernet-sgmii-diagnosis/SKILL.md)
+- [检测窗、留存窗与分母](../cockpit-skill-suite/skills/log-storm-retention-diagnosis/SKILL.md)
+- [共享核和稀疏内存观测](../cockpit-skill-suite/skills/cockpit-performance-jank-diagnosis/SKILL.md)
+- [供电窗口与恢复竞争](../cockpit-skill-suite/skills/android-yocto-power-sleep-analysis/SKILL.md)
+- [从服务崩溃追到系统等待](../cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md)
+- [选窗、拒投和被冻结的可见窗口](../cockpit-skill-suite/skills/touch-input-chain-diagnosis/SKILL.md)
+- [从可读文件到整包验收](../cockpit-skill-suite/skills/usb-typec-storage-diagnosis/SKILL.md)
+- [虚拟块设备与恢复循环](../cockpit-skill-suite/skills/cockpit-virtualization-tee-diagnosis/SKILL.md)
+- [接入场景与下游故障](../cockpit-skill-suite/skills/wireless-phone-connectivity-diagnosis/SKILL.md)
+- [按最后交付物分责](../cockpit-skill-suite/skills/tpm-issue-triage/SKILL.md)
+- [项目结论与分支验证](../cockpit-skill-suite/skills/tpm-report-5y-8d/SKILL.md)

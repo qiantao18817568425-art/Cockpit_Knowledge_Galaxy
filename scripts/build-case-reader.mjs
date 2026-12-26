@@ -26,11 +26,15 @@ function article(item) {
   }).join(' ');
   const report = item.publicReport;
   if (report && !/^[a-z0-9-]+[.]html$/.test(report)) throw Error('Invalid report filename');
+  const extra=(item.additionalReports||[]).map(({file,title})=>{
+    if(!/^[a-z0-9-]+[.]html$/.test(file)) throw Error('Invalid extra report '+file);
+    return `<p><a href="${file}">补充阅读 · ${esc(title)} ↗</a></p>`;
+  }).join('');
   const direct = report ? `<p><a href="${report}">阅读脱敏分析报告 ↗</a></p>` : '';
   const refs = sources.map(x=>`<li>${esc(x.title)} <code>${esc(x.sourceSha256)}</code></li>`).join('');
   return `<article id="${id}">
     <header><a href="#${id}">${esc(group)}</a><span>架构学习　${courses}</span></header>
-    <h2>${esc(title)}</h2><p class="fact">${esc(finding)}</p>${direct}
+    <h2>${esc(title)}</h2><p class="fact">${esc(finding)}</p>${direct}${extra}
     <ol class="flow" aria-label="阅读顺序">${steps}</ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul>${prompts}</ul></section>
     <section><h3>结论边界</h3><p>${esc(limit)}</p><h3>怎样验证</h3><p>${esc(check)}</p></section></div>

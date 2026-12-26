@@ -57,3 +57,7 @@ description: Use when cockpit touch input is missing, stuck, duplicated, cancele
 ## 遮挡拒绝与共享 Dim 交接
 
 遇到相关情形时读取 [本周案例沉淀](references/weekly-evidence-2026-11-29.md)；只复用方法，案例参数和责任结论不得跨版本套用。
+
+## 控件置灰与点击提示
+
+对照录像、输入路由、目标窗口、控件实例及业务回调。按同一页面实例追踪 enabled、selected、遮罩与点击拦截的最后写入者。重建后新实例的启用状态只能证明重建结果。核对提示申请到实际显示的资源与时序，异版回调仅作行为对照。

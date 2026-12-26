@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-26",
   "skills": 21,
-  "changedSkills": 6,
+  "changedSkills": 8,
   "weeklyFormat": "updates/latest.md",
   "rawLogsIncluded": false,
   "files": [
@@ -32,7 +32,7 @@
     },
     {
       "path": "cockpit-skill-suite/SHA256SUMS.txt",
-      "sha256": "78be2f3e7b0faf6f480771c4b292f46710869f87f95227dc35f7dcb52f643c44",
+      "sha256": "60f84f74c09d8668864c26c30c7a9d532a6e238da78f8e246eb2cd20ae036e71",
       "bytes": 14068
     },
     {
@@ -62,8 +62,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/android-yocto-power-sleep-analysis/SKILL.md",
-      "sha256": "c2588398ac9b2cb6c76006d0e3c8930f277a56888ab9a24438f3b5f34c622b9e",
-      "bytes": 4343
+      "sha256": "63bbca4523a2b148ecde60943d5719109af005b5caecec18f66477481406bfc0",
+      "bytes": 4707
     },
     {
       "path": "cockpit-skill-suite/skills/automotive-ethernet-sgmii-diagnosis/agents/openai.yaml",
@@ -137,8 +137,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/black-flower-freeze-diagnosis/SKILL.md",
-      "sha256": "817f16f412440234fb18360bc1471067b641b9540cab3624c58c62578d34ba0b",
-      "bytes": 4536
+      "sha256": "6544988c54ec30de1791bdbc73a096d247aba7fb82c16f8a8d207cea4845a12e",
+      "bytes": 4858
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-audio-path-diagnosis/agents/openai.yaml",
@@ -192,8 +192,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-boot-hmi-startup-diagnosis/SKILL.md",
-      "sha256": "a86aeb9f71051ce4c211f29ed5b61e34772f0ad80fd34f7b1d0988250999528b",
-      "bytes": 5018
+      "sha256": "50c3783555410ab99b003c978b0c543e3ed9c2cbfa42373725992aa980c2fd75",
+      "bytes": 5396
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-db-ke-forensics/agents/openai.yaml",
@@ -257,8 +257,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-performance-jank-diagnosis/SKILL.md",
-      "sha256": "e3013ac8077e08d9b0fccf46b3cd07d891e90b9ddfcea7e89c816df04e1d945d",
-      "bytes": 5840
+      "sha256": "9ca7142924e3ad4d73e0c663b80c7b04cc67b47ac0d6cebcf03999c8e4a05375",
+      "bytes": 6228
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/agents/openai.yaml",
@@ -312,8 +312,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-virtualization-tee-diagnosis/SKILL.md",
-      "sha256": "15b9dda0be83a012b09cfc70c2bf351b97b36d99af8d7bfd2c383a0f1ee66e0a",
-      "bytes": 5885
+      "sha256": "3bab5cacd4572edfc4e0335e4c30da14df95d16d275c005e2a3b2fb21416a673",
+      "bytes": 6239
     },
     {
       "path": "cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/agents/openai.yaml",
@@ -347,8 +347,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cross-domain-message-state-diagnosis/SKILL.md",
-      "sha256": "2833c374f21404abb63c727ff653e6fa3dcfa51b34e5bfc55e87082c56bd09a0",
-      "bytes": 6232
+      "sha256": "bde47e73884506d53fc21533363f753d00e69b96fc710b6550cee696d221476a",
+      "bytes": 6581
     },
     {
       "path": "cockpit-skill-suite/skills/gerrit-to-github-migration/assets/ant-report.css",
@@ -442,8 +442,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/smart-cockpit-log-diagnosis/SKILL.md",
-      "sha256": "435df99db4e7d0fc81beba2e4c7d07bf82bf721cc04d445f91f17c4b22558aeb",
-      "bytes": 5826
+      "sha256": "29b60b98c877a966d3f0eb5c96f4fdd6f112ed70fad135542d041d8d1819ef1d",
+      "bytes": 6250
     },
     {
       "path": "cockpit-skill-suite/skills/touch-input-chain-diagnosis/agents/openai.yaml",
@@ -472,8 +472,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/touch-input-chain-diagnosis/SKILL.md",
-      "sha256": "04e3bf686a7df99313ec14b9c9c66500f9cdff22970c54a32dbcb1d38fc2a4eb",
-      "bytes": 4602
+      "sha256": "de6d49f3aca22e10c454114babf841275510867440dbb3a65b791ba4e93152ed",
+      "bytes": 4949
     },
     {
       "path": "cockpit-skill-suite/skills/tpm-issue-triage/assets/ant-report.css",
@@ -572,18 +572,18 @@
     },
     {
       "path": "prompts/t12t-analysis-full.txt",
-      "sha256": "4ee8611d832b33940a92e53abb28044bab5397858edee745989fc146b5d035e8",
-      "bytes": 13743
+      "sha256": "8edf11ccb09eb78f3158bea83b9b3d5f0fe23373567050fee40c14dbd44700aa",
+      "bytes": 14169
     },
     {
       "path": "prompts/t12t-analysis-quick.txt",
-      "sha256": "c7857cdc32cd89db5aa0985e44baeea7010aff6d8be493fffd701d351b10201c",
-      "bytes": 1223
+      "sha256": "1d19538d9d4397e3f2db9b4d6f895e155ce40c0faa1cc05a2be5c18b0de218c4",
+      "bytes": 1649
     },
     {
       "path": "README.md",
-      "sha256": "35f27f9825f2b7884dc06839f5c3ac05681a4932cd05fce47f6e4c1d9df43cb4",
-      "bytes": 9470
+      "sha256": "5e31a4842ec4a0f4c6132e567410190da16db02d15aaf5d6ecbf0e5e3a084c55",
+      "bytes": 11176
     },
     {
       "path": "tools/sync_skills.py",
@@ -592,13 +592,13 @@
     },
     {
       "path": "updates/latest.json",
-      "sha256": "d91b32baaa5ddca41c47fb97ea3e1e3c66eb81751aece7b139219eeec7727e37",
-      "bytes": 11242
+      "sha256": "8fd6019282ab384533508d1ce58d305f464eb69a12b5520fc8614278316bfe9c",
+      "bytes": 8147
     },
     {
       "path": "updates/latest.md",
-      "sha256": "87ee295639047f63433bc12391c5215bb50cf8c2c3148b34ed3665a2aeeb3d07",
-      "bytes": 10351
+      "sha256": "1c6609d7583baf0bd3ae426c4767dca2fc02df499489f8a447fe69db0b0d0aed",
+      "bytes": 6884
     }
   ]
 }

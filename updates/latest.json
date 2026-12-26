@@ -1,194 +1,178 @@
 {
-  "start": "2026-12-14 00:00:00 +08:00",
-  "cutoff": "2026-12-20 21:02:10 +08:00",
-  "previousCutoff": "2026-12-13 20:00:03 +08:00",
-  "technicalWorkItems": 2,
-  "newTechnicalWorkItems": 2,
+  "start": "2026-12-21 00:00:00 +08:00",
+  "cutoff": "2026-12-26 10:09:09 +08:00",
+  "previousCutoff": "2026-12-20 21:02:10 +08:00",
+  "technicalWorkItems": 4,
+  "newTechnicalWorkItems": 4,
   "carriedOver": 0,
-  "engineeringWorkItems": 7,
-  "withinWeekEngineering": 6,
-  "priorCutoffEngineering": 1,
+  "engineeringWorkItems": 3,
+  "withinWeekEngineering": 3,
+  "priorCutoffEngineering": 0,
   "confirmedClosed": 0,
-  "changedSkills": 6,
+  "changedSkills": 8,
   "skillsTotal": 21,
   "weeklyHtml": false,
   "latestRecord": "updates/latest.md",
   "changedSkillNames": [
     "smart-cockpit-log-diagnosis",
-    "cockpit-db-ke-forensics",
-    "cockpit-stability-crash-reset-diagnosis",
-    "black-flower-freeze-diagnosis",
+    "touch-input-chain-diagnosis",
     "cross-domain-message-state-diagnosis",
-    "cockpit-boot-hmi-startup-diagnosis"
+    "android-yocto-power-sleep-analysis",
+    "black-flower-freeze-diagnosis",
+    "cockpit-boot-hmi-startup-diagnosis",
+    "cockpit-performance-jank-diagnosis",
+    "cockpit-virtualization-tee-diagnosis"
   ],
   "cases": [
     {
       "id": "W1",
-      "status": "新增，直接失效已确认，责任来源待证",
-      "title": "MT8668 宿主内核反复崩溃",
-      "baseline": "12 月 15 日，一份去重后的串口材料。刷写后的主动软件复位作为分界，此后可辨认五轮 Yocto 宿主运行。故障按一个调查项登记，独立用户操作次数未知。",
-      "finding": "宿主内核处理到期定时器时，沿失效的链表指针回写下一节点，目标地址没有有效映射，触发内核异常。A、D、E 三轮的相对故障位置和相邻八条指令一致。D、E 有可对照的关键栈帧，A 的符号文本残缺。",
-      "boundary": "A、E 轮中，TI981 显示监控回调内的延时入队告警分别早于异常 554.430 和 527.323 毫秒。D 轮同处崩溃，未见该告警。A、E 两轮候选对象间距都为 32 字节，仍缺同版结构布局及工作项身份的证据。不能跨轮拼接探测和恢复记录，尚未证明完整休眠唤醒、重复初始化或其他写坏内存的操作。",
-      "next": "由内核与显示驱动团队提供匹配构建的内核符号、模块布局和完整转储。记录同一工作项从创建、入队、续排到取消完成的调用者和代次。先验证是否同一对象。若旧任务已退出或对象不同，转查其他写入来源。若确认交接重叠，仅调整交接顺序，对照启动、显示恢复及正常监控，定位首次异常并核实修复后业务和稳定性才可关闭。",
-      "source": "MT8668_COM16反复KE_分析报告.html，E02–E16，核算.json、核验记录.md 与原调查保留的取证片段。完整串口原件当前未在原路径找到。",
-      "rounds": [
-        {
-          "round": "A",
-          "oops": "L27531，66.968458 秒",
-          "dump": "见完成标记",
-          "nextBoot": "L31297，panic",
-          "conclusion": "同一故障点，见后继启动"
-        },
-        {
-          "round": "B",
-          "oops": "缺少直接现场",
-          "dump": "见完成标记",
-          "nextBoot": "L47022，panic",
-          "conclusion": "B 轮发生 panic，位置未知"
-        },
-        {
-          "round": "C",
-          "oops": "仅有间接线索",
-          "dump": "见完成标记",
-          "nextBoot": "L57211，仅状态值",
-          "conclusion": "类型和位置未知"
-        },
-        {
-          "round": "D",
-          "oops": "L64666，63.342302 秒",
-          "dump": "见完成标记",
-          "nextBoot": "L69476，panic",
-          "conclusion": "同一故障点，见后继启动"
-        },
-        {
-          "round": "E",
-          "oops": "L76621，54.709798 秒",
-          "dump": "未录到",
-          "nextBoot": "串口读取中断",
-          "conclusion": "同一故障点，后续复位未知"
-        }
-      ],
-      "counts": {
-        "hostRuns": 5,
-        "dumpGroups": 4,
-        "directSameSiteOops": 3,
-        "subsequentPanicMarkers": 3,
-        "directRounds": [
-          "A",
-          "D",
-          "E"
+      "title": "车辆设置置灰，重建后才观察到启用",
+      "status": "现象已确认，原控件最后写入者待查",
+      "baseline": "12 月 21 日复核故障录像、重启后同版记录和相邻版本的操作对照。",
+      "finding": "旧控件的一次布局记录显示禁用，重建后新控件显示启用。重启后同版窗口内，限定车设进程的三组整数读取共 7 + 57 + 68 = 132 次，实值均为 2。默认参数与描述镜像行已排除。",
+      "boundary": "同版取样发生在重启后。异版五次禁用判断后 6–16 ms 内申请提示，仅支持对照路径。录像当次触摸去向、提示文案和原实例是否自行恢复仍待证。",
+      "next": "在同版本留驻原页与重建页面，记录状态新鲜度、启用条件、观察者代次、点击和提示资源。以原控件在条件满足后可用且提示正确为验收点。",
+      "source": "车辆设置置灰报告 V01、E43–49、E51、E53–54、E70–76。同版主日志 L40600–49050，重建后 L57447。",
+      "metrics": {
+        "readsByGroup": [
+          7,
+          57,
+          68
         ],
-        "reportedPanicRounds": [
-          "A",
-          "B",
-          "D"
+        "returned2": 132,
+        "otherBuildDisabledChecks": 5,
+        "otherBuildPromptRequestMs": [
+          6,
+          16
         ]
       }
     },
     {
       "id": "W2",
-      "title": "页面重入时局部暗闪与三维内容跳变",
-      "status": "新增，首次场景请求失败已记录，逐帧因果待证",
-      "baseline": "同一段外拍中有 6 次重新进入页面。6 次均有三维内容大小或位置跳变，其中 2 次出现明显暗闪。样本来自同一片段，不能外推发生率。",
-      "finding": "同一任务的 6 次首次场景请求都早于绘制面创建，调用均返回失败。其中一次在创建前请求了两个场景，共计 7 条失败记录。6 次在创建后均有场景值写入，不能从首次失败推断请求丢失。另 4 次具有相同的先后顺序，却未见同样明显的暗闪。",
-      "boundary": "调用时序能定位最早可见的接口异常，尚不能解释暗闪为何只在部分操作出现。外拍和日志只对齐到操作，缺少同步图层合成与实屏记录。",
-      "next": "页面与渲染团队先核实请求失败后的重试约定。窗口团队配对快照退场和首个实时帧。测试先对照有无快照，再分别核查背景和相机初值，按两种现象分别验收。",
-      "source": "以上判断来自同周提交 95fdf76 中的 updates/latest.json 和 updates/latest.md。未取得可独立复核的外拍和原始日志。"
+      "title": "Android 单轮开机耗时",
+      "status": "已复算阶段，待实机对照",
+      "baseline": "12 月 22 日一份启动日志。留存副本与原件登记的 SHA-256 相同，机型和构建待补。",
+      "finding": "PMS 就绪到 WM 动画完成共 4,854 ms。依次为到 AMS 就绪 1,182 ms、到启屏 1,110 ms、到 SF 停动画 2,561 ms、到 WM 完成 1 ms。启屏到 WM 的 2,562 ms 已包含末两段。",
+      "boundary": "14.713 秒是 WM 标记的时刻。若以同起点 14 秒作假设目标，相差 713 ms。实际可操作时间及可优化量需要新的测量。",
+      "next": "同版多轮同时采集 Perfetto、动画退出信号、屏上首帧与首个有效输入。核实采集确实覆盖启动前段，比较同一业务终点。",
+      "source": "boot_time.log L13–25 与 Android 开机时间轴。",
+      "metrics": {
+        "anchors": [
+          "PMS ready",
+          "AMS ready",
+          "enable screen",
+          "SF stop",
+          "WM done"
+        ],
+        "timeMs": [
+          9859,
+          11041,
+          12151,
+          14712,
+          14713
+        ],
+        "adjacentMs": [
+          1182,
+          1110,
+          2561,
+          1
+        ],
+        "totalMs": 4854,
+        "enableToWmMs": 2562
+      }
+    },
+    {
+      "id": "W3",
+      "title": "MT8668 桌面出现后开机动画仍持续约两秒",
+      "status": "并行等待已定位，优化收益待测",
+      "baseline": "12 月 22 日两批 5 + 6 轮。首批客户图选源 2、3 轮。后批客户图 1、2、3 对应源 4、5、6。核对了 152 个文件指纹与 76 对时钟锚点。",
+      "finding": "后批源 4–6 轮桌面 Displayed 到动画停止分别为 1996.440、1955.369、1996.384 ms。Launcher 主线程等待车服务约 1 秒后超时。启屏时 Keyguard 尚未连接，连接到绘制回调仅约 8–12 ms。",
+      "boundary": "同批源 2、3 轮在桌面记录后 35.716、15.712 ms 即启屏，仍等待 2115.827、2126.044 ms 才停止动画。桌面与 SystemUI 并行，单路耗时无法直接折算为整机收益。源 5 的完整构建指纹待补。",
+      "next": "按同版基线、仅桌面异步、仅延后 SystemUI 非必要组件、两者合并四组采样。对齐绑定、发布、回调、合成及真实可操作时刻，同时验证锁屏安全。",
+      "source": "两批启动时间轴、动画退出逐轮证据与 SystemUI 核验。源 4 主日志 L25106、28653、33199–33200、34305、36787、37106，bootprof L94–96。",
+      "metrics": {
+        "batchSizes": [
+          5,
+          6
+        ],
+        "pairs": 76,
+        "sourceRounds": [
+          4,
+          5,
+          6
+        ],
+        "displayedToStopMs": [
+          1996.44,
+          1955.369,
+          1996.384
+        ],
+        "launcherWaitMs": [
+          1000.146,
+          1000.17,
+          1000.159
+        ],
+        "enableToConnectedMs": [
+          324.952,
+          251.729,
+          338.344
+        ],
+        "connectedToDrawCallbackMs": [
+          12.262,
+          8.733,
+          7.947
+        ],
+        "controlRounds": [
+          2,
+          3
+        ],
+        "controlDisplayedToEnableMs": [
+          35.716,
+          15.712
+        ],
+        "controlEnableToStopMs": [
+          2115.827,
+          2126.044
+        ]
+      }
+    },
+    {
+      "id": "W4",
+      "title": "MT8668 解锁后中控黑屏",
+      "status": "项目确认 MCU 电源误判，修复待回归",
+      "baseline": "12 月 24 日复核。项目确认 MCU 误判电源状态，使中控背光未开启。部分 Yocto 记录依据当时保存的取证摘录。",
+      "finding": "指定接收路径共 1,038 条，四段分别 45、102、45、846 条。末段 846 条 ON 跨 84.479 秒。关灯发生在模式 2→1 之后、1→15 之前。重新握手仍为 15。哨兵退出约 800 ms 后切到 2，随后约 5 ms 见使能，切换后 21 ms 回读开。",
+      "boundary": "模式与点火同包值来自第一次上电，第二次解锁只有更新部分字段的证据。回读开仅反映背光状态。MCU 内部仲裁分支、实屏出光及修复效果还需核实。",
+      "next": "同步采集 MCU 输入、优先级和退出定时器，联合 Host 命令、背光回读与屏幕录像，对照哨兵启停和连续解锁，验证每轮均正常出光。",
+      "source": "解锁后中控黑屏报告 E02、E06、E08、E09、E14–17、E24、E32。通信接收末段 L12011–64917。",
+      "metrics": {
+        "receiveSegments": [
+          45,
+          102,
+          45,
+          846
+        ],
+        "received": 1038,
+        "finalSpanMs": 84479,
+        "exitToModeMs": 800,
+        "modeToEnableMs": 5,
+        "modeToReadbackMs": 21
+      }
     }
   ],
   "engineering": [
-    "12 月 15 日，核对串行器独立出图。DS90UB981-Q1 与 DS90UB983-Q1 手册列有自定义单色、固定八色条和轮播，未列绿、红、蓝三条竖带按指定顺序同屏输出的模式。软件图片仅验证像素，独立出图未做台架验证。依据为 SLUSE46 表 7-624 和 SNLS606 表 7-376。",
-    "12 月 18–19 日，排查 TSMaster 回放图形空白。将 Y 轴标签区宽度固定为 100 像素后，原工程坐标轴恢复。三路 CAN 信号分别为 839、839、840 个采样点，共 2,518 点。原始录制、缓存和全仿真导出的相对时间与值逐点吻合。凌晨核对的截图中，只有全仿真工程可见三路波形，原工程仍需重放确认。枚举名尾部空格对布局的影响待验证。",
-    "12 月 14 日，核对上期发布的技能。21 项技能、113 个文件与当时固定版本一致，未产生文件差异。",
-    "按跨设备记录核对周期 CAN 报文。两种同源导出逐帧一致，合计一个采集窗口。208 帧产生 207 个相邻间隔，中位数为 1 秒。按报告所列全量采集终点，记录在下一预计到达时刻前 22.1 毫秒结束。窗口内未见中断，无法判定实际停发或唤醒来源。需补同版网络管理矩阵、接收状态和同步电源记录。",
-    "12 月 20 日，评估项目目录的磁盘占用。排除目录联接，按文件身份去重。依据 ntcheck.json 复算 189 份临时副本的压缩前后分配量，差额约为 1.43 GiB。原件未压缩，这个数值仅代表样本节省潜力。",
-    "12 月 20 日，知识银河补齐三张架构原图入口，调整大文件下载、附件预览、导出链接和移动端导航。核对图谱生成脚本及配套课程源码，蓝牙电话 FLOW-21 和休眠恢复显示 FLOW-38 均有目标锚点。以上为源码核查，未进行在线下载和移动端交互回归。",
-    "补查上期截止后 12 月 13 日 21:19 的知识库变更。新增“候选为空”和“晚到结果”两个检索词，分别引向升级包筛选和跨域结果消费。沿用已有图谱，本周未把这两条检索词计为新故障。"
+    "BootPerfetto 工具验收记录中有 33 项模拟检查通过，打包解压后 10 个文件哈希一致。原日志分段沿用 W2，实机采集覆盖和收益待测。",
+    "日志分析增加关键词登记与来源核对，纳入通用日志技能和两份公开提示词。",
+    "12 月 25 日完成一次本地技能同步。本轮 GitHub 更新以该版本为基线。"
   ],
   "skillChanges": {
-    "smart-cockpit-log-diagnosis": "综合日志入口补充串口反复崩溃、串行器测试图和 CAN 回放空白的分流方法。补充页面重入和周期报文的分流。",
-    "cockpit-db-ke-forensics": "异常包取证按每轮的加载位置和指令核对故障点，区分失效写入、对象归属和最初破坏者。 补充定时器、延时工作项与 ARM64 访存状态检索，以及旧摘录的证据边界。",
-    "cockpit-stability-crash-reset-diagnosis": "稳定性诊断把转储和下一轮启动原因归回对应轮次，单列末轮串口中断及未证实的复位。 核对实际制品来源及构建，模拟导出只验证工具流程。",
-    "black-flower-freeze-diagnosis": "显示诊断补充监控任务的创建、续排与退出检查，并区分串行器同屏图案、轮播和上游出图。将暗闪与三维内容跳变分开计数和验证。",
-    "cross-domain-message-state-diagnosis": "跨域消息诊断分开验证 CAN 原帧、解码值、缓存、图形布局及原工程回放。补充周期报文、采集边界与唤醒归因的核验方法。",
-    "cockpit-boot-hmi-startup-diagnosis": "区分页面重入、场景请求、绘制面就绪与首帧呈现。"
+    "smart-cockpit-log-diagnosis": "日志关键词释义",
+    "touch-input-chain-diagnosis": "控件置灰与点击提示",
+    "cross-domain-message-state-diagnosis": "状态值到控件刷新",
+    "android-yocto-power-sleep-analysis": "解锁时的电源裁决",
+    "black-flower-freeze-diagnosis": "背光状态与实际出光",
+    "cockpit-boot-hmi-startup-diagnosis": "桌面与锁屏并行启动",
+    "cockpit-performance-jank-diagnosis": "启动分段与采集完整性",
+    "cockpit-virtualization-tee-diagnosis": "跨域启动时间校准"
   },
-  "crossCheck": {
-    "through": "2026-12-20 01:15:43 +08:00",
-    "newInvestigations": [
-      "W2"
-    ],
-    "newEngineeringItems": 1,
-    "newConfirmedClosures": 0,
-    "coverage": "窗口重入核对和周期报文复查。原调查与工程进展按来源去重，覆盖截止时间分别保留。"
-  },
-  "initialCutoff": "2026-12-20 01:01:54 +08:00",
-  "eveningReview": {
-    "newLocalInvestigations": 0,
-    "integratedInvestigations": [
-      "W2"
-    ],
-    "additionalEngineeringItemsSinceInitial": 3,
-    "newConfirmedClosures": 0,
-    "additionalSkillsEditedThisPass": 0,
-    "coverage": "按原案合并同周跨设备记录。页面重入与周期报文沿用提交 95fdf76 中的调查结果，原外拍、轨迹和报文未在本次独立复核。课程链接按配套课程 a2792ce 的页面源码核对。"
-  },
-  "supportingMaintenance": "虚拟化与 TEE 参考手册仅修正目录锚点，诊断方法未变，不计入六项方法更新。",
-  "desktopFollowup": {
-    "through": "2026-12-20 21:02:10 +08:00",
-    "priorWeeklyCommit": "166bb74afe3f5ece55f7dffbf94c119555487b56",
-    "recoveredEvidenceForExistingCases": [
-      {
-        "weekEnding": "2026-12-20",
-        "id": "W1",
-        "scope": "本地留存报告摘录、核算与指令窗口，完整原件及匹配符号待补"
-      },
-      {
-        "weekEnding": "2026-12-13",
-        "id": "W1",
-        "scope": "12 份日志来源摘要一致，ZIP 索引断点保持"
-      },
-      {
-        "weekEnding": "2026-12-13",
-        "id": "W2",
-        "scope": "5 份日志来源摘要一致，候选过滤断点保持"
-      },
-      {
-        "weekEnding": "2026-12-13",
-        "id": "W3",
-        "scope": "留存判重及生命周期账本，原始解码样本待补"
-      },
-      {
-        "weekEnding": "2026-12-13",
-        "id": "W4",
-        "scope": "留存的同一 Host 事务摘录，完整双端原件待补"
-      },
-      {
-        "weekEnding": "2026-12-13",
-        "id": "W5",
-        "scope": "9 份异常包副本摘要一致；七个模拟导出对照用于工具流程，实际安装制品待补"
-      }
-    ],
-    "newLocalInvestigations": 0,
-    "newConfirmedClosures": 0,
-    "additionalSkillsEditedThisPass": 2,
-    "updatedExistingKnowledgeChains": [
-      "chain:db-ke-forensics",
-      "chain:stability"
-    ],
-    "addedGraphAliases": [
-      "__run_timer_base",
-      "__queue_delayed_work",
-      "WnR",
-      "模拟导出"
-    ],
-    "logSearchEntries": [
-      "__run_timer_base",
-      "__queue_delayed_work",
-      "WnR"
-    ],
-    "methodSearchEntries": [
-      "模拟导出"
-    ]
-  }
+  "crossCheck": "按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。"
 }

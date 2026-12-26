@@ -64,3 +64,7 @@ description: Use when cockpit Android guests or VMs hang, restart, or are destro
 - 把 Destroy 后 GPU/Display 告警倒推为 kill 原因。
 - 把 secure log、dump 或寄存器采集失败写成根因，或在报告中复制敏感 payload。
 - 固化其他项目的 VMID、UUID、command、result code、queue size、timeout 或寄存器。
+
+## 跨域启动时间校准
+
+先把历史分片归入原始批次与宿主、客体各自的启动代次，保留客户图轮次映射。使用多对同事件锚点复算 Host、Guest 和偏移量，检查漂移或重建断点。用原精度求差后再舍入，跨重启重新校准。宿主服务就绪时间与客体首个有效输入各自验收。

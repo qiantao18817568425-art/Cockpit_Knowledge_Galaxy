@@ -51,3 +51,7 @@ description: Use when automotive cold boot, STR resume, VM recreation, process/s
 ## 跨域启动验收、A/B 成功标记与恢复循环
 
 遇到相关情形时读取 [本周案例沉淀](references/weekly-evidence-2026-11-29.md)；只复用方法，案例参数和责任结论不得跨版本套用。
+
+## 桌面与锁屏并行启动
+
+逐轮对齐 Launcher 首次绘制、WM 启屏、Keyguard 绑定与绘制回调、动画停播、屏上首帧及首次有效输入。区分服务等待所在进程与线程。先找最后满足的退出条件，对照提前启屏但仍迟停播的轮次。保持安全门槛，分别测基线、仅改桌面、仅改 SystemUI 和两者合并。

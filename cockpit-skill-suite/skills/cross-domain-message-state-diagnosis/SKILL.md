@@ -62,3 +62,7 @@ description: Use when automotive UART, SPI, Ethernet, CAN, RPC, channel, session
 涉及升级分段提交、分层确认或适配输入为空时，按需读取 [具体检查表](references/weekly-methods-2026-12-06.md)；案例参数不作为通用常量。
 
 镜像非空但解包失败、回滚提示与实际动作不符，或 DoIP 例程等待时，读取[升级包识别与例程时序](references/package-and-routine.md)。
+
+## 状态值到控件刷新
+
+为每层记录状态来源、采样时间、有效位、缓存年龄和订阅代次。区分 getter 的实际返回、默认参数与重复描述行。把服务更新对齐到同一存活视图的观察者、条件计算与 setter。用屏幕留驻和重建两组实验核查漏通知、过期缓存及启用条件。

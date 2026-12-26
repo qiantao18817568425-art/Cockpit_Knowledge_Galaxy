@@ -58,3 +58,7 @@ description: Use when Android, Yocto/Linux, or MCU shows STR/suspend entry failu
 - 不固化裸 IRQ 号、电源状态数值、时延或阈值。
 - 不把 fallback/retry/reset 后恢复直接写成根因。
 - 证据不足时只给“初步责任域 + 待验证假设”。
+
+## 解锁时的电源裁决
+
+分轮记录唤醒源、点火、特殊模式、MCU 模式仲裁、Host 接收和屏幕使能。标出同包值、后续增量和缓存读值各自时效。若重新握手仍保留原模式，检查业务退出后哪项输入先变、仲裁多久切换。用同条件下单独改变该输入的实验核验优先级和退出延时。

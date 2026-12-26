@@ -79,3 +79,9 @@ description: Use when cockpit software crashes, hangs, restarts, rebuilds an And
 应用创建阶段沿最内层异常核对首次赋值与读取。服务反复崩溃时另查系统在同步回调中持有哪些锁，按事务定位 Watchdog 前最后一次进展。用接口匹配版本、关闭外部观察者的对照和恢复后重新订阅分别验证，不能把崩溃次数换算为复位次数。
 
 对照阅读　[Android 无法进入桌面，恢复标记与四次客体重启](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/recovery-loop.html) · [个人中心反复闪退，如何追到控件构造阶段](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/view-init.html) · [SOA 服务连续崩溃为何扩大到两次 Framework 重建](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/service-watchdog.html) · [四起客体内核异常的共同等待点与 SCP 合入复盘](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/scp-integration.html)
+
+## 后台进程退出的归因
+
+按运行周期关联完整进程名、PID、进程启动、退出记录与 lmkd 受害者事件。记录终止时的 oom_score_adj、命中分支、前台是否中断以及返回时是否冷启动。单独的 SIGKILL 或死亡记录不足以确定终止来源。
+
+[查阅参数与验证步骤](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/pressure.html)

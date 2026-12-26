@@ -3,7 +3,7 @@
 <title>问题分析报告库 · 座舱知识银河</title><link rel="stylesheet" href="catalog.css"></head>
 <body><main><header><nav><a href="../">知识银河</a><a href="architecture-cases.html">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/index.html">座舱架构实践 ↗</a></nav>
 <h1>问题分析报告库</h1>
-<p>55 份独立页面 · 35 组案例 · 12 组方法与方案 · 2 个机制专题 · 5 项仅有导读</p>
+<p>56 份独立页面 · 35 组案例 · 13 组方法与方案 · 2 个机制专题 · 4 项仅有导读</p>
 <p>同组主文、历史版本和补充材料放在一起。页面数包含这些版本，不代表故障次数。下方按主主题归类，可组合检索日志标签、故障现象、案例编号和架构章节。</p></header>
 <form id="filters" role="search">
 <label class="search">搜索报告与导读<input type="search" id="q" placeholder="例如　仪表 黑屏、MasterClear、Keyguard" autocomplete="off"></label>
@@ -193,6 +193,12 @@
 <p class="status">分析方法</p><p>样本中进程事件的 PSS 字段为 0，RSS 有效。按同一进程世代比较驻留量，CPU 快照按窗口结束时刻纳入。</p>
 <p class="keys">RSS 内存 增长 AnrManager TOTAL am_pss PSS am_meminfo PSI avg10 Mali busy total</p><div class="links"><a class="current" title="从诊断快照复核导航和媒体内存变化" href="rss-window.html">报告正文 ↗</a>　<a href="architecture-cases.html#rss-window">架构导读</a></div>
 <div class="rel">图谱　<a href="../index.html#chain:resource-budget">资源预算与共享资源竞争</a>　<a href="../index.html#chain:performance-diagnosis">性能与卡顿观测</a><br>学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-rss-window">第 06 章</a>　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#case-rss-window">第 23 章</a></div></article>
+<article id="pressure" data-topic="04" data-type="analysis" data-status="分析方法" data-domains="Android" data-terms="pressure case:pressure LMKD PSI some full thrashing_limit swap_util_max oom_score_adj 文件页抖动 导航播报 进程回收 PSI 停顿 → 唤醒检查 → 选择进程 → 回收后复测 一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。 通知门槛只影响检查时机，实际回收还受压力、候选优先级及版本实现影响。 单独改变门槛，对齐 PSI、回收对象和交互时延，复核导航和媒体连续性。 Android 16 内存压力与后台回收 · 11 项 lmkd 参数和验证方法 chain:android-app-framework chain:resource-budget">
+<div class="meta"><strong>04 内存与进程管理</strong> · Android<span>方法与方案</span></div>
+<h2><a href="#pressure">Android 16 内存压力触发到进程回收</a></h2>
+<p class="status">分析方法</p><p>一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。</p>
+<p class="keys">LMKD PSI some full thrashing_limit swap_util_max oom_score_adj 文件页抖动 导航播报 进程回收</p><div class="links"><a class="current" title="Android 16 内存压力与后台回收 · 11 项 lmkd 参数和验证方法" href="pressure.html">报告正文 ↗</a>　<a href="architecture-cases.html#pressure">架构导读</a></div>
+<div class="rel">图谱　<a href="../index.html#chain:android-app-framework">应用到 Framework 调用链</a>　<a href="../index.html#chain:resource-budget">资源预算与共享资源竞争</a><br>学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-pressure">第 06 章</a>　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#case-pressure">第 23 章</a></div></article>
 <article id="view-init" data-topic="04" data-type="report" data-status="证据已复核" data-domains="Android" data-terms="view-init 个人中心反复闪退，如何追到控件构造阶段 登录状态变化或页面重建 → 展开延迟布局 → 构造账号控件 → 读取未初始化属性 → 主线程异常 → 进程退出与重新拉起 可确认直接退出机制，尚不能在赋值过晚、分支漏赋值、布局变体和构造期回调之间选定根因。当前材料缺少同版应用代码、布局和混淆映射。 单份文本范围 按换行定位并识别校时 首次异常 101978 至 102020 行，检查登录状态回调 异常展开 从 InflateException 逐级追查 Caused by 后续重建 104072 至 104168 行及其后同签名记录 首末计数 按 AndroidRuntime 的进程行与 PID 归并 崩溃后段 进程死亡、窗口死亡、服务重连和进程启动 同名故障如何分案 怎样缩小到代码分支 case:view-init 页面 初始化 控件 崩溃 AndroidRuntime FATAL EXCEPTION main ViewStub InflateException InvocationTargetException lateinit am_proc_died WIN DEATH 登录状态通知 → 展开布局 → 构造控件 → 读取属性 账号控件在构造阶段读取尚未赋值的属性，未捕获异常沿主线程传播，外层出现布局加载异常。重新拉起后页面重建再次触发。 不同进程世代的页面入口有差异，首次登录回调只解释其中一轮。 在构造、赋值、注册回调和首次刷新点打点，覆盖首次进入、状态回放及进程重建。 个人中心反复闪退，如何追到控件构造阶段 chain:android-app-framework chain:stability">
 <div class="meta"><strong>04 内存与进程管理</strong> · Android<span>独立报告</span></div>
 <h2><a href="#view-init">个人中心页面创建时访问未初始化控件</a></h2>
@@ -330,11 +336,5 @@
 <h2><a href="#android-phases">Android 从 PMS 就绪到动画结束的 4.854 秒</a></h2>
 <p class="status">分析方法</p><p>单轮相邻耗时为 1182、1110、2561、1 毫秒。启屏至 WM 的 2562 毫秒已经覆盖最后两段。</p>
 <p class="keys">PMS AMS WM SF Android 启动 开机</p><div class="links"><a href="architecture-cases.html#android-phases">架构导读</a></div>
-<div class="rel">图谱　<a href="../index.html#chain:boot-lifecycle">冷启动、STR 与 VM 重建</a>　<a href="../index.html#chain:performance-diagnosis">性能与卡顿观测</a><br>学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/24.html#case-android-phases">第 24 章</a></div></article>
-<article id="pressure" data-topic="04" data-type="guide" data-status="分析方法" data-domains="Android" data-terms="pressure case:pressure LMKD 内存 进程回收 PSI 停顿 → 唤醒检查 → 选择进程 → 回收后复测 一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。 通知门槛只影响检查时机，实际回收还受压力、候选优先级及版本实现影响。 单独改变门槛，对齐 PSI、回收对象和交互时延，复核导航和媒体连续性。 chain:android-app-framework chain:resource-budget">
-<div class="meta"><strong>04 内存与进程管理</strong> · Android<span>仅有导读</span></div>
-<h2><a href="#pressure">Android 16 内存压力触发到进程回收</a></h2>
-<p class="status">分析方法</p><p>一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。</p>
-<p class="keys">LMKD 内存 进程回收</p><div class="links"><a href="architecture-cases.html#pressure">架构导读</a></div>
-<div class="rel">图谱　<a href="../index.html#chain:android-app-framework">应用到 Framework 调用链</a>　<a href="../index.html#chain:resource-budget">资源预算与共享资源竞争</a><br>学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-pressure">第 06 章</a>　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#case-pressure">第 23 章</a></div></article></section>
+<div class="rel">图谱　<a href="../index.html#chain:boot-lifecycle">冷启动、STR 与 VM 重建</a>　<a href="../index.html#chain:performance-diagnosis">性能与卡顿观测</a><br>学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/24.html#case-android-phases">第 24 章</a></div></article></section>
 <footer><a href="#filters">回到检索 ↑</a></footer></main><script src="catalog.js"></script></body></html>

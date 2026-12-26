@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-U2o52dM1pwJZNo7gPKBLssRM6pjilp49/QpBcprZNj0='; base-uri 'none'; form-action 'none'">
+<title>Android 16 内存压力与后台回收 · 11 项 lmkd 参数和验证方法</title>
+<style id="codex-visual-style">*{box-sizing:border-box}
+:root{font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6fa;color:#172f46;scroll-padding-top:18px}
+body,h1,h2,h3,ol,p{margin:0}a{color:#115c9f;text-underline-offset:4px}
+a:hover{color:#003b77;background:#e7f2ff}a:focus-visible,.scroll:focus-visible{outline:3px solid #1577d8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;max-width:1250px;margin:auto;padding:26px 22px 60px}
+aside{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto;align-self:start;background:white;border:1px solid #dde6ee;border-radius:12px;padding:18px}
+aside p{color:#496274;font-size:.88rem;margin:.75rem 0}aside a{display:block;padding:6px 4px;text-decoration:none;font-size:.9rem}.home{font-weight:700;font-size:1rem}
+.sides{margin-top:15px;padding-top:14px;border-top:1px solid #dae6f0}
+main{min-width:0;overflow-wrap:anywhere}header,main>section{border-radius:14px;padding:clamp(20px,3vw,38px);margin-bottom:16px;background:white;border:1px solid #dce6ef}
+header{background:#103352;color:white}.kicker{color:#b5dae8;font-size:.9rem;letter-spacing:.04em}h1{font-size:clamp(1.55rem,3vw,2.12rem);line-height:1.42;margin:.6em 0}
+.lead{font-size:1.1rem}.limit{margin-top:20px;padding:14px 16px;color:#feeabe;background:#263f53;border-left:4px solid #ffbf64}.limit strong{margin-right:.7em}.scope{color:#cee4f5;font-size:.92rem;margin-top:1rem}
+h2{font-size:1.36rem;line-height:1.45;margin-bottom:17px}h2 small{font-size:.78rem;padding:4px 9px;border-radius:5px;background:#edf4fa;color:#265e8b}
+h3{font-size:1.07rem;line-height:1.5;margin:18px 0 10px}p+p{margin-top:.7rem}.note,.back{font-size:.88rem;color:#526b7c}
+.route{display:flex;flex-wrap:wrap;list-style:none;padding:0 0 10px;gap:10px 25px}.route li{border:1px solid #c3dbe7;border-radius:8px;position:relative;background:#f2f8fd;max-width:100%;padding:8px 12px}.route b{font-size:.82rem;color:#1f6487;margin-right:8px}
+.route li:not(:last-child)::after{content:"→";position:absolute;top:calc(50% - 15px);right:-20px;color:#587b91}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:1rem 0 .25rem}.chips a{background:#eaf4ff;font-size:.9rem;text-decoration:none;padding:4px 10px;border-radius:6px}.chips a:hover{background:#cde6ff}
+article{border:1px solid #dee6ed;border-radius:10px;padding:17px 20px;margin-top:15px}article h3{margin-top:0}article:target,section:target,h3:target{outline:2px solid #5093d8;outline-offset:2px}article h3 a{margin-right:4px}
+.term,.words{font-size:.91rem;background:#f3f6f9;padding:9px 12px;margin:10px 0}.edge{color:#795015;border-left:3px solid #f0b857;padding-left:12px}.accept{color:#116351}.back{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{text-align:left;min-width:6em;vertical-align:top;padding:8px 10px;border-bottom:1px solid #dce6ef}th{background:#eaf2f9}tr:nth-child(even){background:#f7f9fb}footer{margin-top:22px;padding-top:14px;border-top:1px solid #dce6ef}
+@media(max-width:850px){.layout{display:block;padding:10px}aside{position:static;max-height:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-bottom:12px;padding:10px 16px}aside nav{display:flex;flex-wrap:wrap;gap:2px 6px}aside a{font-size:.83rem;padding:3px}.sides{display:none}.route{flex-direction:column;gap:22px}.route li:not(:last-child)::after{content:"↓";top:auto;bottom:-25px;left:19px;right:auto}article{padding:14px}}
+@media print{@page{size:A4;margin:14mm}body,:root{background:white;font:10pt/1.45 sans-serif;color:#111}.layout{display:block;padding:0}aside,.back,footer,#jumps{display:none}header,main>section{border:0;padding:0;margin-bottom:14pt}header,header *,a,.limit,.note,.edge,.accept,.scope,.kicker{color:#111;background:white}.scroll{overflow:visible}table{table-layout:fixed;font-size:8pt}td,th{min-width:0;padding:4px}article,tr,.route li{break-inside:avoid}h2,h3{break-after:avoid}article{padding:8pt}thead{display:table-header-group}}
+.flow5{display:flex;flex-wrap:wrap;gap:1rem;padding:0;list-style:none;margin:1rem 0}.flow5 li{flex:1 1 150px;padding:12px;background:#eef5f8}.flow5 b,.flow5 a,label{display:block}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin:1rem 0}.controls input{display:block;width:95%}button{padding:8px 16px;margin-right:8px;cursor:pointer}caption{text-align:left;font-weight:600;padding:.5em 0}output{font-weight:700}
+</style></head>
+<body id="top"><div class="layout">
+<aside><a href="index.html#pressure" class="home">← 报告分类</a><p>04　内存与进程管理</p>
+<nav aria-label="报告目录">
+<a href="#start">01　从业务到回收</a><a href="#source-table">02　配置表与查证</a><a href="#examples">03　动手比较条件</a><a href="#params">04　逐项读懂参数</a><a href="#adj">05　进程保护边界</a><a href="#meeting">06　配置与评审记录</a><a href="#verify">07　复测与验收</a><a href="#refs">08　原理和章节</a></nav>
+<nav class="sides" aria-label="关联入口"><a href="architecture-cases.html#pressure">架构导读</a><a href="android-lmkd-memory-pressure.html">LMKD 机制专题</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-pressure">第 06 章 ↗</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#case-pressure">第 23 章 ↗</a></nav></aside>
+<main><header><div class="kicker">ANDROID 16　/　方案复核　/　脱敏公开版</div>
+<h1 id="report-title">内存压力升高时，谁会退出？</h1>
+<p class="lead">把部分停顿门槛从 70 ms 降到 30 ms，影响的是何时通知低内存守护进程 lmkd 检查。即便收到了通知，也可能没有任何应用退出。</p>
+<div id="cv-boundary" class="limit"><strong>证据边界</strong>参数表和讨论记录能说明调试意图。没有同版本实车压力曲线、逐进程终止记录和业务回归，无法确认最佳配置、保护效果或量产状态。</div>
+<p class="scope">配置表中的数值只代表一组历史记录。计算区模拟一个分支，不会连接设备或改写配置。</p></header>
+<section id="start"><h2>01　一次切换里，先确认哪一步</h2>
+<div id="codex-visual"><p>导航正在播报，音乐在后台播放。用户切回桌面并打开设置。若此时声音中断，要先确认承载播报的进程有没有退出，再看退出前系统是否出现内存压力。以下是验证路线，未假定中断原因。</p>
+<ol class="flow5" id="cv-flow">
+<li id="cv-step-1"><b>① 定业务</b>记录可见页面、媒体和导航进程。<a href="#cv-log-1">版本与清单 ↓</a></li>
+<li id="cv-step-2"><b>② 看压力</b>对齐停顿、可用页和换页情况。<a href="#cv-log-2">内核取样 ↓</a></li>
+<li id="cv-step-3"><b>③ 查退出</b>核对命中分支、候选分和退出原因。<a href="#cv-log-3">进程证据 ↓</a></li>
+<li id="cv-step-4"><b>④ 验业务</b>测播报连续性和切回可用时间。<a href="#return-check">回归条件 ↓</a></li></ol></div>
+<p><b>运行边界</b>　Android 应用及 Framework 维护进程角色。Android 所在内核统计资源停顿，lmkd 依据启用的策略处理压力。若系统有宿主机或跨域音频链，需另取同一启动轮次的宿主与外设记录。本材料没有这些域的故障证据。</p>
+<div class="chips"><a href="../index.html#chain:android-app-framework">应用到 Framework 调用链</a><a href="../index.html#chain:resource-budget">资源预算与共享资源竞争</a></div></section>
+<section id="source-table"><span id="cv-original"></span><h2>02　配置表里改了什么</h2>
+<p>先核对表中记录，再取目标版本的属性、生效分支与事件。首轮和末轮取值相同，后续讨论的候选值单独列在<a href="#meeting">第六节</a>。</p>
+<a id="openPhoto" class="back" href="#sourceImage">查看脱敏转录表 ↓</a>
+<div id="photoDialog"><h3 id="photoTitle">原表 11 行 · 按原顺序转录</h3><div class="scroll" role="region" aria-label="E01　配置记录。选择参数名可跳到解释。" tabindex="0"><table id="sourceImage"><caption>E01　配置记录。选择参数名可跳到解释。</caption><thead><tr><th scope="col">字段</th><th scope="col">单位</th><th scope="col">原记录</th><th scope="col">首轮</th><th scope="col">末轮</th><th scope="col">判读</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#p1">psi_partial_stall_ms</a></th><td>ms</td><td>70¹</td><td>30</td><td>30</td><td>保留</td></tr>
+<tr><th scope="row"><a href="#p4">thrashing_limit</a></th><td>%</td><td>100</td><td>10</td><td>10</td><td>调低</td></tr>
+<tr><th scope="row"><a href="#p5">thrashing_limit_decay</a></th><td>%</td><td>10</td><td>0</td><td>0</td><td>关闭该衰减</td></tr>
+<tr><th scope="row"><a href="#p6">swap_free_low_percentage</a></th><td>%</td><td>10</td><td>50</td><td>50</td><td>调高</td></tr>
+<tr><th scope="row"><a href="#p7">swap_util_max</a></th><td>%</td><td>100</td><td><s>40</s></td><td><s>40</s></td><td>划线，待核</td></tr>
+<tr><th scope="row"><a href="#p8">kill_heaviest_task</a></th><td>布尔</td><td>false¹</td><td>false</td><td>false</td><td>显式写入</td></tr>
+<tr><th scope="row"><a href="#p2">psi_complete_stall_ms</a></th><td>ms</td><td>700</td><td>700</td><td>700</td><td>未改</td></tr>
+<tr><th scope="row"><a href="#p3">psi_update_window_ms</a></th><td>ms</td><td>1000</td><td>1000</td><td>1000</td><td>窗口记录</td></tr>
+<tr><th scope="row"><a href="#p9">kill_timeout_ms</a></th><td>ms</td><td>100</td><td>100</td><td>100</td><td>未改</td></tr>
+<tr><th scope="row"><a href="#p10">downgrade_pressure</a></th><td>%</td><td>60</td><td>60</td><td>60</td><td>旧路径</td></tr>
+<tr><th scope="row"><a href="#p11">debug</a></th><td>开关</td><td>0¹</td><td>1</td><td>1</td><td>观测变化</td></tr>
+</tbody></table></div><p class="note">¹ 原表按未显式设置时的值登记。原生低内存设备和常规设备的默认值可能不同。划线行需再核对，表中设备序列号、连接信息和原图均不公开。</p>
+<a id="closePhoto" class="back" href="#source-table">返回表头 ↑</a></div>
+<p class="term"><b>查证顺序</b>　表格 → 当前属性 → 对应版本实际读取值 → 监视器注册或策略分支 → 同一轮业务观测。任何一步缺失，都要写明停在哪一层。</p></section><section id="examples"><h2>03　同一段停顿，两组参数如何判断</h2><p>设观察窗为一秒，只演算“部分停顿 → 低 swap 且文件页抖动”路径，假定更早的分支均未命中。可以切换示例或拖动滑块。所有输入均为教学假设。</p><button type="button" id="caseA">示例 A　短暂停顿</button><button type="button" id="caseB">示例 B　叠加换页压力</button><div class="controls"><label for="v1">部分停顿 <output id="ov1" for="v1">45 ms</output><input id="v1" type="range" min="0" max="220" value="45"></label><label for="v2">文件页抖动 <output id="ov2" for="v2">0%</output><input id="v2" type="range" min="0" max="150" value="0"></label><label for="v3">有效剩余 swap <output id="ov3" for="v3">53%</output><input id="v3" type="range" min="0" max="100" value="53"></label></div><div class="scroll" role="region" aria-label="当前输入下的分支判断" tabindex="0"><table><caption>当前输入下的分支判断</caption><thead><tr><th scope="col">观察项</th><th scope="col">原配置</th><th scope="col">末轮配置</th></tr></thead><tbody>
+<tr><th scope="row">通知门槛</th><td><span id="b1">低于门槛</span></td><td><span id="f1">达到门槛</span></td></tr>
+<tr><th scope="row">低 swap 且抖动过高</th><td><span id="b2">未满足</span></td><td><span id="f2">未满足</span></td></tr>
+<tr><th scope="row">结果</th><td><span id="b3">未由此次部分停顿触发</span></td><td><span id="f3">检查后未命中此分支</span></td></tr>
+</tbody></table></div><p>示例 A 的停顿为 45 ms，末轮达到通知门槛，但该分支还需有效剩余 swap 低于 50%、抖动高于 10%。示例 B 保持停顿时长，将其余两项改为 45% 与 15%，可进入候选选择。实际终止仍需有合格进程。</p></section><section id="params"><h2>04　参数详解与源码定位</h2><article id="p1"><h3>部分任务停顿多久会唤醒检查？</h3><code>psi_partial_stall_ms</code><p>在一个监视窗口内，至少一个任务因内存压力停顿的时间算入 some。调低门槛可更早收到通知，也可能增加检查频率。不要把线程各自的等待时长相加。</p><p class="edge">用同一负载比较首次通知与用户操作的相对时间。日志增多只能说明看到了更多记录。</p><p><a href="https://android.googlesource.com/platform/system/memory/lmkd/+/refs/tags/android-16.0.0_r1/lmkd.cpp#3579">L3579</a> · <a href="#source-table">返回配置表</a></p></article><article id="p2"><h3>什么时候属于整机严重停顿？</h3><code>psi_complete_stall_ms</code><p>full 统计所有非空闲任务同时因该资源停顿的时段。个别任务严重卡住时，其他任务仍可工作。降低 full 门槛可能更早触发严重压力判断。</p><p class="edge">some 和 full 有重叠。即使出现 device is not responding 的回收原因，应用 ANR 仍需独立证据。</p><p><a href="https://android.googlesource.com/platform/system/memory/lmkd/+/refs/tags/android-16.0.0_r1/lmkd.cpp#2964">L2964</a> · <a href="#source-table">返回配置表</a></p></article><article id="p3"><h3>窗口长度能直接用属性修改吗？</h3><code>psi_update_window_ms</code><p>原表列出 1 秒。所核对的原生分支用 PSI_WINDOW_SIZE_MS 常量，并把窗口毫秒换成微秒注册监控。未找到按表中同名属性读取窗口的代码。</p><p class="edge">查实际监视器注册参数。窗口为 1 秒，不能据此推断每秒固定检查一次。</p><p><a href="https://android.googlesource.com/platform/system/memory/lmkd/+/refs/tags/android-16.0.0_r1/lmkd.cpp#3387">L3387</a> · <a href="#source-table">返回配置表</a></p></article><article id="p4"><h3>文件页被反复读回会带来什么代价？</h3><code>thrashing_limit</code><p>文件缓存被回收又很快读回，可能拖慢前台。以 workingset_refault_file 等计数增量、文件页基线和历史量估算抖动，比值可超过 100%。在本文算例分支中用严格大于比较。</p><p class="edge">没有单独覆盖严重阈值时，原生回退值随基础线乘三。100 降到 10 可能同时把严重线从 300 降到 30。需一并核对候选范围。</p><p><a href="https://android.googlesource.com/platform/system/memory/lmkd/+/refs/tags/android-16.0.0_r1/lmkd.cpp#4163">L4163</a> · <a href="#source-table">返回配置表</a></p></article><article id="p5"><h3>一次回收会改变下一次的条件吗？</h3><code>thrashing_limit_decay</code><p>仅在设置衰减标志的路径成功回收后，动态门槛才按整数比例下降。例：40 × (100 − 25) ÷ 100 = 30。设为 0 会维持本项门槛。</p><p class="edge">低 swap 加抖动这一分支比较基础门槛。把首轮、后续回收以及历史抖动的衰减分开统计。设为 0 仍可连续回收。</p><p><a href="https://android.googlesource.com/platform/system/memory/lmkd/+/refs/tags/android-16.0.0_r1/lmkd.cpp#3084">L3084</a> · <a href="#source-table">返回配置表</a></p></article><article id="p6"><h3>有效剩余 swap 是否偏低？</h3><code>swap_free_low_percentage</code><p>把有效剩余量和总量乘阈值后的结果比较。启用压缩比折算时，原生实现取实际剩余与易用内存折算容量的较小值。剩余 45% 时低于 50%，高于 10%。</p><p class="edge">提高此值让低余量条件更容易满足。SwapFree、MemAvailable 和实际空闲物理页分别取样，不能用一个数替代另外两个。</p><p><a href="https://android.googlesource.com/platform/system/memory/lmkd/+/refs/tags/android-16.0.0_r1/lmkd.cpp#2001">L2001</a> · <a href="#source-table">返回配置表</a></p></article><article id="p7"><h3>换出利用率的分母是什么？</h3><code>swap_util_max</code><p>有效已用量 U = 总 swap − 有效剩余。利用率约为 100 × U ÷ (U + 活跃匿名页 + 非活跃匿名页 + 共享内存)，各项先统一到页。若 U 为 1 份，其余合计 3 份，比例为 25%。</p><p class="edge">原表整行划线，未把 40% 作为生效值。此分支还检查水位和严格大于条件，配置为 100 时跳过该利用率判断。</p><p><a href="https://android.googlesource.com/platform/system/memory/lmkd/+/refs/tags/android-16.0.0_r1/lmkd.cpp#2696">L2696</a> · <a href="#source-table">返回配置表</a></p></article><article id="p8"><h3>是否优先挑内存最大的进程？</h3><code>kill_heaviest_task</code><p>先按 oom_score_adj 从高往低找合格档位，再决定同档选择。开启时同档比较驻留内存 RSS。关闭时通常取该档队尾，到可感知应用或更高重要性档位时原生实现仍会改选大进程。</p><p class="edge">同档 950 有两个进程，即便另一个 900 进程更大，也不能跨过 950 直接比较。RSS 含共享页，无法直接折算释放收益。</p><p><a href="https://android.googlesource.com/platform/system/memory/lmkd/+/refs/tags/android-16.0.0_r1/lmkd.cpp#2546">L2546</a> · <a href="#source-table">返回配置表</a></p></article><article id="p9"><h3>一次终止后要等多久？</h3><code>kill_timeout_ms</code><p>先核对上一次终止是否仍在进行。正超时可提前因进程退出而结束，达到超时也只允许重新判断。新 PSI 路径中 0 会对仍在进行的终止继续等待，旧路径的限时检查则要求设置非零。</p><p class="edge">对齐信号发送、进程实际退出、压力缓解、下一次终止。100 ms 不是两次终止的固定间隔。</p><p><a href="https://android.googlesource.com/platform/system/memory/lmkd/+/refs/tags/android-16.0.0_r1/lmkd.cpp#2791">L2791</a> · <a href="#source-table">返回配置表</a></p></article><article id="p10"><h3>旧策略何时忽略一次压力事件？</h3><code>downgrade_pressure</code><p>先查是否走 mp_event_common 的占比判断。若交换余量足够且控制组内存用量占内存加交换用量的比例严格超过此值，就可能忽略本次事件。750 ÷ 1000 = 75%，高于表中的 60%。</p><p class="edge">原生回退值和表内预设分列。新 PSI 路径和使用 minfree 档位的路径不能套用这条比较。</p><p><a href="https://android.googlesource.com/platform/system/memory/lmkd/+/refs/tags/android-16.0.0_r1/lmkd.cpp#3293">L3293</a> · <a href="#source-table">返回配置表</a></p></article><article id="p11"><h3>日志变多能证明回收更频繁吗？</h3><code>debug</code><p>调试开关改变可见记录的粒度。将监控事件、进入检查、选中候选、发出终止、实际退出分别计数。同一次检查可输出多行。</p><p class="edge">固定日志级别和留存区间，检查轮转与采集开销。缺日志时标为未覆盖，不能把缺失当成零次。</p><p><a href="https://android.googlesource.com/platform/system/memory/lmkd/+/refs/tags/android-16.0.0_r1/lmkd.cpp#4131">L4131</a> · <a href="#source-table">返回配置表</a></p></article></section><section id="adj"><h2>05　怎样检验 adj &lt; 250 的保护目标</h2><p>前台、可见、可感知、服务和缓存进程有不同的重要性。同一个包的导航主进程和播报服务可有不同的 oom_score_adj，须在事件发生时取样。设候选下限为 250，则 225 不在候选中，250 和 950 可以入选。若下限放宽至 201，225 也有资格。严重停顿路径可能将下限降至 0。</p><p>原稿记载了名单方案和本地验证反馈。目标版本仍需提供名单、加载结果、进程匹配位置和同分对照。建议逐分支统计保护目标内受害进程次数，并核对播报、音乐、相机及切回页面的响应。</p></section><section id="meeting"><h2>06　评审记录如何回到实验</h2><div class="scroll" role="region" aria-label="同一项目的配置、候选与验收状态" tabindex="0"><table><caption>同一项目的配置、候选与验收状态</caption><thead><tr><th scope="col">材料</th><th scope="col">已记录</th><th scope="col">复核动作</th></tr></thead><tbody>
+<tr><th scope="row">截图转录</th><td>部分停顿 70 → 30 ms，严重停顿 700 ms，窗口 1 秒。</td><td>固定设备与构建，核实运行属性及监视器注册。</td></tr>
+<tr><th scope="row">参数讨论</th><td>50 ms、70 ms 均作为后续候选提出。</td><td>同负载比较 30、50、70 ms。窗口内累计停顿若为 45、60、80 ms，则分别达到一档、两档、三档候选门槛。</td></tr>
+<tr><th scope="row">可用内存反馈</th><td>讨论提到约 1 GB 和前台体验。</td><td>先约定指标，再核对每次检查前后的 MemAvailable、水位及有效 swap。</td></tr>
+<tr><th scope="row">硬件与版本</th><td>会议提出目标真机、受限内存对照及版本变更。</td><td>物理内存与压缩交换容量分别登记。硬件、动态内存模块与应用版本变化分组复测。</td></tr>
+<tr><th scope="row">清单与补丁</th><td>提到本地代码验证及待交付的名单、配置。</td><td>对齐合入版本、实际加载名单、子进程匹配与名单外对照。</td></tr>
+</tbody></table></div></section><section id="verify"><h2>07　可执行的验证与验收</h2><article id="cv-log-1"><h3>取样前 · 平台与应用</h3><p>登记设备配置、系统和应用版本、分支、名单版本、有效属性及日志级别。用同一组导航播报、音乐、桌面和设置切换步骤建立基线。</p><p class="edge">整套配置一起变更时，结论只覆盖该组合。单参数组同时记录随之变化的派生值。</p></article>
+<article id="cv-log-2"><h3>压力窗 · 内核与性能</h3><p>在相同业务步骤前后读取 /proc/pressure/memory、/proc/vmstat、/proc/meminfo、/proc/zoneinfo。相邻 PSI total 差值除以 1000 可将微秒转为毫秒。记录实际间隔、文件页基线和 refault 增量。</p><p class="edge">avg10 属于另一时间尺度。内核最低水位、有效 swap 和应用名单各需单独观测。</p></article>
+<article id="cv-log-3"><h3>进程窗 · Android Framework</h3><p>关联同一轮时间、完整进程名、PID、启动代次、oom_score_adj、回收原因及 exit-info。分别记录通知、实际终止和退出。将每次终止与压力缓解、下一次终止对齐。</p><p class="edge">单一死亡标记能证实退出。归因还需 lmkd 的受害者记录和对应进程。</p></article>
+<article id="return-check"><h3>业务窗 · 系统测试与 TPM</h3><p>同配置重复常规场景、叠加相机负载、压力解除后返回页面三组。统计最低受害 adj、保护范围内退出数、冷启动次数、返回可交互耗时、播报漏失及音频中断。</p><p class="edge">由内存策略负责人提供分支与配置证据，应用负责人确认业务进程，测试团队提供同版对照。通过依据为提前约定的延迟和连续性判据。本材料缺少完整实车验收记录。</p></article></section><section id="refs"><h2>08　机制与架构章节</h2><p>原件的八张表、参数说明、配置截图和交互对照已按公开用途重组。截图由脱敏转录表替代。主题目录新版新增了图解导读，原稿与新版的业务正文已逐段核对。</p><div class="chips"><a href="https://android.googlesource.com/platform/system/memory/lmkd/+/refs/tags/android-16.0.0_r1/lmkd.cpp">Android 16 r1 源码</a><a href="https://source.android.com/docs/core/perf/lmkd">AOSP 低内存守护进程</a><a href="https://docs.kernel.org/accounting/psi.html">Linux PSI</a><a href="android-lmkd-memory-pressure.html">机制专题</a><a href="architecture-cases.html#pressure">架构导读</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-pressure">第 06 章 · 进程角色</a><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#case-pressure">第 23 章 · 资源预算</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-performance-jank-diagnosis/SKILL.md">性能诊断技能</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md">稳定性诊断技能</a><a href="https://github.com/qiantao18817568425-art/Cockpit_Knowledge_Galaxy/blob/main/cockpit-skill-suite/skills/tpm-issue-triage/SKILL.md">TPM 验收分工</a><a href="index.html#pressure">报告分类</a><a href="#top">回到顶部</a></div></section></main></div><script>
+const byId = id => document.getElementById(id);
+const controls = ['v1','v2','v3'].map(byId);
+function refresh() {
+  const [stall, thrash, free] = controls.map(control => Number(control.value));
+  [stall+' ms', thrash+'%', free+'%'].forEach((value,i) => { byId('ov'+(i+1)).textContent=value; });
+  for (const [prefix,threshold,limit,low] of [['b',70,100,10],['f',30,10,50]]) {
+    const notified = stall >= threshold;
+    const qualified = free < low && thrash > limit;
+    byId(prefix+'1').textContent = notified ? '达到门槛' : '低于门槛';
+    byId(prefix+'2').textContent = qualified ? '满足' : '未满足';
+    byId(prefix+'3').textContent = !notified ? '未由此次部分停顿触发' : qualified ? '进入候选选择' : '检查后未命中此分支';
+  }
+}
+controls.forEach(control => control.addEventListener('input',refresh));
+for (const [id,values] of [['caseA',[45,0,53]],['caseB',[45,15,45]]]) {
+  byId(id).addEventListener('click', () => { controls.forEach((c,i)=>{c.value=values[i];}); refresh(); });
+}
+refresh();
+</script></body></html>

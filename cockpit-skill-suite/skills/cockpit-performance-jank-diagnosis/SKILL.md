@@ -78,3 +78,9 @@ description: Use when cockpit systems show jank, lag, dropped frames, slow start
 明确 CPU 指标相对单核、虚拟核组还是物理整机。共享核按同窗归属核算，不能直接相加两域峰值。按同一进程启动代次比较 RSS、PSI、回收与退出后的回落。无有效 PSS 或 GPU 运行采样时标缺测，禁止以零代替。
 
 对照阅读　[上电 21 秒内 Android 能否就绪？宿主启动图的证据边界](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/host-21s.html) · [MT8668 双域算力与呈现等待的分窗复核](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/cpu-budget.html) · [从诊断快照复核导航和媒体内存变化](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/rss-window.html)
+
+## 区分压力通知与实际回收
+
+以固定业务负载对齐 PSI 窗口、有效 swap、水位和文件页抖动。分别统计压力通知、进入候选、终止、退出及交互恢复。登记阈值、目标分支和候选进程下限，对照参数表的划线行和实际读取值。
+
+[查阅参数与验证步骤](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/pressure.html)

@@ -32,7 +32,7 @@
     },
     {
       "path": "cockpit-skill-suite/SHA256SUMS.txt",
-      "sha256": "934064e9c284c32d0a71e506998c087a44e3be53f407f38315f2a5818ba04013",
+      "sha256": "f431059159b9111e8c7dcb0327326013c5a3e1c07561e33807154c1e340d3bf9",
       "bytes": 14068
     },
     {
@@ -257,8 +257,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-performance-jank-diagnosis/SKILL.md",
-      "sha256": "712d22e8fee778ed7ca502bcc05550346f16cc1dfe2884a2ddb3dcc7657c01bf",
-      "bytes": 7026
+      "sha256": "3a4916b3441e345905e0380950c0b8ca91b4153061a2fab29188e6a96e9f437d",
+      "bytes": 7447
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/agents/openai.yaml",
@@ -287,8 +287,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-stability-crash-reset-diagnosis/SKILL.md",
-      "sha256": "43230e1adc3b05abb41e43fad611e4e3a7801e37dcc09941ae6fc61236dc9892",
-      "bytes": 7666
+      "sha256": "06696b38888d0489f19c4c6bffde604a70a27569c4a24de4f6cfe86195d0710d",
+      "bytes": 8088
     },
     {
       "path": "cockpit-skill-suite/skills/cockpit-virtualization-tee-diagnosis/agents/openai.yaml",
@@ -487,8 +487,8 @@
     },
     {
       "path": "cockpit-skill-suite/skills/tpm-issue-triage/SKILL.md",
-      "sha256": "2fc7ab699c21d0fed9e8834017680bbbdf6f2bfefa5ffd1b6f8c3b7ebf2d80ee",
-      "bytes": 3650
+      "sha256": "23119f8a2cb6d59f92c5cf043c374edae60b9b9fec3387a48a3cb890475166f6",
+      "bytes": 4055
     },
     {
       "path": "cockpit-skill-suite/skills/tpm-report-5y-8d/assets/ant-report.css",
@@ -592,13 +592,13 @@
     },
     {
       "path": "updates/latest.json",
-      "sha256": "9060fd6896ac0980faa2d89dcfe2016da1e9137df50357f377d763ef55767fbb",
-      "bytes": 12689
+      "sha256": "0839061757275c1da13b1dd8a4d7d48bf5c73b043361e991b3f96e972decc662",
+      "bytes": 12934
     },
     {
       "path": "updates/latest.md",
-      "sha256": "cb1148774de927fb6c9022559fda2dc26b79bb4b007d1eaf5cfde7dd5b03bd15",
-      "bytes": 16534
+      "sha256": "05d1491dbe3ca53159f4a838634da356f5a07098086a0bbce0323d525c5e867f",
+      "bytes": 16862
     }
   ]
 }

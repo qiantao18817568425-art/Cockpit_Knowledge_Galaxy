@@ -214,9 +214,9 @@
     "android-yocto-power-sleep-analysis": "解锁时的电源裁决、供电窗口与恢复竞争",
     "black-flower-freeze-diagnosis": "背光状态、出光与双屏行时序、局部闪烁与画面交接",
     "cockpit-boot-hmi-startup-diagnosis": "桌面与锁屏并行启动、用业务终点验收启动",
-    "cockpit-performance-jank-diagnosis": "启动分段与采集完整性、共享核和稀疏内存观测",
+    "cockpit-performance-jank-diagnosis": "启动分段与采集完整性、共享核和稀疏内存观测、区分压力通知与实际回收",
     "cockpit-virtualization-tee-diagnosis": "跨域启动时间校准、虚拟块设备与恢复循环",
-    "cockpit-stability-crash-reset-diagnosis": "重启与擦除结果的运行轮次、从服务崩溃追到系统等待",
+    "cockpit-stability-crash-reset-diagnosis": "重启与擦除结果的运行轮次、从服务崩溃追到系统等待、后台进程退出的归因",
     "tpm-report-5y-8d": "报告覆盖与修复状态、项目结论与分支验证",
     "cockpit-audio-path-diagnosis": "区分授权、采集与通话回路",
     "avm-video-stream-diagnosis": "首帧计时与有效吞吐",
@@ -225,7 +225,7 @@
     "log-storm-retention-diagnosis": "检测窗、留存窗与分母",
     "usb-typec-storage-diagnosis": "从可读文件到整包验收",
     "wireless-phone-connectivity-diagnosis": "接入场景与下游故障",
-    "tpm-issue-triage": "按最后交付物分责"
+    "tpm-issue-triage": "按最后交付物分责、内存保护方案的验收证据"
   },
   "crossCheck": "按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。 11:17 版后单独增补 W6。四章带宽专题不计为故障。",
   "reportCatalog": "https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/index.html",
@@ -236,5 +236,11 @@
     "groups": 41,
     "evidenceItems": 262,
     "newIncidents": 0
+  },
+  "memoryPressureReport": {
+    "caseId": "pressure",
+    "file": "pressure.html",
+    "parameters": 11,
+    "fieldRegression": "pending"
   }
 }

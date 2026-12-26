@@ -666,7 +666,8 @@
         "node": "chain:resource-budget",
         "question": "怎样测出提前唤醒检查的收益和代价？"
       }
-    ]
+    ],
+    "publicReport": "pressure.html"
   },
   {
     "id": "mtk-flash-boot-a-transport-collapse",

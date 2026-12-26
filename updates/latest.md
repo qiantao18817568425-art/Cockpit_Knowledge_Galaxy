@@ -157,3 +157,7 @@ PMS 就绪到 WM 动画完成共 4,854 ms。依次为到 AMS 就绪 1,182 ms、�
 - [接入场景与下游故障](../cockpit-skill-suite/skills/wireless-phone-connectivity-diagnosis/SKILL.md)
 - [按最后交付物分责](../cockpit-skill-suite/skills/tpm-issue-triage/SKILL.md)
 - [项目结论与分支验证](../cockpit-skill-suite/skills/tpm-report-5y-8d/SKILL.md)
+
+## 内存压力调参归档
+
+已核对原配置表、修订版图解和 Android 16 首发源码，发布[11 项参数与验收步骤](https://qiantao18817568425-art.github.io/Cockpit_Knowledge_Galaxy/case-reports/pressure.html)。报告与第 06、23 章双向关联。配置讨论的候选值及实车验证状态见正文。

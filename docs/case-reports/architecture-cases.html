@@ -205,7 +205,7 @@ summary{cursor:pointer}code{display:block;font:13px/1.5 Consolas,monospace}foote
   </article>
 <article id="pressure">
     <header><a href="#pressure">启动、虚拟化与资源</a><span>架构学习　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/06.html#case-pressure">第 06 章 ↗</a> <a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/23.html#case-pressure">第 23 章 ↗</a></span></header>
-    <h2>Android 16 内存压力触发到进程回收</h2><p class="fact">一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。</p>
+    <h2>Android 16 内存压力触发到进程回收</h2><p class="fact">一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。</p><p><a href="pressure.html">阅读脱敏分析报告 ↗</a></p>
     <ol class="flow" aria-label="阅读顺序"><li>PSI 停顿</li><li>唤醒检查</li><li>选择进程</li><li>回收后复测</li></ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul><li><b>应用到 Framework 调用链</b>哪一步决定后台进程的保护优先级？</li><li><b>资源预算与共享资源竞争</b>怎样测出提前唤醒检查的收益和代价？</li></ul></section>
     <section><h3>结论边界</h3><p>通知门槛只影响检查时机，实际回收还受压力、候选优先级及版本实现影响。</p><h3>怎样验证</h3><p>单独改变门槛，对齐 PSI、回收对象和交互时延，复核导航和媒体连续性。</p></section></div>

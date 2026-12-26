@@ -21,7 +21,7 @@
     "recovery-loop": {"topic":"02","domains":["Android"],"keywords":"初始化 恢复循环 Android 无法启动 init_user0_failed vold recovery VMCTL_RESTART KICK_WDT 客体重建","format":"report"},
     "cpu-budget": {"topic":"04","domains":["Android","Yocto"],"keywords":"调度 共享核 CPU TOTAL USED KDMIPS vCPU IRQ lmkd PrevFramePending PrevHwcFrameMissed OverlayEngine atomic CMDQ","format":"report"},
     "rss-window": {"topic":"04","domains":["Android"],"keywords":"RSS 内存 增长 AnrManager TOTAL am_pss PSS am_meminfo PSI avg10 Mali busy total","format":"analysis"},
-    "pressure": {"topic":"04","domains":["Android"],"keywords":"LMKD 内存 进程回收"},
+    "pressure": {"topic":"04","domains":["Android"],"keywords":"LMKD PSI some full thrashing_limit swap_util_max oom_score_adj 文件页抖动 导航播报 进程回收","format":"analysis"},
     "mtk-flash-boot-a-transport-collapse": {"topic":"02","domains":["刷写端"],"keywords":"USB 刷写 boot_a data_mux Windows I/O"},
     "t12t-soc-mcu-upgrade-breakpoints": {"topic":"02","domains":["MCU","SoC"],"keywords":"组合升级 FOTA"},
     "slot-success": {"topic":"02","domains":["Android"],"keywords":"OTA 槽位 回退 升级 启动成功标记 update_verifier UFS PVBlk virtio-blk SwitchSlot","format":"report"},

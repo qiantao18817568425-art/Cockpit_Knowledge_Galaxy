@@ -38858,7 +38858,9 @@
             "chain:resource-budget"
           ],
           "skillIds": [
-            "t12t-performance-jank"
+            "t12t-performance-jank",
+            "t12t-stability-crash-reset",
+            "t12t-tpm-triage"
           ],
           "evidenceState": "aligned",
           "caseStatus": "method",
@@ -38879,7 +38881,7 @@
               "id": "E-pressure",
               "type": "report",
               "source": "后台进程与内存门槛",
-              "location": "案例导读 · 观察与边界",
+              "location": "公开正文 · 配置表 E01、参数 p1 至 p11、交互算例及复测步骤",
               "supports": "一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。",
               "boundary": "通知门槛只影响检查时机，实际回收还受压力、候选优先级及版本实现影响。"
             }
@@ -38887,12 +38889,12 @@
           "reportVersions": [
             {
               "id": "report:pressure",
-              "title": "Android 16 内存压力触发到进程回收",
+              "title": "Android 16 内存压力与后台回收 · 11 项 lmkd 参数和验证方法",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#pressure",
+              "statusLabel": "脱敏方法报告",
+              "url": "case-reports/pressure.html",
               "sourceSha256": "1DC34ED32F683854AF536D89EDD767B1B5E018A2B28F1BC27DF0E006A9D06CE1",
-              "summary": "单独改变门槛，对齐 PSI、回收对象和交互时延，复核导航和媒体连续性。"
+              "summary": "原表的 swap_util_max 行有删除线。30 ms 为该版记录，50 和 70 ms 为评审候选。终止原因、受害进程及实车业务反馈仍需同窗对齐。"
             }
           ],
           "tpm": {
@@ -42143,7 +42145,9 @@
             "chain:resource-budget"
           ],
           "skillIds": [
-            "t12t-performance-jank"
+            "t12t-performance-jank",
+            "t12t-stability-crash-reset",
+            "t12t-tpm-triage"
           ],
           "evidenceState": "aligned",
           "caseStatus": "method",
@@ -42164,7 +42168,7 @@
               "id": "E-pressure",
               "type": "report",
               "source": "后台进程与内存门槛",
-              "location": "案例导读 · 观察与边界",
+              "location": "公开正文 · 配置表 E01、参数 p1 至 p11、交互算例及复测步骤",
               "supports": "一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。",
               "boundary": "通知门槛只影响检查时机，实际回收还受压力、候选优先级及版本实现影响。"
             }
@@ -42172,12 +42176,12 @@
           "reportVersions": [
             {
               "id": "report:pressure",
-              "title": "Android 16 内存压力触发到进程回收",
+              "title": "Android 16 内存压力与后台回收 · 11 项 lmkd 参数和验证方法",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#pressure",
+              "statusLabel": "脱敏方法报告",
+              "url": "case-reports/pressure.html",
               "sourceSha256": "1DC34ED32F683854AF536D89EDD767B1B5E018A2B28F1BC27DF0E006A9D06CE1",
-              "summary": "单独改变门槛，对齐 PSI、回收对象和交互时延，复核导航和媒体连续性。"
+              "summary": "原表的 swap_util_max 行有删除线。30 ms 为该版记录，50 和 70 ms 为评审候选。终止原因、受害进程及实车业务反馈仍需同窗对齐。"
             }
           ],
           "tpm": {
@@ -43984,7 +43988,9 @@
             "chain:resource-budget"
           ],
           "skillIds": [
-            "t12t-performance-jank"
+            "t12t-performance-jank",
+            "t12t-stability-crash-reset",
+            "t12t-tpm-triage"
           ],
           "evidenceState": "aligned",
           "caseStatus": "method",
@@ -44005,7 +44011,7 @@
               "id": "E-pressure",
               "type": "report",
               "source": "后台进程与内存门槛",
-              "location": "案例导读 · 观察与边界",
+              "location": "公开正文 · 配置表 E01、参数 p1 至 p11、交互算例及复测步骤",
               "supports": "一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。",
               "boundary": "通知门槛只影响检查时机，实际回收还受压力、候选优先级及版本实现影响。"
             }
@@ -44013,12 +44019,12 @@
           "reportVersions": [
             {
               "id": "report:pressure",
-              "title": "Android 16 内存压力触发到进程回收",
+              "title": "Android 16 内存压力与后台回收 · 11 项 lmkd 参数和验证方法",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#pressure",
+              "statusLabel": "脱敏方法报告",
+              "url": "case-reports/pressure.html",
               "sourceSha256": "1DC34ED32F683854AF536D89EDD767B1B5E018A2B28F1BC27DF0E006A9D06CE1",
-              "summary": "单独改变门槛，对齐 PSI、回收对象和交互时延，复核导航和媒体连续性。"
+              "summary": "原表的 swap_util_max 行有删除线。30 ms 为该版记录，50 和 70 ms 为评审候选。终止原因、受害进程及实车业务反馈仍需同窗对齐。"
             }
           ],
           "tpm": {
@@ -59521,7 +59527,9 @@
             "chain:resource-budget"
           ],
           "skillIds": [
-            "t12t-performance-jank"
+            "t12t-performance-jank",
+            "t12t-stability-crash-reset",
+            "t12t-tpm-triage"
           ],
           "evidenceState": "aligned",
           "caseStatus": "method",
@@ -59542,7 +59550,7 @@
               "id": "E-pressure",
               "type": "report",
               "source": "后台进程与内存门槛",
-              "location": "案例导读 · 观察与边界",
+              "location": "公开正文 · 配置表 E01、参数 p1 至 p11、交互算例及复测步骤",
               "supports": "一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。",
               "boundary": "通知门槛只影响检查时机，实际回收还受压力、候选优先级及版本实现影响。"
             }
@@ -59550,12 +59558,12 @@
           "reportVersions": [
             {
               "id": "report:pressure",
-              "title": "Android 16 内存压力触发到进程回收",
+              "title": "Android 16 内存压力与后台回收 · 11 项 lmkd 参数和验证方法",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#pressure",
+              "statusLabel": "脱敏方法报告",
+              "url": "case-reports/pressure.html",
               "sourceSha256": "1DC34ED32F683854AF536D89EDD767B1B5E018A2B28F1BC27DF0E006A9D06CE1",
-              "summary": "单独改变门槛，对齐 PSI、回收对象和交互时延，复核导航和媒体连续性。"
+              "summary": "原表的 swap_util_max 行有删除线。30 ms 为该版记录，50 和 70 ms 为评审候选。终止原因、受害进程及实车业务反馈仍需同窗对齐。"
             }
           ],
           "tpm": {
@@ -68313,7 +68321,9 @@
             "chain:resource-budget"
           ],
           "skillIds": [
-            "t12t-performance-jank"
+            "t12t-performance-jank",
+            "t12t-stability-crash-reset",
+            "t12t-tpm-triage"
           ],
           "evidenceState": "aligned",
           "caseStatus": "method",
@@ -68334,7 +68344,7 @@
               "id": "E-pressure",
               "type": "report",
               "source": "后台进程与内存门槛",
-              "location": "案例导读 · 观察与边界",
+              "location": "公开正文 · 配置表 E01、参数 p1 至 p11、交互算例及复测步骤",
               "supports": "一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。",
               "boundary": "通知门槛只影响检查时机，实际回收还受压力、候选优先级及版本实现影响。"
             }
@@ -68342,12 +68352,12 @@
           "reportVersions": [
             {
               "id": "report:pressure",
-              "title": "Android 16 内存压力触发到进程回收",
+              "title": "Android 16 内存压力与后台回收 · 11 项 lmkd 参数和验证方法",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#pressure",
+              "statusLabel": "脱敏方法报告",
+              "url": "case-reports/pressure.html",
               "sourceSha256": "1DC34ED32F683854AF536D89EDD767B1B5E018A2B28F1BC27DF0E006A9D06CE1",
-              "summary": "单独改变门槛，对齐 PSI、回收对象和交互时延，复核导航和媒体连续性。"
+              "summary": "原表的 swap_util_max 行有删除线。30 ms 为该版记录，50 和 70 ms 为评审候选。终止原因、受害进程及实车业务反馈仍需同窗对齐。"
             }
           ],
           "tpm": {
@@ -81313,7 +81323,9 @@
             "chain:resource-budget"
           ],
           "skillIds": [
-            "t12t-performance-jank"
+            "t12t-performance-jank",
+            "t12t-stability-crash-reset",
+            "t12t-tpm-triage"
           ],
           "evidenceState": "aligned",
           "caseStatus": "method",
@@ -81334,7 +81346,7 @@
               "id": "E-pressure",
               "type": "report",
               "source": "后台进程与内存门槛",
-              "location": "案例导读 · 观察与边界",
+              "location": "公开正文 · 配置表 E01、参数 p1 至 p11、交互算例及复测步骤",
               "supports": "一次配置对照将一秒观察窗的部分停顿通知门槛从 70 毫秒调到 30 毫秒，更短停顿即可唤醒检查。",
               "boundary": "通知门槛只影响检查时机，实际回收还受压力、候选优先级及版本实现影响。"
             }
@@ -81342,12 +81354,12 @@
           "reportVersions": [
             {
               "id": "report:pressure",
-              "title": "Android 16 内存压力触发到进程回收",
+              "title": "Android 16 内存压力与后台回收 · 11 项 lmkd 参数和验证方法",
               "status": "current",
-              "statusLabel": "架构案例导读",
-              "url": "case-reports/architecture-cases.html#pressure",
+              "statusLabel": "脱敏方法报告",
+              "url": "case-reports/pressure.html",
               "sourceSha256": "1DC34ED32F683854AF536D89EDD767B1B5E018A2B28F1BC27DF0E006A9D06CE1",
-              "summary": "单独改变门槛，对齐 PSI、回收对象和交互时延，复核导航和媒体连续性。"
+              "summary": "原表的 swap_util_max 行有删除线。30 ms 为该版记录，50 和 70 ms 为评审候选。终止原因、受害进程及实车业务反馈仍需同窗对齐。"
             }
           ],
           "tpm": {

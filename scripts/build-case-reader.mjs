@@ -24,10 +24,13 @@ function article(item) {
     if(!/^\d\d$/.test(n))throw Error('Chapter '+n);
     return `<a href="${course}${n}.html#field-cases">第 ${n} 章 ↗</a>`;
   }).join(' ');
+  const report = item.publicReport;
+  if (report && !/^[a-z0-9-]+[.]html$/.test(report)) throw Error('Invalid report filename');
+  const direct = report ? `<p><a href="${report}">阅读脱敏分析报告 ↗</a></p>` : '';
   const refs = sources.map(x=>`<li>${esc(x.title)} <code>${esc(x.sourceSha256)}</code></li>`).join('');
   return `<article id="${id}">
     <header><a href="#${id}">${esc(group)}</a><span>架构学习　${courses}</span></header>
-    <h2>${esc(title)}</h2><p class="fact">${esc(finding)}</p>
+    <h2>${esc(title)}</h2><p class="fact">${esc(finding)}</p>${direct}
     <ol class="flow" aria-label="阅读顺序">${steps}</ol>
     <div class="pair"><section><h3>沿架构查证</h3><ul>${prompts}</ul></section>
     <section><h3>结论边界</h3><p>${esc(limit)}</p><h3>怎样验证</h3><p>${esc(check)}</p></section></div>

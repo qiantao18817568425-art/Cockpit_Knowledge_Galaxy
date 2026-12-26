@@ -582,8 +582,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "7bbff8aa0e0c622004400c779ed20334e41598e898cfde6b722a005729b8e820",
-      "bytes": 11234
+      "sha256": "32b0b4e308acf54c0c048544d3d9b53db143074f728ff50ae930d53d9006258b",
+      "bytes": 11546
     },
     {
       "path": "tools/sync_skills.py",
@@ -592,13 +592,13 @@
     },
     {
       "path": "updates/latest.json",
-      "sha256": "fa787bfc3145e41f214894d5d5f8a392963f92b557991618e45cdeacd1bf71cb",
-      "bytes": 9420
+      "sha256": "16ea51444af331795c61b45e35a5b5e94569ea99c177e58651b9b1f42bdbe426",
+      "bytes": 10786
     },
     {
       "path": "updates/latest.md",
-      "sha256": "c3ab7854666b1ce6edcadc1f2da7b6394964d7c70b012b07bf5cd6e4eb498fb8",
-      "bytes": 10461
+      "sha256": "4bf8e0a38f8a2117c66e84b51882c0c4782b8a637e12491eedb62a5472ad40b9",
+      "bytes": 12402
     }
   ]
 }

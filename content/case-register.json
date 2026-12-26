@@ -3,11 +3,11 @@
   "privacy": "公开案例页面保留脱敏技术事实、证据定位和责任域。sourceSha256 指向本地源报告的版本指纹。分析报告与原始日志分别登记。",
   "summary": {
     "indexedTopLevelDirectories": 287,
-    "canonicalCaseCount": 47,
-    "reviewedReportCount": 44,
-    "architectureReadings": 41,
-    "mappedLocalMaterials": 53,
-    "uniqueMaterialHashes": 51
+    "canonicalCaseCount": 48,
+    "reviewedReportCount": 45,
+    "architectureReadings": 42,
+    "mappedLocalMaterials": 54,
+    "uniqueMaterialHashes": 52
   },
   "cases": [
     {
@@ -3711,6 +3711,141 @@
       ],
       "tpm": {
         "closure": "用同版动作定义和只读记录核对提示、调用方和分发参数。先用隔离环境的模拟接收端验证普通重启不会请求擦除，再按本轮启动标识核对已有 Recovery 结果及数据状态。"
+      }
+    },
+    {
+      "id": "case:cluster-video",
+      "title": "MT8668 仪表上电黑屏有背光，中控正常",
+      "symptom": "MT8668 仪表上电黑屏有背光，中控正常",
+      "knowledgeIds": [
+        "chain:display-output",
+        "chain:hal-driver-boundary",
+        "chain:hmi-runtime",
+        "chain:mcu-soc-control"
+      ],
+      "skillIds": [
+        "t12t-display-black-freeze",
+        "t12t-boot-hmi"
+      ],
+      "evidenceState": "verified",
+      "caseStatus": "direct_failure_confirmed_trigger_open",
+      "verificationStatus": "pending",
+      "publicSummary": "背光负责照明，图像还需要逐行传输。仪表视频接收端没有建立有效行时序，因而有光却看不到正常画面。同次启动，中控 VP0 行总长为 2672。仪表 VP1 的 12 次行总长读数全部为 0，按本次配置应约为 2000。约 299.705 秒内记录了 292 组 DSI1 错误。",
+      "confidence": "292 组是监测记录，不能换算为故障次数或丢帧数。同步和溢出位图均为 0x0e，若端口、寄存器页和四路配置无误，优先查逻辑 D0 的对齐。物理断点及最终责任仍未确认。",
+      "scope": {
+        "materialCount": 1
+      },
+      "technicalChain": [
+        {
+          "pathClass": "data",
+          "text": "仪表图层 → 主机合成 → 显示扫描 → DSI1 接收 → VP1 重建视频行 → 仪表实屏",
+          "failurePropagation": "接收端未建立有效行时序，无法提供正常逐行图像。"
+        },
+        {
+          "pathClass": "control",
+          "text": "背光请求 → 主机使能 → 开关反馈",
+          "failurePropagation": "背光短暂切换后已重开，持续黑屏仍在。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E-cluster-video-11",
+          "type": "report",
+          "source": "仪表上电黑屏与双屏行时序对照",
+          "location": "E01–05、E07–08",
+          "supports": "控制侧能点灯，仍需视频接收端复原每一行。同次启动，中控 VP0 行总长为 2672。仪表 VP1 的 12 次行总长读数全部为 0，按本次配置应约为 2000。",
+          "boundary": "292 组是监测记录，不能换算为故障次数或丢帧数。同步和溢出位图均为 0x0e，若端口、寄存器页和四路配置无误，优先查逻辑 D0 的对齐。物理断点及最终责任仍未确认。"
+        },
+        {
+          "id": "E-cluster-video-07",
+          "type": "report",
+          "source": "仪表上电黑屏与双屏行时序对照",
+          "location": "E06–09、E01、E04",
+          "supports": "主机为输出命名，接收器为输入编号。应沿连接器和扫描控制器找到同一块屏，再解释寄存器位图。",
+          "boundary": "端口号不等同于物理线号。"
+        },
+        {
+          "id": "E-cluster-video-10",
+          "type": "report",
+          "source": "仪表上电黑屏与双屏行时序对照",
+          "location": "E16–17、E01、E04",
+          "supports": "应用有就绪通知和后续回调，仍缺目标帧、最终合成及呈现完成的对应证据。即便内容全黑，正常扫描也应保留行周期。",
+          "boundary": "未取得最终呈现和屏幕像素。"
+        },
+        {
+          "id": "E-cluster-video-08",
+          "type": "report",
+          "source": "仪表上电黑屏与双屏行时序对照",
+          "location": "E10–13、E05、E14–15",
+          "supports": "背光使能曾短暂关闭后重开，末段仍反馈开启，视频输入仍有错误。反馈不能证明亮度达标或图像有效。",
+          "boundary": "背光状态不能代替图像验证。"
+        },
+        {
+          "id": "E-cluster-video-missing",
+          "type": "missing",
+          "source": "待验证",
+          "location": "同版驱动与同轮故障采样",
+          "supports": "区分发送、传输与接收配置。",
+          "boundary": "未取得同步波形、寄存器读清流水及修复回归证据。"
+        }
+      ],
+      "reportVersions": [
+        {
+          "id": "report:cluster-video",
+          "title": "MT8668 仪表上电黑屏有背光，中控正常",
+          "status": "current",
+          "statusLabel": "脱敏分析报告",
+          "url": "case-reports/mt8668-cluster-video.html",
+          "sourceSha256": "576F4213FD0D673953797DDCE38C1D3D95CF19969AE7B3B7D8874E7E483C8B4F",
+          "summary": "先核对通道映射、反序和寄存器读清规则，再在同一轮黑屏时同步测量发送与接收端。分段注入测试图，最后确认仪表实屏内容正确、中控不受影响。"
+        }
+      ],
+      "projections": [
+        {
+          "knowledgeId": "chain:display-output",
+          "role": "investigation",
+          "summary": "背光仍亮，为什么要比较两路视频的行总长？ 控制侧能点灯，仍需视频接收端复原每一行。同次启动，中控 VP0 行总长为 2672。仪表 VP1 的 12 次行总长读数全部为 0，按本次配置应约为 2000。",
+          "relationReason": "同轮有中控对照，仪表行时序失效可以独立定位。",
+          "tpmFocus": "复测两路行长与同步状态，对照实屏录像，检查中控无回退。",
+          "evidenceIds": [
+            "E-cluster-video-11"
+          ]
+        },
+        {
+          "knowledgeId": "chain:hal-driver-boundary",
+          "role": "cross_check",
+          "summary": "主机的 DSI-2 为什么对应接收端 DSI1？ 主机为输出命名，接收器为输入编号。应沿连接器和扫描控制器找到同一块屏，再解释寄存器位图。",
+          "relationReason": "软件输出名、接收端口和物理通道采用不同编号。",
+          "tpmFocus": "显示驱动与硬件核对选页、四路映射和读清顺序，再同步比较两端波形。",
+          "evidenceIds": [
+            "E-cluster-video-07"
+          ]
+        },
+        {
+          "knowledgeId": "chain:hmi-runtime",
+          "role": "cross_check",
+          "summary": "仪表应用发出 HmiReady 后，怎样确认画面真的送到了屏上？ 应用有就绪通知和后续回调，仍缺目标帧、最终合成及呈现完成的对应证据。即便内容全黑，正常扫描也应保留行周期。",
+          "relationReason": "应用就绪只覆盖业务状态，不能替代视频测量。",
+          "tpmFocus": "联合采集仪表帧号、最终图层、提交完成和实屏变化。",
+          "evidenceIds": [
+            "E-cluster-video-10"
+          ]
+        },
+        {
+          "knowledgeId": "chain:mcu-soc-control",
+          "role": "cross_check",
+          "summary": "背光开关反馈恢复后，怎样区分持续黑屏与短暂关灯？ 背光使能曾短暂关闭后重开，末段仍反馈开启，视频输入仍有错误。反馈不能证明亮度达标或图像有效。",
+          "relationReason": "背光命令与图像传输有不同的验收条件。",
+          "tpmFocus": "同窗记录控制命令、开关反馈与实测电流，再对齐有效视频和实屏。",
+          "evidenceIds": [
+            "E-cluster-video-08"
+          ]
+        }
+      ],
+      "tpm": {
+        "firstRoundLead": "显示驱动与硬件联合定位",
+        "verifier": "仪表业务与系统测试联合核验",
+        "closure": "先核对通道映射、反序和寄存器读清规则，再在同一轮黑屏时同步测量发送与接收端。分段注入测试图，最后确认仪表实屏内容正确、中控不受影响。"
       }
     }
   ]

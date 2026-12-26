@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MT8668 仪表上电黑屏有背光，中控正常 · 双屏视频链路分析</title>
+<meta name="description" content="同次启动中，仪表背光亮，视频行总长却为零。通过中控对照、四路同步位图和分段测试，区分已知失效与待验证的物理原因。">
+<style>
+:root{--bg:#f5f5f5;--paper:#fff;--ink:#1f1f1f;--muted:#595959;--primary:#1677ff;--link:#0958d9;--line:#d9d9d9;--ok:#236329;--bad:#a61d24;--warn:#874d00;--r:8px;--gap:clamp(16px,1.5vw,32px);--nav:clamp(236px,17vw,316px);--mono:Consolas,"Cascadia Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","Segoe UI",sans-serif;overflow-wrap:anywhere}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+nav{position:fixed;inset:0 auto 0 0;width:var(--nav);background:var(--paper);border-right:1px solid var(--line);overflow:auto;padding:28px 16px}
+nav strong{display:block;padding:0 12px 18px;line-height:1.5}nav a{display:block;padding:10px 12px;border-left:3px solid transparent;color:var(--muted);text-decoration:none;font-size:15px}
+nav a[aria-current],nav a:hover{color:var(--link);border-color:var(--primary);background:#e6f4ff}
+button{display:none}main{margin-left:var(--nav);padding:var(--gap)}
+main>section,footer{background:var(--paper);padding:clamp(18px,2vw,40px);border:1px solid #e5e5e5;border-radius:var(--r);margin:0 0 var(--gap);scroll-margin:12px}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(25px,2.2vw,42px);line-height:1.4}h2{font-size:clamp(21px,1.5vw,31px);line-height:1.4}h3{font-size:18px;line-height:1.5}
+.meta,.back,footer,small{color:var(--muted);font-size:14px}.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;margin-bottom:16px}
+.lead{font-size:clamp(17px,1.2vw,22px);max-width:68em}.lead strong{color:var(--bad)}
+.pair{display:grid;gap:var(--gap);grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0}
+.rail{border-top:4px solid var(--bad);padding:16px;background:#fff5f3}.control{border-color:var(--ok);background:#f3faf2}
+.rail h3{color:var(--bad)}.control h3{color:var(--ok)}
+.rail b{font-size:18px;display:block}.rail p{margin:5px 0}
+.note{background:#f0f6ff;border-left:4px solid var(--primary);padding:12px 16px;margin:16px 0}
+.hyp{background:#fffbe6;border:1px dashed #ad6800;color:#704100;padding:12px 16px;margin-top:14px}
+ol{padding-left:1.5em}li{margin:8px 0;padding-left:3px}
+code,time{font-family:var(--mono);font-variant-numeric:tabular-nums}code{font-size:.95em}p:last-child{margin-bottom:0}
+.row{display:grid;grid-template-columns:minmax(150px,21%) 1fr;gap:12px;padding:12px 0;border-top:1px solid #e8e8e8}
+.row>div,.pair>div{min-width:0}.row>div{max-width:68em}.row b,.row time{color:#173c68}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:8px}th{background:#f5f5f5}td:last-child{color:var(--bad);background:#fff1f0;font-weight:700}
+.back{margin-top:12px}.back a{margin-right:16px}
+:target{scroll-margin-top:16px}.row:target{background:#f0f6ff}
+@media(max-width:920px){main{margin-left:0;padding:12px}nav{position:static;width:100%;padding:12px;border-bottom:1px solid var(--line)}nav strong{display:inline-block;padding:7px 0}.js button{display:block;float:right;color:var(--link);border:1px solid #91caff;background:#fff;border-radius:6px;padding:8px 12px;font:inherit;line-height:1.4}.js nav:not(.open) div{display:none}nav div{clear:both}.pair,.row{grid-template-columns:1fr}.row{gap:4px}.pair{gap:14px}th,td{padding:6px 4px}.meta{font-size:13px}}
+@media print{@page{size:A4;margin:14mm}body{font-size:10pt;line-height:1.55;background:white}nav,.back,button{display:none}main{margin:0;padding:0}main>section,footer{padding:8pt 0;margin:0;border:none}h1{font-size:18pt}h2{font-size:15pt}h3,.rail b{font-size:12pt}.lead{font-size:11pt}.pair{display:block;margin:8px 0}.pair>div,.row,table,.note,.hyp,li{break-inside:avoid}.pair>div{margin-bottom:8pt}.row{grid-template-columns:25% 1fr}h1,h2,h3{break-after:avoid}a{color:inherit}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<nav id="toc" aria-label="报告目录">
+<button id="toggle" type="button" aria-expanded="false" aria-controls="chapters">目录</button>
+<strong>MT8668　仪表显示</strong>
+<div id="chapters"><a href="#contrast">结论与双屏对照</a><a href="#route">从窗口找到物理屏</a><a href="#clock">时间线与计数</a><a href="#lanes">四路同步位图</a><a href="#test">反证与验证分工</a><a href="#terms">日志关键词释义</a><a href="#sources">证据索引与课程</a></div>
+</nav>
+<main>
+<section id="contrast">
+<div class="meta"><span><a href="../">座舱知识银河</a>　/　<a href="architecture-cases.html#cluster-video">架构案例</a></span><span>2026 年 12 月 26 日　·　脱敏分析报告</span></div>
+<h1>仪表上电后一直黑，有背光，中控正常</h1>
+<p class="lead"><strong>仪表视频接收端没有建立有效行时序。</strong> 背光能照亮屏幕，但接收器还要把传来的数据逐行拼成图像。本次仪表端测不到有效行长，无法正常形成画面。同次启动中，中控端测到了有效行长，实屏也正常。</p>
+<div class="pair" aria-label="同次启动两路视频对照">
+<div class="rail"><h3>仪表　接收异常</h3><p>DSI1 接收报错 → VP1 未显示同步</p><b>行总长 12 次均为 0</b><p>本轮配置约为 2000 个像素时钟。现场确认从上电到抓取时仍有光无图。</p><a href="#ev-video">核对 E01、E03–05</a></div>
+<div class="rail control"><h3>中控　同轮对照</h3><p>DSI0 输入 → VP0 成功测量</p><b>行总长 2672</b><p>屏端有有效区记录，现场确认显示正常。两块屏各有自己的时序参数。</p><a href="#ev-screen">核对 E01、E02、E07</a></div>
+</div>
+<p class="note"><b>定位到哪一步</b>　视频时序失效证据充分。逻辑数据通道 D0 未与其余三路同步是优先核查方向。还需确认寄存器读法、通道映射及两端波形，才能区分发送、板间传输和接收配置。<a href="#lanes">看位图</a>　<a href="#test">看验证顺序</a></p>
+<p class="meta">箭头表示信号经过的节点。现场反馈、采样结果和机制推断分别注明。未提供恢复操作和发生率。</p>
+</section>
+<section id="route">
+<h2>先找到仪表那一路，再判断哪一层工作了</h2>
+<p>正常显示需要业务产帧、合成器选中图层、显示控制器逐行扫描、接收器还原时序，最终由面板呈现。背光另有控制路径。</p>
+<div class="row"><b>仪表业务</b><div>仪表应用已建立窗口、发出 <code>HmiReady</code>，运行期间还有时钟回调。这能证明程序在活动。缺少目标帧像素、最终遮挡关系和呈现完成记录，无法确认页面内容正确。<a href="#ev-host">E16、E17</a></div></div>
+<div class="row"><b>主机合成</b><div>本轮 Weston 合成器的 <code>DSI-2</code> 对应仪表。沿连接器和扫描控制器核对面板清单，才能映射到接收端 <code>DSI1</code>。两套编号各自定义，不能按数字直接配对。<a href="#ev-screen">E06–09</a></div></div>
+<div class="row"><b>背光控制</b><div>使能短暂关闭后重新开启，末段仍反馈开。亮度目标、开关反馈、实测电流和画面内容要分别取证。车辆模式字段的枚举及适配条件尚未核实，不用单个值判定关屏。<a href="#ev-light">E10–15、E18–19</a></div></div>
+<div class="row"><b>显示接收</b><div>仪表通道 VP1 负责复原视频时序。若只是上层绘制全黑画面，在扫描正常时依然应有行周期。本次该路读数为零，需先定位视频传输异常。<a href="#ev-video">E01、E04</a></div></div>
+<p class="back"><a href="#sources">按架构继续阅读</a><a href="architecture-cases.html#unlock-dark">对照另一案的背光未开启</a></p>
+</section>
+<section id="clock">
+<h2>约五分钟内，分别记录了什么</h2>
+<p>以下均为同次启动的内核相对秒。外层日历时间曾发生变化，持续时间按内核时钟相减。第一条可见错误只能界定监测窗口，实际异常可能更早。</p>
+<div class="row"><time>12.936–16.128 s</time><div>先见背光已开和屏侧诊断告警。这些告警在另一次有有效行时序的样本中也能出现。<a href="#ev-other">E14、E22</a></div></div>
+<div class="row"><time>19.966–21.660 s</time><div>背光短暂切换后已重开。随后读到仪表目标显示参数，这一步只说明目标已配置。<a href="#ev-light">E11</a>、<a href="#ev-screen">E07</a></div></div>
+<div class="row"><time>23.539 s</time><div>首次可见仪表 DSI1 接收错误，随后 VP1 行总长为 0，同轮 VP0 成功。<a href="#ev-video">E01、E02</a></div></div>
+<div class="row"><time>127.567 / 230.068 s</time><div>两次后续测量仍无有效行总长，异常已经超过启动初期的过渡窗口。<a href="#ev-video">E04</a></div></div>
+<div class="row"><time>320.495–323.244 s</time><div>背光末次反馈仍为开，记录末端继续出现 DSI1 错误。没有本轮恢复的证据。<a href="#ev-light">E13</a>、<a href="#ev-video">E05、E25</a></div></div>
+<p class="note"><b>两种计数不能混用。</b> 首末两组错误相隔 <code>323.243677 − 23.538861 = 299.704816</code> 秒。启动段 3 组，运行段 289 组，合计 292 组。只有序号 0 至 9、100、200 打印了 VP1 行总长，共 12 次。292 代表监测组数，无法据此推算独立故障或丢帧数量。</p>
+</section>
+<section id="lanes">
+<h2>为什么先查逻辑通道 D0</h2>
+<div class="pair"><div><h3>同一组读数的低四位</h3>
+<table><thead><tr><th scope="col">状态</th><th scope="col">D3</th><th scope="col">D2</th><th scope="col">D1</th><th scope="col">D0</th></tr></thead><tbody>
+<tr><th scope="row">同步 0x0e</th><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><th scope="row">溢出 0x0e</th><td>1</td><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+<p><small>从高位到低位展开，1 表示该位被置位。需先确认端口、寄存器页和四路启用状态。</small></p></div>
+<div><h3>三个报溢出的通道可能在等第四路</h3><p>四路数据要对齐传输起始标记才能重新拼接。若读数定义成立，D3 至 D1 已见同步标记，D0 缺位。先到的数据可能在等待中填满缓冲区。这个机制能解释为什么看到三路溢出，却应先查剩下的一路。</p><a href="#ev-video">E01、E04、E05</a>　<a href="#ev-screen">E08</a></div></div>
+<p><b>如何检查名义值</b>　本轮水平有效区与消隐时段合计 <code>1920 + 12 + 4 + 64 = 2000</code> 个像素时钟。以像素时钟、刷新率和每帧总行数验算，<code>63 000 000 ÷ 60 ÷ 525 = 2000</code>。这是本轮目标参数，其他版本要单独核算。</p>
+<p class="hyp"><b>尚待验证</b>　同步位可能保留最近一次状态，溢出位可能读取后清除。还没有同版驱动访问顺序和总线记录。先核对选页、缓存和通道反序，再把逻辑 D0 映射到实际差分对。当前不能判定物理断线。</p>
+</section>
+<section id="test">
+<h2>哪些解释还需要验证</h2>
+<div class="pair"><div><h3>屏侧告警要单独跟踪</h3><p>屏侧背光诊断、信息校验失败和等待超时的含义不同。对照样本中，前两类信号能与有效 VP1 行时序共存。它们不足以单独解释本轮行长为零。仍需核对固件字段、回读条件及背光电流。</p></div>
+<div><h3>不同批次不能直接替代本轮</h3><p>两组历史样本分别测得行总长 2088 和 2000，配置存在差异，缺少同步实屏确认。它们可帮助排除“见到该告警必然无时序”的说法，不能据此要求回退速率，也不能当作本车已通过回归。</p><a href="#ev-other">E14–15、E22–24</a></div></div>
+<h3>按顺序缩小失效区间</h3>
+<ol>
+<li><b>显示驱动与硬件</b>　核对实际启用路数、寄存器页、读清顺序与物理映射。若 D0 位并不对应预期对象，应先修正解读。</li>
+<li><b>发送与接收两端</b>　在同一轮故障内，同步比较目标数据路、其他数据路和时钟。发送端已异常则回查源端配置。发送正常、接收端波形异常则检查中间通路。两端电气输入正常而接收器仍报错，转查接收配置和解析条件。</li>
+<li><b>屏端与仪表业务</b>　按注入点分段送入独立测试图，同时记录有效视频计数和屏幕录像。若测试图正常而业务图仍黑，沿注入点上游回查视频和合成。用真实业务帧复测，保留中控同轮对照。</li>
+</ol>
+<p class="note"><b>验收条件</b>　仪表视频稳定同步，行总长与该版本配置相符，仪表应显示的信息实际可见，背光符合要求，中控工作正常。尚未执行同轮波形测量、修复验证和实车回归。</p>
+</section>
+<section id="terms">
+<h2>日志关键词释义</h2>
+<p>以下为原报告中的检索词与技术含义，按本案口径解释。公开版保留定位信息，原始日志未附入。</p>
+<div class="row"><b><code>DSI1 error</code></b><div>显示串行接口接收异常。本次按错误组起始行计数，多行描述同组状态时只计一次。<a href="#ev-video">E01、E03、E05</a></div></div>
+<div class="row"><b><code>htotal[0]</code></b><div>行总长测量结果为零。结合 VP1 的同步状态，支持未量到有效行周期。不能解读成“像素颜色是黑色”。<a href="#ev-video">E01、E04</a></div></div>
+<div class="row"><b><code>vp status[0x00]</code></b><div>按本案寄存器解释，视频处理通道的同步位未置位。要先验证所选处理通道，另外的中断标志为零也不能替代同步确认。<a href="#ev-video">E04</a></div></div>
+<div class="row"><b><code>0x0e</code> 与 <code>FIFO</code></b><div>低四位为 1110。FIFO 是按进入顺序取出数据的缓冲区。同步与溢出两组位图须按各自定义解释，读到相同数值没有相同含义。<a href="#lanes">回看位图</a></div></div>
+<div class="row"><b><code>HmiReady</code></b><div>仪表应用上报就绪。核实业务进度时有用，仍需查看提交完成和实屏结果。<a href="#ev-host">E17</a></div></div>
+<div class="row"><b><code>cluster_bl_en</code></b><div>仪表背光开关使能。本轮能看到关后重开，应与开关反馈及电流实测分开核对。<a href="#ev-light">E10–13</a></div></div>
+</section>
+<section id="sources">
+<h2>证据索引与架构课程</h2>
+<p>以下编号沿用原报告。各项为脱敏转述，供内部持有原件的人员按编号复核。公开版不含车辆、账号、项目标识、原始报文、图纸、设备地址及内部文件路径。</p>
+<div id="ev-video" class="row"><b>E01–05、E25</b><div>双屏接收状态、跨段计数、行总长及内核计时。可复核最早可见异常与采样间隔，不能确定监测前的起始时刻。<a href="#clock">返回时间线</a></div></div>
+<div id="ev-screen" class="row"><b>E06–09、E01–02</b><div>输出对象、端口映射、扫描参数与同轮中控接收记录。用于识别目标和计算名义值，不能替代物理测量。<a href="#route">返回输出映射</a></div></div>
+<div id="ev-light" class="row"><b>E10–15、E18–19</b><div>背光使能、亮度目标、开关回读和上游条件。能验证命令变化，尚不能确认背光电流及页面选择。<a href="#route">返回背光控制</a></div></div>
+<div id="ev-host" class="row"><b>E16–17</b><div>主机窗口与就绪回调。证明应用有活动，后续呈现仍需查证。<a href="#route">返回仪表业务</a></div></div>
+<div id="ev-other" class="row"><b>E14–15、E22–24</b><div>屏侧告警与其他样本对照。可核查告警与正常时序是否共存，不能直接用作本轮实车验收。<a href="#test">返回反证</a></div></div>
+<h3>从不同章节回看同一问题</h3>
+<p><a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/07.html#field-cases">第 07 章 · 主机输出映射</a>　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/08.html#field-cases">第 08 章 · 背光控制</a>　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/10.html#field-cases">第 10 章 · 仪表业务</a>　<a href="https://qiantao18817568425-art.github.io/Architecture_Learning-/architecture/11.html#field-cases">第 11 章 · 显示链路</a></p>
+<p class="back"><a href="architecture-cases.html#cluster-video">回到知识银河案例</a><a href="#contrast">回到双屏对照</a></p>
+</section>
+<footer>原报告版本指纹（SHA-256）<br><code>576F4213FD0D673953797DDCE38C1D3D95CF19969AE7B3B7D8874E7E483C8B4F</code></footer>
+</main>
+<script>
+const nav=document.querySelector('#toc'),toggle=document.querySelector('#toggle'),links=[...nav.querySelectorAll('a')];
+document.documentElement.classList.add('js');
+function menu(open){nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'收起目录':'展开目录'}
+toggle.onclick=()=>menu(!nav.classList.contains('open'));
+links.forEach(a=>a.addEventListener('click',()=>menu(false)));
+function focusChapter(){let active=links[0];for(const link of links){if(document.querySelector(link.hash).getBoundingClientRect().top<=window.innerHeight*.3) active=link}
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)active=links[links.length-1];for(const link of links){if(link===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')}}
+addEventListener('scroll',focusChapter,{passive:true});addEventListener('resize',focusChapter);focusChapter();menu(false);
+</script>
+</body></html>

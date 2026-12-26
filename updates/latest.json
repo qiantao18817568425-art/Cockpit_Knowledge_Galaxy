@@ -1,9 +1,9 @@
 {
   "start": "2026-12-21 00:00:00 +08:00",
-  "cutoff": "2026-12-26 11:17:11 +08:00",
+  "cutoff": "2026-12-26 13:05:04 +08:00",
   "previousCutoff": "2026-12-20 21:02:10 +08:00",
-  "technicalWorkItems": 5,
-  "newTechnicalWorkItems": 5,
+  "technicalWorkItems": 6,
+  "newTechnicalWorkItems": 6,
   "carriedOver": 0,
   "engineeringWorkItems": 3,
   "withinWeekEngineering": 3,
@@ -171,6 +171,24 @@
         "eveningInputs": 4,
         "eveningRequestsWithSystemWipeEvidence": 1
       }
+    },
+    {
+      "id": "W6",
+      "title": "MT8668 仪表上电黑屏有背光，中控正常",
+      "status": "视频行时序失效已定位，物理断点待测",
+      "baseline": "本轮补入一份仪表上电黑屏报告。中控同轮对照，其他样本仅检验告警能否共存。",
+      "finding": "背光负责照明，图像还需要逐行传输。仪表视频接收端没有建立有效行时序，因而有光却看不到正常画面。同次启动，中控 VP0 行总长为 2672。仪表 VP1 的 12 次行总长读数全部为 0，按本次配置应约为 2000。约 299.705 秒内记录了 292 组 DSI1 错误。",
+      "boundary": "292 组是监测记录，不能换算为故障次数或丢帧数。同步和溢出位图均为 0x0e，若端口、寄存器页和四路配置无误，优先查逻辑 D0 的对齐。物理断点及最终责任仍未确认。",
+      "next": "先核对通道映射、反序和寄存器读清规则，再在同一轮黑屏时同步测量发送与接收端。分段注入测试图，最后确认仪表实屏内容正确、中控不受影响。",
+      "source": "仪表上电黑屏报告 E01–09、E11–17、E22–25，案例 case:cluster-video",
+      "metrics": {
+        "monitorGroups": 292,
+        "spanSeconds": 299.704816,
+        "vp1Samples": 12,
+        "vp1ZeroSamples": 12,
+        "nominalHtotal": 2000,
+        "controlHtotal": 2672
+      }
     }
   ],
   "engineering": [
@@ -188,5 +206,5 @@
     "cockpit-performance-jank-diagnosis": "启动分段与采集完整性",
     "cockpit-virtualization-tee-diagnosis": "跨域启动时间校准"
   },
-  "crossCheck": "按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。 以 10:09 版为基线，补收一份独立报告。四章带宽专题与既有 40 篇导读不计为新故障。"
+  "crossCheck": "按调查对象和原始样本归并。上期已发布的页面重入沿用原记录。客户版轮次、重复采集与工具回放归入原案。闭环要求修复与回归均有证据。 11:17 版后单独增补 W6。四章带宽专题不计为故障。"
 }
